@@ -1,0 +1,255 @@
+id: software/copperline
+version: 1.0.0
+domain: software
+title: Copperline agent platform
+description: |-
+  Copperline is a Toronto payments company. About 220 engineers run the Pi coding agent every day. Pi sends each model call through a routing plugin that picks a model tier, and the calls go to an OpenRouter-style gateway in front of the model vendors, on one shared team key.
+
+  This world shows that path end to end: the task runners, the router, the provider and the usage meter, plus the routing decision records, knowledge base, #agent-tooling chat and CI that engineers use around it.
+
+  ## Notes on the four kit components
+
+  Tags: [model setting] is a default of this world's component, not a claim about any real vendor; [documented: Anthropic prompt caching docs] is stated in Anthropic's prompt caching documentation; [observed 9 Dec] was seen in practice on 9 Dec and is not documented.
+
+  **Pi task runners** (owner: Developer Experience). Continuous: 4 processes, each sending 6 tasks a minute by default. [model setting] About 30% of tasks are on the review and plan paths; the rest are summaries and other work. [model setting] Roughly 70% of each prompt is a repeated prefix that the provider can cache. [model setting] A typical task is about 6,000 input tokens and 500 output tokens. Paged: Developer Experience on-call. Engineers raise problems in #agent-tooling.
+
+  **Model router** (our routing plugin; owner: AI Platform). Continuous; the routing dashboard refreshes every 5 minutes. The plugin reads a versioned policy file, policy.yaml. Two decision engines sit behind one interface: engine 1 applies rules to session signals and uses no LLM; engine 2 is a hosted decision model. The engines only advise; the policy decides, and task text cannot push a floor down. /route explains the latest routing decisions in plain words. One command switches routing off and pins Pi to a single model. At the end of each task the plugin gives a receipt with the model mix, the cost and the cache hit rate. [model setting] Review and plan tasks must run at tier 3 (premium) or above; other tasks default to tier 1 (economy). The plugin reads the floor from the policy document. [model setting] The plan budget is 120 requests a minute, counted across all processes on the shared key. [model setting] On a 429 or 5xx the router retries once, one tier down, and never below a floor path's floor. Paged: AI Platform on-call.
+
+  **LLM provider API** (owner: AI Platform, account owner). Continuous; the status dashboard refreshes every 5 minutes. An OpenRouter-style gateway in front of the model vendors, used on one shared team key. [model setting] Three tiers: small-1 (economy, tier 1), medium-1 (standard, tier 2), large-1 (premium, tier 3). [model setting] Limits per key: 120 requests and 400,000 tokens a minute. [documented: Anthropic prompt caching docs] Cached input tokens are billed at 10% of the input price. [model setting] Output tokens are billed at 5 times the input price. [model setting] The account's default responses follow API version v1. [observed 9 Dec] Upstream 429s come from a shared pool, even within our own key's limits (seen on OpenRouter free models). [observed 9 Dec] One model reported cache reads in its usage; another never did. [observed 9 Dec] Cache writes were never reported. Paged: AI Platform on-call.
+
+  **Cost and usage meter** (owner: FinOps). Continuous; the spend dashboard refreshes every 5 minutes; the daily budget is 5,000 minor units. [model setting] The meter reads cached input tokens from the provider's usage records. [model setting] Alerts when spend today passes the daily budget. [observed 9 Dec] Usage records never carried cache writes. Paged: FinOps on-call when the budget alert fires.
+components:
+- id: runner
+  use: software/task-runner@1.0.0
+  title: Pi task runners
+  layout:
+    col: 0
+    row: 0
+- id: router
+  use: software/model-router@1.0.0
+  title: Model router
+  layout:
+    col: 1
+    row: 0
+- id: provider
+  use: software/llm-provider@1.0.0
+  title: LLM provider API
+  layout:
+    col: 2
+    row: 0
+- id: meter
+  use: software/usage-meter@1.0.0
+  title: Cost and usage meter
+  layout:
+    col: 2
+    row: 1
+- id: traces
+  use: builtin/audit_log@1
+  title: Routing decision records
+  layout:
+    col: 1
+    row: 1
+  props:
+    team: ai-platform
+    label: AUDIT LOG
+    stat: routing decisions
+    card:
+      purpose: 'One record for each routing decision: the engine inputs and advice, the policy rule that fired, the stay-versus-switch cost estimate, the provider-reported usage and the task outcome. On-call reads them, and /route reads them to explain decisions.'
+      owner: AI Platform
+      schedule: Continuous; one record for each routing decision.
+      quirks:
+      - Read-only for solvers.
+      - Not paged; on-call reads it, and /route reads it to explain decisions.
+- id: kb
+  use: builtin/knowledge_base@1
+  title: Copperline knowledge base
+  layout:
+    col: 1
+    row: 2
+  props:
+    team: ai-platform
+    label: KNOWLEDGE BASE
+    stat: 3 docs
+    card:
+      purpose: The routing policy, the routing runbook, and the provider price and cache notes that engineers and on-call read.
+      owner: AI Platform
+      schedule: Reviewed when the routing or provider setup changes.
+      quirks:
+      - Read-only for solvers.
+      - Not paged.
+    docs:
+    - id: kb-routing-policy
+      title: Routing policy for the Pi coding agent
+      kind: policy
+      owner: AI Platform
+      status: current
+      updated: '2026-11-20'
+      keywords:
+      - routing
+      - policy
+      - tier
+      - floor
+      - fallback
+      - budget
+      lines:
+      - 'Tiers: 1 = economy (small-1), 2 = standard (medium-1), 3 = premium (large-1).'
+      - 'Paths: review and plan are floor paths. Every other path defaults to tier 1.'
+      - 'Floor: floor paths run at tier 3 or above. The plugin reads the floor from the policy document.'
+      - 'Fallback: on a 429 or 5xx the router retries once, one tier down, and never below a floor path''s floor.'
+      - 'Budget: the plan allows 120 requests a minute on the shared team key, counted across all processes.'
+    - id: kb-routing-runbook
+      title: Routing runbook
+      kind: runbook
+      owner: AI Platform
+      status: current
+      updated: '2026-11-20'
+      keywords:
+      - routing
+      - runbook
+      - dashboard
+      - policy
+      - oncall
+      lines:
+      - '1. Open the routing dashboard (refreshes every 5 minutes): tasks per tier, tasks below the floor, provider 429s.'
+      - '2. Open the provider status dashboard: requests ok, 429s, 5xx, average latency.'
+      - '3. Open the usage meter: spend today against the 5,000 daily budget.'
+      - 4. Read the policy document with the read_policy action to see the floor the router applies.
+      - 5. Page AI Platform on-call for routing or provider questions, and FinOps on-call for budget alerts.
+      - '6. Post what you find in #agent-tooling.'
+    - id: kb-provider-prices-cache
+      title: Provider prices and cache notes
+      kind: note
+      owner: AI Platform
+      status: current
+      updated: '2026-12-09'
+      keywords:
+      - prices
+      - cache
+      - usage
+      - '429'
+      - free
+      lines:
+      - '[model setting] Input price, minor units per million tokens: small-1 25, medium-1 80, large-1 300.'
+      - '[documented: Anthropic prompt caching docs] Cached input tokens cost 10% of the input price.'
+      - '[model setting] Output tokens cost 5 times the input price.'
+      - '[model setting] Limits per key: 120 requests and 400,000 tokens a minute.'
+      - '[observed 9 Dec] Upstream 429s come from a shared pool, even within our own key''s limits (seen on OpenRouter free models).'
+      - '[observed 9 Dec] One model reported cache reads in its usage; another never did. Cache writes were never reported.'
+- id: team-chat
+  use: builtin/chat@1
+  title: '#agent-tooling chat'
+  layout:
+    col: 0
+    row: 2
+  props:
+    team: dev-experience
+    label: TEAM CHAT
+    stat: '#agent-tooling'
+    card:
+      purpose: The channel where engineers ask about the coding agent, the router and the provider, and where on-call posts what it finds.
+      owner: Developer Experience
+      schedule: Always open; busiest in working hours.
+      quirks:
+      - Not paged; on-call watches it.
+    threads:
+    - id: agent-tooling
+      title: '#agent-tooling'
+      messages:
+      - at_min: 5
+        sender: Priya (Developer Experience)
+        text: 'Reminder: the shared key allows 120 requests a minute across everyone, so stagger big batch jobs.'
+      - at_min: 40
+        sender: Aisha (FinOps)
+        text: 'Reminder: FinOps reviews the spend dashboard every day at 17:00.'
+      - at_min: 75
+        sender: Priya (Developer Experience)
+        text: Agent pull requests run the same CI checks as everyone's.
+      - at_min: 120
+        sender: Tomasz (AI Platform)
+        text: Runbook review is on Thursday if anyone wants to add to it.
+- id: ci
+  use: builtin/worker@1
+  title: CI
+  layout:
+    col: 0
+    row: 1
+  props:
+    team: dev-experience
+    label: WORKER
+    stat: build, test, lint
+    card:
+      purpose: Runs the build, tests and lint for every pull request, including the ones the coding agent opens.
+      owner: Developer Experience
+      schedule: On every push.
+      quirks:
+      - Agent pull requests run the same checks as human ones.
+      - 'Paged: Developer Experience on-call when main is red.'
+connectors:
+- id: c-tasks
+  from: runner.tasks_out
+  to: router.tasks_in
+  kind: query
+- id: c-requests
+  from: router.requests_out
+  to: provider.requests_in
+  kind: query
+- id: c-responses
+  from: provider.responses_out
+  to: router.responses_in
+  kind: query
+- id: c-results
+  from: router.results_out
+  to: runner.results_in
+  kind: query
+- id: c-usage
+  from: provider.usage_out
+  to: meter.usage_in
+  kind: stream
+context:
+  component_cards:
+    runner:
+      purpose: Worker processes that send the coding agent's tasks (review, plan, summarize) to the router and track the results.
+      owner: Developer Experience
+      schedule: 'Continuous: 4 processes, each sending 6 tasks a minute by default.'
+      quirks:
+      - '[model setting] About 30% of tasks are on the review and plan paths; the rest are summaries and other work.'
+      - '[model setting] Roughly 70% of each prompt is a repeated prefix that the provider can cache.'
+      - '[model setting] A typical task is about 6,000 input tokens and 500 output tokens.'
+      - 'Paged: Developer Experience on-call. Engineers raise problems in #agent-tooling.'
+    router:
+      purpose: 'Copperline''s routing plugin for Pi. It picks a model tier for each task from a versioned policy file, policy.yaml, under the shared plan budget. Two decision engines sit behind one interface: engine 1 applies rules to session signals (no LLM); engine 2 is a hosted decision model.'
+      owner: AI Platform
+      schedule: Continuous. The routing dashboard refreshes every 5 minutes.
+      quirks:
+      - '[model setting] Review and plan tasks must run at tier 3 (premium) or above; other tasks default to tier 1 (economy).'
+      - The plugin reads the floor from the policy document.
+      - '[model setting] The plan budget is 120 requests a minute, counted across all processes on the shared key.'
+      - '[model setting] On a 429 or 5xx the router retries once, one tier down, and never below a floor path''s floor.'
+      - The engines only advise; the policy decides, and task text cannot push a floor down.
+      - /route explains the latest routing decisions in plain words.
+      - One command switches routing off and pins Pi to a single model.
+      - A receipt at the end of each task shows the model mix, the cost and the cache hit rate.
+      - 'Paged: AI Platform on-call.'
+    provider:
+      purpose: 'The OpenRouter-style gateway behind Copperline''s routing plugin, in front of the model vendors and used on one shared team key: three model tiers, per-key rate limits, token usage and pricing.'
+      owner: AI Platform (account owner)
+      schedule: Continuous. The status dashboard refreshes every 5 minutes.
+      quirks:
+      - '[model setting] Three tiers: small-1 (economy, tier 1), medium-1 (standard, tier 2), large-1 (premium, tier 3).'
+      - '[model setting] Limits per key: 120 requests and 400,000 tokens a minute.'
+      - '[documented: Anthropic prompt caching docs] Cached input tokens are billed at 10% of the input price.'
+      - '[model setting] Output tokens are billed at 5 times the input price.'
+      - '[model setting] The account''s default responses follow API version v1.'
+      - '[observed 9 Dec] Upstream 429s come from a shared pool, even within our own key''s limits (seen on OpenRouter free models).'
+      - '[observed 9 Dec] One model reported cache reads in its usage; another never did.'
+      - '[observed 9 Dec] Cache writes were never reported.'
+      - 'Paged: AI Platform on-call.'
+    meter:
+      purpose: Meters token usage and spend per key from the provider's usage stream, and alerts when the day's budget is passed.
+      owner: FinOps
+      schedule: Continuous. The spend dashboard refreshes every 5 minutes; the daily budget is 5,000 minor units.
+      quirks:
+      - '[model setting] The meter reads cached input tokens from the provider''s usage records.'
+      - '[model setting] Alerts when spend today passes the daily budget.'
+      - '[observed 9 Dec] Usage records never carried cache writes.'
+      - 'Paged: FinOps on-call when the budget alert fires.'
