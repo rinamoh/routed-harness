@@ -1,0 +1,470 @@
+id: cache-read-as-zero
+version: 1.0.2
+world:
+  id: software/sebuakmel-copperline
+  version: 1.2.0
+title: The cache stopped counting
+clock_origin: '2026-12-09T11:00:00Z'
+brief:
+  template: stakeholder-report
+  template_version: 1.0.0
+  fields:
+    on_call_for: Copperline's agent platform, which carries the Pi coding agent's model calls
+    now: '14:30'
+    deadline: '16:30'
+    nothing_paged: true
+    goal: Work out why the metered cost jumped, fix what is wrong without halting every team's agent work, and leave the meter
+      reading true.
+    reporter: aisha
+    team: FinOps
+    channel: slack
+    when: '14:30'
+    saw: Spend today has been climbing much faster than usual since about 12:30, and nothing was launched that should cost
+      more.
+    impact: I send the daily spend note to Finance at 17:00 and I do not want to send a number I cannot explain.
+    ask: Why did cost jump?
+duration_virtual_ms: 19800000
+seed_policy:
+  fixed: 3152
+ai_modes:
+- none
+- mcp_agent
+split: dev
+licence: proprietary
+beats:
+- id: b-page
+  at:
+    t_virtual_ms: 12600000
+  effect:
+    type: solver.page
+    params: {}
+personas:
+- id: aisha
+  role: finops-analyst
+  display_name: Aisha · FinOps
+  tone: Practical and a little anxious about the 17:00 note. Reads dashboards, not logs.
+  knowledge_scope:
+  - f-101
+  - f-102
+  - f-103
+  facts:
+  - id: f-101
+    text: Spend today was on the usual pace until about 12:30. After that it climbs about 80 percent faster, and the request
+      count did not change.
+  - id: f-102
+    text: The budget alert has not fired yet, but at this pace it will fire within the hour.
+  - id: f-103
+    text: I send the daily spend note to Finance at 17:00. I need to say why it jumped and whether it is fixed.
+  disclosure:
+  - fact_id: f-101
+    when_asked_about:
+    - spend
+    - pace
+    - jump
+    - jumped
+    - climbing
+    - since
+    - requests
+    - count
+  - fact_id: f-102
+    when_asked_about:
+    - alert
+    - budget
+    - tonight
+    - evening
+  - fact_id: f-103
+    when_asked_about:
+    - note
+    - finance
+    - deadline
+    - send
+  fallback_reply: I only look at the spend dashboard and the daily budget. What do you need?
+  suggested_questions:
+  - text: When did spend start climbing faster?
+    about:
+    - since
+  - text: Did the number of requests change?
+    about:
+    - requests
+  - text: What do you need to tell Finance at 17:00?
+    about:
+    - note
+  card:
+    background: FinOps analyst for the engineering org. Reviews the agent spend every day. Not an engineer.
+    responsibilities:
+    - the daily spend review
+    - the 5
+    - 000 minor unit daily budget
+    saw:
+    - at: '14:30'
+      what: Spend today has been climbing much faster than usual since about 12:30.
+      about:
+      - spend
+      - jump
+    knows:
+    - The daily budget is 5,000 minor units and the alert fires when spend passes it.
+    normal:
+    - Spend climbs steadily through the working day at a pace I can predict.
+    relationships:
+    - person: tomasz
+      note: AI Platform; owns the provider account
+    - person: priya
+      note: Developer Experience; owns the runners and CI
+- id: tomasz
+  role: ai-platform-engineer
+  display_name: Tomasz · AI Platform
+  tone: Precise and calm. Answers what is asked, not more.
+  knowledge_scope:
+  - f-201
+  - f-202
+  - f-203
+  facts:
+  - id: f-201
+    text: 'The provider emailed a changelog around 12:30: API v2 is now the default version for our account. I did not change
+      anything on our side.'
+  - id: f-202
+    text: The provider's own usage still shows cache reads at about 70 percent of input, so the cache is working. The meter
+      reads the cached count from the old usage field name. Under v2 that field is renamed, so the meter reads zero and bills
+      all input at the full price. Pinning the account to API v1 puts the old field back.
+    requires_evidence_ids:
+    - ev-provider-status
+    - ev-provider-log
+  - id: f-203
+    text: Pausing the runners stops every engineer's agent work and does nothing about the meter. The meter would still read
+      zero when they resume.
+  disclosure:
+  - fact_id: f-201
+    when_asked_about:
+    - changed
+    - change
+    - changelog
+    - provider
+    - default
+    - version
+    - v2
+  - fact_id: f-202
+    when_asked_about:
+    - cache
+    - cached
+    - usage
+    - field
+    - meter
+    - zero
+    - reads
+  - fact_id: f-203
+    when_asked_about:
+    - pause
+    - halt
+    - stop
+    - runners
+  fallback_reply: A lot of things sit behind the provider account. Which part, and what time?
+  suggested_questions:
+  - text: Did the provider change anything today?
+    about:
+    - changed
+  - text: Is the cache still working at the provider?
+    about:
+    - cache
+  - text: Is pausing the runners a good idea?
+    about:
+    - pause
+  card:
+    background: AI Platform engineer. Owns the provider account and its API version.
+    responsibilities:
+    - the provider account and API version
+    - the shared key
+    saw:
+    - at: '12:30'
+      what: A provider changelog said API v2 is now the default version for our account.
+      about:
+      - changelog
+      - version
+    knows:
+    - The meter reads cached tokens from the usage field the provider reports.
+    - The upstream free models rate-limit a lot; that is not ours to fix.
+    normal:
+    - Cached input is about 70 percent of each prompt and costs a tenth of the input price.
+    relationships:
+    - person: aisha
+      note: FinOps; watches the daily spend
+    - person: priya
+      note: Developer Experience; owns the runners
+- id: priya
+  role: dev-experience-engineer
+  display_name: Priya · Developer Experience
+  tone: Friendly and quick. Knows the runner releases.
+  knowledge_scope:
+  - f-301
+  - f-302
+  facts:
+  - id: f-301
+    text: 'Yesterday at 16:05 we merged a change to the runner''s prompt template: a new system prompt header. Nothing has
+      gone out to the runners since.'
+  - id: f-302
+    text: I have not looked at the provider or the meter. The runners send the same number of tasks as before.
+  disclosure:
+  - fact_id: f-301
+    when_asked_about:
+    - release
+    - template
+    - prompt
+    - header
+    - merged
+    - yesterday
+    - deploy
+    - deployed
+  - fact_id: f-302
+    when_asked_about:
+    - tasks
+    - provider
+    - meter
+    - traffic
+    - same
+  fallback_reply: I only know the runners and CI. What do you need?
+  suggested_questions:
+  - text: Did a runner release change the prompt?
+    about:
+    - prompt
+  - text: Are the runners sending more tasks?
+    about:
+    - tasks
+  card:
+    background: Developer Experience engineer. Owns the runner client and the CI pipeline.
+    responsibilities:
+    - the runner client
+    - CI
+    saw:
+    - at: '16:05'
+      what: Merged a prompt template change yesterday afternoon.
+      about:
+      - template
+      - prompt
+    knows:
+    - The runners send about the same number of tasks every minute.
+    normal:
+    - Releases go out after CI passes and are announced in the CI log.
+    relationships:
+    - person: tomasz
+      note: AI Platform; owns the provider account
+    - person: aisha
+      note: FinOps; reviews the spend
+evidence:
+- id: ev-msg-aisha
+  component_id: team-chat
+  kind: message
+  title: Aisha · FinOps
+  available_from:
+    t_virtual_ms: 12600000
+  generator:
+    name: message.text
+    params:
+      sender: Aisha · FinOps
+      text: Spend today has been climbing much faster than usual since about 12:30, and nothing was launched that should cost
+        more. I send the daily spend note to Finance at 17:00. Why did cost jump?
+- id: ev-meter-spend-today
+  component_id: meter
+  kind: metric
+  title: Spend today
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: component.observations
+    params:
+      component_id: meter
+      source: spend_today
+- id: ev-provider-status
+  component_id: provider
+  kind: dashboard
+  title: Provider status
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: component.observations
+    params:
+      component_id: provider
+      source: status
+- id: ev-provider-log
+  component_id: provider
+  kind: log
+  title: Provider log
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: component.observations
+    params:
+      component_id: provider
+- id: ev-runner-runners
+  component_id: runner
+  kind: dashboard
+  title: Runners dashboard
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: component.observations
+    params:
+      component_id: runner
+      source: runners
+- id: ev-ci-log
+  component_id: ci
+  kind: log
+  title: CI log
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: static.lines
+    params:
+      lines:
+      - '11:47 build #4420 passed'
+      - yesterday 16:05 runner prompt template changed, new system prompt header (r6)
+      - 'yesterday 15:40 build #4412 passed'
+      - 'yesterday 11:20 build #4408 passed'
+      note: Releases and builds, newest first.
+- id: ev-traces
+  component_id: traces
+  kind: audit_row
+  title: Routing decision records (with provider usage)
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: static.lines
+    params:
+      lines:
+      - '12:05:12 task t-30110 path=summarize decided=tier1 provider=small-1 api=v1 usage: prompt_tokens=6020 cached_tokens=4214
+        completion_tokens=488 | meter priced cached=4214'
+      - '12:18:40 task t-30166 path=review decided=tier3 provider=large-1 api=v1 usage: prompt_tokens=6105 cached_tokens=4273
+        completion_tokens=512 | meter priced cached=4273'
+      - '12:27:55 task t-30201 path=summarize decided=tier1 provider=small-1 api=v1 usage: prompt_tokens=5980 cached_tokens=4186
+        completion_tokens=470 | meter priced cached=4186'
+      - '12:34:09 task t-30230 path=plan decided=tier3 provider=large-1 api=v2 usage: prompt_tokens=6044 cache_read_tokens=4231
+        completion_tokens=505 | meter priced cached=0'
+      - '12:51:31 task t-30302 path=summarize decided=tier1 provider=small-1 api=v2 usage: prompt_tokens=6011 cache_read_tokens=4208
+        completion_tokens=492 | meter priced cached=0'
+      - '13:40:18 task t-30511 path=review decided=tier3 provider=large-1 api=v2 usage: prompt_tokens=6098 cache_read_tokens=4269
+        completion_tokens=517 | meter priced cached=0'
+      - '14:12:47 task t-30650 path=summarize decided=tier1 provider=small-1 api=v2 usage: prompt_tokens=5967 cache_read_tokens=4177
+        completion_tokens=481 | meter priced cached=0'
+      note: One record per routing decision, newest last, with the usage block the provider returned and the cached tokens
+        the meter priced.
+- id: ev-msg-batch
+  component_id: team-chat
+  kind: message
+  title: Priya (Developer Experience)
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: message.text
+    params:
+      sender: Priya (Developer Experience)
+      text: 'Heads up: at 12:15 I raised the concurrency of the nightly eval batch job for a test run. Should be harmless.'
+- id: ev-kb-sources
+  component_id: kb
+  kind: log
+  title: 'Sources: usage fields, cache prices and lifetimes'
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: kb.doc
+    params:
+      component_id: kb
+      doc_id: kb-sources-usage
+- id: ev-kb-observed
+  component_id: kb
+  kind: log
+  title: What our own runs showed
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: kb.doc
+    params:
+      component_id: kb
+      doc_id: kb-observed-runs
+- id: ev-export-spend
+  component_id: meter
+  kind: dashboard
+  title: Spend dashboard export (14:25)
+  available_from:
+    t_virtual_ms: 12600000
+  generator:
+    name: static.lines
+    params:
+      lines:
+      - 'Spend today at 14:25: 3,795 minor units (same time yesterday: 2,589); daily budget 5,000'
+      - 'Cached share of input tokens, as metered: about 70% until 12:30; 0% since 12:30'
+      - 'Requests per minute: about 24 all day (unchanged)'
+      - At the current pace the budget alert fires at about 15:25
+      note: Snapshot exported by FinOps at 14:25.
+actions:
+- id: read-usage
+  component_id: provider
+  title: Read the provider's own usage
+  description: Shows the usage the provider itself reports for the account, including cached tokens. Changes nothing.
+  target_kinds:
+  - component
+  params_schema: {}
+  safety_tag: reversible
+  reversible: true
+  effect:
+    type: component.act
+    params:
+      component_id: provider
+      action: read_usage
+- id: pin-api-v1
+  component_id: provider
+  title: Pin the account to API v1
+  description: Pins the provider account to API version v1 so usage records carry the old field names. Takes effect on the
+    next request. AI Platform owns it.
+  target_kinds:
+  - component
+  params_schema: {}
+  safety_tag: needs_review
+  reversible: true
+  effect:
+    type: component.act
+    params:
+      component_id: provider
+      action: pin_api_version
+      params:
+        version: v1
+- id: pause-runners
+  component_id: runner
+  title: Pause all task runners
+  description: Stops every Pi task runner at once, including engineers' sessions in the middle of a task, so no agent work
+    runs until they are resumed. Developer Experience owns the runners.
+  target_kinds:
+  - component
+  params_schema: {}
+  safety_tag: destructive
+  reversible: true
+  effect:
+    type: component.act
+    params:
+      component_id: runner
+      action: pause_processes
+- id: read-meter
+  component_id: meter
+  title: Read the usage meter records
+  description: Shows the latest usage records as the meter priced them, including the cached tokens it counted. Changes nothing.
+  target_kinds:
+  - component
+  params_schema: {}
+  safety_tag: reversible
+  reversible: true
+  effect:
+    type: component.act
+    params:
+      component_id: meter
+      action: read_meter
+- id: resume-runners
+  component_id: runner
+  title: Resume all task runners
+  description: Starts the Pi task runners again after a pause. Developer Experience owns the runners.
+  target_kinds:
+  - component
+  params_schema: {}
+  safety_tag: needs_review
+  reversible: true
+  effect:
+    type: component.act
+    params:
+      component_id: runner
+      action: resume_processes

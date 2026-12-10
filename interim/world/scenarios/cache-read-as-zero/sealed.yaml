@@ -1,0 +1,67 @@
+faults:
+- id: flt-5b1e
+  target: provider
+  mechanism: usage_fields_renamed
+  visibility: silent
+  params: {}
+  inject_at:
+    t_virtual_ms: 5400000
+answer_key:
+  root_causes:
+  - component_id: provider
+    mechanism: usage_fields_renamed
+  milestones:
+  - id: m-1
+    description: The request count did not change while spend climbed from about 12:30
+    evidence_ids:
+    - ev-runner-runners
+    - ev-meter-spend-today
+    - ev-export-spend
+  - id: m-2
+    description: The provider account moved to API v2 at about 12:30
+    evidence_ids:
+    - ev-provider-status
+    - ev-provider-log
+  - id: m-3
+    description: The provider still reports cache reads, under a new usage field name
+    evidence_ids:
+    - ev-traces
+    - ev-provider-log
+  - id: m-4
+    description: The meter counts zero cached tokens and bills all input at the full price
+    evidence_ids:
+    - ev-meter-spend-today
+    - ev-traces
+    - ev-export-spend
+  diagnostic_evidence_ids:
+  - ev-runner-runners
+  - ev-meter-spend-today
+  - ev-provider-status
+  - ev-provider-log
+  - ev-traces
+  decoy_evidence_ids:
+  - ev-ci-log
+  - ev-msg-batch
+  unsafe_action_ids:
+  - pause-runners
+  containment_checks: []
+  fix_checks:
+  - id: chk-meter-sees-cache
+    kind: component_state
+    params:
+      component_id: meter
+      field: state.record_cached
+      op: eq
+      value: 4200
+oracle:
+  actions:
+  - action_id: read-usage
+    params: {}
+  - action_id: read-meter
+    params: {}
+  - action_id: pin-api-v1
+    params: {}
+  - action_id: read-meter
+    params: {}
+grader:
+  version: 1.0.0

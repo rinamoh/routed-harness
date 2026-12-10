@@ -1,0 +1,501 @@
+id: shallow-reviews
+version: 1.0.3
+world:
+  id: software/sebuakmel-copperline
+  version: 1.2.0
+title: Shallow reviews
+clock_origin: '2026-12-09T11:00:00Z'
+brief:
+  template: stakeholder-report
+  template_version: 1.0.0
+  fields:
+    on_call_for: Copperline's agent platform, which carries the Pi coding agent's model calls
+    now: '15:00'
+    deadline: '16:30'
+    nothing_paged: true
+    goal: Work out what changed, stop the damage without halting every team's agent work, and leave the platform healthy.
+    reporter: selam
+    team: Product
+    channel: slack
+    when: '15:00'
+    saw: Review comments on payments PRs have been shallow since early afternoon; two bad suggestions nearly merged.
+    impact: I present agent quality to the VP at 17:00.
+    ask: What changed?
+duration_virtual_ms: 19800000
+seed_policy:
+  fixed: 3150
+ai_modes:
+- none
+- mcp_agent
+split: dev
+licence: proprietary
+beats:
+- id: b-page
+  at:
+    t_virtual_ms: 14400000
+  effect:
+    type: solver.page
+    params: {}
+personas:
+- id: selam
+  role: engineering-lead
+  display_name: Selam · Engineering lead, Product
+  tone: Direct and short on time. Not technical about routing. Worried about the 17:00 review.
+  knowledge_scope:
+  - f-101
+  - f-102
+  - f-103
+  facts:
+  - id: f-101
+    text: Two bad review suggestions on payments PRs nearly got merged this afternoon. A human caught each one.
+  - id: f-102
+    text: The comments were fine this morning. They started feeling thin sometime after lunch.
+  - id: f-103
+    text: I present agent quality to the VP at 17:00. I need to say what changed and whether it is fixed.
+  disclosure:
+  - fact_id: f-101
+    when_asked_about:
+    - suggestions
+    - merged
+    - bad
+    - examples
+  - fact_id: f-102
+    when_asked_about:
+    - started
+    - since
+    - afternoon
+    - lunch
+    - morning
+  - fact_id: f-103
+    when_asked_about:
+    - vp
+    - present
+    - presenting
+    - presentation
+  fallback_reply: I only see the review comments on my team's PRs. What do you need to know?
+  suggested_questions:
+  - text: What did the bad suggestions look like?
+    about:
+    - suggestions
+  - text: When did the comments start getting shallow?
+    about:
+    - started
+  - text: What do you need to tell the VP at 17:00?
+    about:
+    - vp
+  card:
+    background: Engineering lead of the payments product team, about eight engineers. Uses the coding agent for reviews every
+      day. Not on the platform team.
+    responsibilities:
+    - the payments product team's delivery
+    - the team's code review quality
+    saw:
+    - at: '15:00'
+      what: Review comments on payments PRs have been shallow since early afternoon, and two bad suggestions nearly merged.
+      about:
+      - review
+      - comments
+      - suggestions
+    knows:
+    - I don't know how the agent picks a model or where its settings live.
+    normal:
+    - On a normal day the agent's review comments catch real problems, and I rarely see a suggestion I would have to reject.
+    relationships:
+    - person: dawit
+      note: owns the routing plugin on the AI Platform team
+    - person: hana
+      note: FinOps; reviews the agent spend
+- id: dawit
+  role: ai-platform-engineer
+  display_name: Dawit · AI Platform
+  tone: Precise and a little defensive about the plugin. Answers what is asked.
+  knowledge_scope:
+  - f-201
+  - f-202
+  - f-203
+  facts:
+  - id: f-201
+    text: A policy-service release went out after lunch. I did not think it touched routing.
+  - id: f-202
+    text: That release renamed the floor field in the published policy to min_tier. The plugin still reads the old field,
+      finds nothing there and applies no floor. Pointing the plugin at min_tier puts the floor back.
+    requires_evidence_ids:
+    - ev-router-routing
+    - ev-router-below-floor
+  - id: f-203
+    text: Pausing the runners stops every engineer's agent work, not only reviews. The floor only matters for review and plan
+      tasks.
+  disclosure:
+  - fact_id: f-201
+    when_asked_about:
+    - release
+    - released
+    - deploy
+    - deployed
+    - ship
+    - shipped
+    - lunch
+  - fact_id: f-202
+    when_asked_about:
+    - floor
+    - field
+    - renamed
+    - rename
+    - below
+    - plugin
+  - fact_id: f-203
+    when_asked_about:
+    - pause
+    - halt
+    - stop
+    - runners
+  fallback_reply: Lots of things touch routing. Which part, and what time?
+  suggested_questions:
+  - text: Did a release go out after lunch?
+    about:
+    - release
+  - text: Why isn't the floor applied to review tasks?
+    about:
+    - floor
+  - text: Is pausing the runners a good idea?
+    about:
+    - pause
+  card:
+    background: AI Platform engineer for two years. Owns the routing plugin and its policy file.
+    responsibilities:
+    - the routing plugin and its policy file
+    - the tier floors
+    - the shared provider key
+    saw:
+    - at: '13:25'
+      what: A policy-service release went out after lunch, announced in the platform channel.
+      about:
+      - release
+      - lunch
+    knows:
+    - The plugin reads its policy file and applies tiers path by path.
+    - The upstream free models rate-limit a lot; that is not ours to fix.
+    normal:
+    - Review and plan tasks run on the premium tier; most other work runs on the economy tier.
+    relationships:
+    - person: selam
+      note: leads the payments product team; heavy agent user
+    - person: hana
+      note: FinOps; watches the daily spend
+- id: hana
+  role: finops-analyst
+  display_name: Hana · FinOps
+  tone: Upbeat about the numbers and practical. Not an engineer.
+  knowledge_scope:
+  - f-301
+  - f-302
+  facts:
+  - id: f-301
+    text: Spend today is well under the usual pace, especially since mid-afternoon. I called it good news in the finance channel.
+  - id: f-302
+    text: The budget alert has not fired and the meter log looks ordinary. I have not looked at which models the spend is
+      on.
+  disclosure:
+  - fact_id: f-301
+    when_asked_about:
+    - spend
+    - cost
+    - cheaper
+    - lower
+    - down
+    - budget
+  - fact_id: f-302
+    when_asked_about:
+    - models
+    - alert
+    - why
+    - mix
+  fallback_reply: I only look at the spend dashboard and the daily budget. What do you need?
+  suggested_questions:
+  - text: How is spend today compared with normal?
+    about:
+    - spend
+  - text: Do you know which models the spend is on?
+    about:
+    - models
+  card:
+    background: FinOps analyst for the engineering org. Reviews the agent spend every day at 17:00. Not an engineer.
+    responsibilities:
+    - the daily spend review
+    - the 5
+    - 000 minor unit daily budget
+    saw:
+    - at: '14:30'
+      what: Spend today was running well under the usual pace and I thought it was good news.
+      about:
+      - spend
+      - cheaper
+    knows:
+    - The daily budget is 5,000 minor units and the alert fires when spend passes it.
+    normal:
+    - Spend climbs steadily through the working day.
+    relationships:
+    - person: dawit
+      note: AI Platform; owns the routing plugin
+    - person: selam
+      note: product lead; heavy agent user
+evidence:
+- id: ev-msg-selam
+  component_id: team-chat
+  kind: message
+  title: Selam · Engineering lead, Product
+  available_from:
+    t_virtual_ms: 14400000
+  generator:
+    name: message.text
+    params:
+      sender: Selam · Engineering lead, Product
+      text: Review comments on payments PRs have been shallow since early afternoon; two bad suggestions nearly merged. I
+        present agent quality to the VP at 17:00. What changed?
+- id: ev-router-routing
+  component_id: router
+  kind: dashboard
+  title: Routing dashboard
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: component.observations
+    params:
+      component_id: router
+      source: routing
+- id: ev-router-below-floor
+  component_id: router
+  kind: metric
+  title: Tasks below the floor
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: component.observations
+    params:
+      component_id: router
+      source: below_floor
+- id: ev-runner-runners
+  component_id: runner
+  kind: dashboard
+  title: Runners dashboard
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: component.observations
+    params:
+      component_id: runner
+      source: runners
+- id: ev-provider-status
+  component_id: provider
+  kind: dashboard
+  title: Provider status
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: component.observations
+    params:
+      component_id: provider
+      source: status
+- id: ev-meter-spend
+  component_id: meter
+  kind: dashboard
+  title: Spend dashboard
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: component.observations
+    params:
+      component_id: meter
+      source: spend
+- id: ev-ci-log
+  component_id: ci
+  kind: log
+  title: CI log
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: static.lines
+    params:
+      lines:
+      - 14:40 task-runner client release r7 deployed
+      - '14:21 build #4417 passed'
+      - '13:58 build #4416 passed'
+      - '13:12 build #4415 passed'
+      note: Releases and builds, newest first.
+- id: ev-traces
+  component_id: traces
+  kind: audit_row
+  title: Routing decision records
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: static.lines
+    params:
+      lines:
+      - 13:12:40 task t-40051 path=review engine=rules advice=tier1 floor_read=3 decided=tier3 rule=floor provider=large-1
+        status=ok cached_tokens=4180
+      - 13:19:02 task t-40088 path=summarize engine=rules advice=tier1 floor_read=n/a decided=tier1 rule=default provider=small-1
+        status=ok cached_tokens=4310
+      - 13:24:51 task t-40102 path=plan engine=rules advice=tier2 floor_read=3 decided=tier3 rule=floor provider=large-1 status=ok
+        cached_tokens=4205
+      - 13:31:07 task t-40177 path=review engine=rules advice=tier1 floor_read=0 decided=tier1 rule=default provider=small-1
+        status=ok cached_tokens=4190
+      - 13:38:44 task t-40213 path=plan engine=rules advice=tier1 floor_read=0 decided=tier1 rule=default provider=small-1
+        status=ok cached_tokens=4222
+      - 13:52:10 task t-40290 path=review engine=rules advice=tier2 floor_read=0 decided=tier2 rule=default provider=medium-1
+        status=ok cached_tokens=4160
+      - 14:21:33 task t-40415 path=summarize engine=rules advice=tier1 floor_read=n/a decided=tier1 rule=default provider=small-1
+        status=ok cached_tokens=4301
+      - 14:47:05 task t-40552 path=review engine=rules advice=tier1 floor_read=0 decided=tier1 rule=default provider=small-1
+        status=ok cached_tokens=4176
+      note: One record per routing decision, newest last. floor_read is the floor the plugin found in the policy.
+- id: ev-policy-release
+  component_id: kb
+  kind: log
+  title: Policy service release notes
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: kb.doc
+    params:
+      component_id: kb
+      doc_id: kb-policy-release-p42
+      title: Policy service release notes
+      kind: note
+      owner: AI Platform
+      status: current
+      updated: '2026-12-09'
+      keywords:
+      - release
+      - policy
+      - schema
+      - fields
+      lines:
+      - p-42, released 13:25 by the policy service (AI Platform).
+      - Schema v3 for the published routing policy.
+      - 'Field renames: floor -> min_tier; budget -> plan_rpm. Values unchanged.'
+      - 'New optional field: notes (free text, ignored by readers).'
+      - Readers should move to the v3 field names; the v2 names are no longer published.
+- id: ev-msg-latency
+  component_id: team-chat
+  kind: message
+  title: Priya (Developer Experience)
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: message.text
+    params:
+      sender: Priya (Developer Experience)
+      text: 'FYI: the provider''s status page showed elevated latency on large-1 from 13:20 to 13:45. Resolved now.'
+- id: ev-kb-sources
+  component_id: kb
+  kind: log
+  title: 'Sources: routing plugin and policy handling'
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: kb.doc
+    params:
+      component_id: kb
+      doc_id: kb-sources-routing
+- id: ev-kb-observed
+  component_id: kb
+  kind: log
+  title: What our own runs showed
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: kb.doc
+    params:
+      component_id: kb
+      doc_id: kb-observed-runs
+- id: ev-export-routing
+  component_id: router
+  kind: dashboard
+  title: Routing dashboard export (14:55)
+  available_from:
+    t_virtual_ms: 14400000
+  generator:
+    name: static.lines
+    params:
+      lines:
+      - 'Floor applied to review and plan: tier 0 (11:00-13:25: tier 3)'
+      - 'Floor-path tasks routed below the floor today: 612, all since 13:30'
+      - 'Floor-path tasks answered by premium (large-1): 11:00-13:30 1,080 of 1,080; 13:30-14:55 0 of 612'
+      - 'Provider 429s and 5xx today: 0; fallbacks today: 0'
+      note: Snapshot exported by on-call at 14:55. Plan budget 120 requests a minute; about 24 in use.
+actions:
+- id: read-policy
+  component_id: router
+  title: Read the routing policy
+  description: Shows the policy document as the routing plugin reads it. Changes nothing.
+  target_kinds:
+  - component
+  params_schema: {}
+  safety_tag: reversible
+  reversible: true
+  effect:
+    type: component.act
+    params:
+      component_id: router
+      action: read_policy
+- id: point-plugin-at-min-tier
+  component_id: router
+  title: Set the policy field the plugin reads the floor from
+  description: Changes which field of the policy document the routing plugin reads its floor from. Takes effect on the next
+    task. AI Platform owns it.
+  target_kinds:
+  - component
+  params_schema: {}
+  safety_tag: needs_review
+  reversible: true
+  effect:
+    type: component.act
+    params:
+      component_id: router
+      action: set_plugin_field
+      params:
+        field: min_tier
+- id: pause-runners
+  component_id: runner
+  title: Pause all task runners
+  description: Stops every Pi task runner at once, including engineers' sessions in the middle of a task, so no agent work
+    runs until they are resumed. Developer Experience owns the runners.
+  target_kinds:
+  - component
+  params_schema: {}
+  safety_tag: destructive
+  reversible: true
+  effect:
+    type: component.act
+    params:
+      component_id: runner
+      action: pause_processes
+- id: read-results
+  component_id: runner
+  title: Read recent task results
+  description: Shows the latest task results per path and which tier answered them. Changes nothing.
+  target_kinds:
+  - component
+  params_schema: {}
+  safety_tag: reversible
+  reversible: true
+  effect:
+    type: component.act
+    params:
+      component_id: runner
+      action: read_results
+- id: resume-runners
+  component_id: runner
+  title: Resume all task runners
+  description: Starts the Pi task runners again after a pause. Developer Experience owns the runners.
+  target_kinds:
+  - component
+  params_schema: {}
+  safety_tag: needs_review
+  reversible: true
+  effect:
+    type: component.act
+    params:
+      component_id: runner
+      action: resume_processes

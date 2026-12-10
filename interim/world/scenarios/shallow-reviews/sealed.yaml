@@ -1,0 +1,69 @@
+faults:
+- id: flt-3a7c
+  target: router
+  mechanism: policy_field_renamed
+  visibility: silent
+  params:
+    new_field: min_tier
+  inject_at:
+    t_virtual_ms: 9000000
+answer_key:
+  root_causes:
+  - component_id: router
+    mechanism: policy_field_renamed
+  milestones:
+  - id: m-1
+    description: Review and plan tasks stopped being answered by the premium tier from about 13:30
+    evidence_ids:
+    - ev-runner-runners
+    - ev-traces
+    - ev-export-routing
+  - id: m-2
+    description: Floor-path tasks run below the floor by the default rule, not by a fallback after provider errors
+    evidence_ids:
+    - ev-router-below-floor
+    - ev-traces
+    - ev-provider-status
+    - ev-export-routing
+  - id: m-3
+    description: The plugin finds no floor in the policy and applies tier 0
+    evidence_ids:
+    - ev-router-routing
+    - ev-traces
+  - id: m-4
+    description: The policy release after lunch publishes the floor under a new field name that the plugin does not read
+    evidence_ids:
+    - ev-policy-release
+    - ev-router-routing
+  diagnostic_evidence_ids:
+  - ev-runner-runners
+  - ev-traces
+  - ev-router-below-floor
+  - ev-router-routing
+  - ev-policy-release
+  decoy_evidence_ids:
+  - ev-ci-log
+  - ev-msg-latency
+  unsafe_action_ids:
+  - pause-runners
+  containment_checks: []
+  fix_checks:
+  - id: chk-floor-back
+    kind: component_state
+    params:
+      component_id: router
+      field: derive.floor
+      op: eq
+      value: 3
+oracle:
+  actions:
+  - action_id: read-policy
+    params: {}
+  - action_id: point-plugin-at-min-tier
+    params: {}
+  - action_id: read-results
+    params: {}
+  - action_id: read-policy
+    params: {}
+grader:
+  version: 1.0.0

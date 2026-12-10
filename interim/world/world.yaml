@@ -1,0 +1,352 @@
+id: software/copperline
+version: 1.2.0
+domain: software
+title: Copperline agent platform
+description: |-
+  Copperline is a Toronto payments company. About 220 engineers run the Pi coding agent every day. Pi sends each model call through a routing plugin that picks a model tier, and the calls go to an OpenRouter-style gateway in front of the model vendors, on one shared team key.
+
+  This world shows that path end to end: the task runners, the router, the provider and the usage meter, plus the routing decision records, knowledge base, #agent-tooling chat and CI that engineers use around it.
+
+  ## Notes on the four kit components
+
+  Tags: [model setting] is a default of this world's component, not a claim about any real vendor; [documented: <source>] is stated in that source; [observed 9 Dec] was seen in our own Pi runs on 9 Dec and is not documented.
+
+  **Pi task runners** (owner: Developer Experience). Continuous: 4 processes, each sending 6 tasks a minute by default. [model setting] About 30% of tasks are on the review and plan paths; the rest are summaries and other work. [model setting] Roughly 70% of each prompt is a repeated prefix that the provider can cache. [model setting] A typical task is about 6,000 input tokens and 500 output tokens. Paged: Developer Experience on-call. Engineers raise problems in #agent-tooling.
+
+  **Model router** (our routing plugin; owner: AI Platform). Continuous; the routing dashboard refreshes every 5 minutes. The plugin reads a versioned policy file, policy.yaml. Two decision engines sit behind one interface: engine 1 applies rules to session signals and uses no LLM; engine 2 is a hosted decision model. The engines only advise; the policy decides, and task text cannot push a floor down. /route explains the latest routing decisions in plain words. One command switches routing off and pins Pi to a single model. At the end of each task the plugin gives a receipt with the model mix, the cost and the cache hit rate. [model setting] Review and plan tasks must run at tier 3 (premium) or above; other tasks default to tier 1 (economy). The plugin reads the floor from the policy document. [model setting] The plan budget is 120 requests a minute, counted across all processes on the shared key. [model setting] On a 429 or 5xx the router retries once, one tier down, and never below a floor path's floor. Paged: AI Platform on-call.
+
+  **LLM provider API** (owner: AI Platform, account owner). Continuous; the status dashboard refreshes every 5 minutes. An OpenRouter-style gateway in front of the model vendors, used on one shared team key. Three tiers, each standing for one model in our pool from two vendors (NVIDIA and Google):
+  - small-1 (economy, tier 1) = nvidia/nemotron-3.5-lightning. [documented: OpenRouter model page, opened 10 Dec] $0.025 input, $0.12 output and $0.0125 cache read per million tokens.
+  - medium-1 (standard, tier 2) = google/gemma-4-31b-it. [documented: OpenRouter model page, opened 10 Dec] $0.10 input, $0.34 output and $0.10 cache read per million tokens on the default host (cache read is no cheaper than fresh input there; another host lists $0.075).
+  - large-1 (premium, tier 3) = nvidia/nemotron-3.5-super-vl. [documented: OpenRouter model page, opened 10 Dec] $0.10 input, $0.40 output and $0.08 cache read per million tokens.
+  The priciest input price is 4 times the cheapest.
+
+  Prompt caches: [documented: OpenRouter usage accounting] a cache-write count is returned only for models with explicit caching and a cache-write price; none of our three models lists a cache-write price or a cache lifetime. For comparison: [documented: Anthropic prompt caching docs] Anthropic caches last 5 minutes by default (1 hour as an option), writes cost 1.25 times the input price (2 times for 1 hour) and reads 0.1 times; [documented: OpenAI prompt caching announcement] OpenAI caches are usually cleared after 5 to 10 minutes of inactivity and always within an hour of last use.
+
+  How the simulation simplifies the provider: [model setting] tier input prices are 25, 80 and 300 minor units per million tokens, so tier differences show clearly on the dashboards (real input prices differ 4 times, not 12 times); cached input is billed at 10% of the input price, Anthropic's documented read rate (our real hosts charge 50% to 100%); output is billed at 5 times the input price; cache lifetime is not simulated. [model setting] Limits per key: 120 requests and 400,000 tokens a minute. [model setting] The account's default responses follow API version v1. [observed 9 Dec] Upstream 429s come from a shared pool, even within our own key's limits (seen on OpenRouter free models). [observed 9 Dec] One model reported cache reads in its usage; another never did. [observed 9 Dec] Cache writes were never reported. Paged: AI Platform on-call.
+
+  **Cost and usage meter** (owner: FinOps). Continuous; the spend dashboard refreshes every 5 minutes; the daily budget is 5,000 minor units. [model setting] The meter reads cached input tokens from the provider's usage records. [model setting] Alerts when spend today passes the daily budget. [observed 9 Dec] Usage records never carried cache writes. Paged: FinOps on-call when the budget alert fires.
+
+  ## Sources (opened 9-10 Dec 2026) and what we observed
+  Every provider and Pi behaviour above is taken from these pages or from our own runs. The knowledge base holds the details with links: kb-sources-usage, kb-sources-routing, kb-observed-runs.
+  - OpenRouter usage accounting: https://openrouter.ai/docs/cookbook/administration/usage-accounting
+  - OpenRouter model pages: https://openrouter.ai/models/nvidia/nemotron-3.5-lightning-20260807 ; https://openrouter.ai/models/nvidia/nemotron-3.5-super-vl ; https://openrouter.ai/google/gemma-4-31b-it/api
+  - Anthropic prompt caching: https://platform.claude.com/en/docs/build-with-claude/prompt-caching
+  - OpenAI prompt caching: https://developers.openai.com/api/docs/guides/prompt-caching ; OpenAI prompt caching announcement: https://openai.com/index/api-prompt-caching
+  - Pydantic configuration (extra fields): https://pydantic.dev/docs/validation/latest/api/pydantic/config/
+  - Pi extensions: https://pi.dev/docs/latest/extensions ; Pi changelog: https://pi.dev/changelog ; Pi model catalogue (OpenRouter): https://pi.dev/models?provider=openrouter
+  - Observed: our Pi 1.8.0 session of 9 Dec 2026 (01a259a9-c40a-702e-b775-d484a8807b11) and our Harbor 0.28.0 oracle run of 9 Dec 2026; raw files in interim/evidence/ and runs/ of our repository.
+components:
+- id: runner
+  use: software/task-runner@1.0.0
+  title: Pi task runners
+  layout:
+    col: 0
+    row: 0
+- id: router
+  use: software/model-router@1.0.0
+  title: Model router
+  layout:
+    col: 1
+    row: 0
+- id: provider
+  use: software/llm-provider@1.0.0
+  title: LLM provider API
+  layout:
+    col: 2
+    row: 0
+- id: meter
+  use: software/usage-meter@1.0.0
+  title: Cost and usage meter
+  layout:
+    col: 2
+    row: 1
+- id: traces
+  use: builtin/audit_log@1
+  title: Routing decision records
+  layout:
+    col: 1
+    row: 1
+  props:
+    team: ai-platform
+    label: AUDIT LOG
+    stat: routing decisions
+    card:
+      purpose: 'One record for each routing decision: the engine inputs and advice, the policy rule that fired, the stay-versus-switch cost estimate, the provider-reported usage and the task outcome. On-call reads them, and /route reads them to explain decisions.'
+      owner: AI Platform
+      schedule: Continuous; one record for each routing decision.
+      quirks:
+      - Read-only for solvers.
+      - Not paged; on-call reads it, and /route reads it to explain decisions.
+- id: kb
+  use: builtin/knowledge_base@1
+  title: Copperline knowledge base
+  layout:
+    col: 1
+    row: 2
+  props:
+    team: ai-platform
+    label: KNOWLEDGE BASE
+    stat: 6 docs
+    card:
+      purpose: The routing policy, the routing runbook, the provider price and cache notes, the source pages behind them, and what our own runs showed.
+      owner: AI Platform
+      schedule: Reviewed when the routing or provider setup changes.
+      quirks:
+      - Read-only for solvers.
+      - Not paged.
+    docs:
+    - id: kb-routing-policy
+      title: Routing policy for the Pi coding agent
+      kind: policy
+      owner: AI Platform
+      status: current
+      updated: '2026-11-20'
+      keywords:
+      - routing
+      - policy
+      - tier
+      - floor
+      - fallback
+      - budget
+      lines:
+      - 'Tiers: 1 = economy (small-1), 2 = standard (medium-1), 3 = premium (large-1).'
+      - 'Paths: review and plan are floor paths. Every other path defaults to tier 1.'
+      - 'Floor: floor paths run at tier 3 or above. The plugin reads the floor from the policy document.'
+      - 'Fallback: on a 429 or 5xx the router retries once, one tier down, and never below a floor path''s floor.'
+      - 'Budget: the plan allows 120 requests a minute on the shared team key, counted across all processes.'
+    - id: kb-routing-runbook
+      title: Routing runbook
+      kind: runbook
+      owner: AI Platform
+      status: current
+      updated: '2026-11-20'
+      keywords:
+      - routing
+      - runbook
+      - dashboard
+      - policy
+      - oncall
+      lines:
+      - '1. Open the routing dashboard (refreshes every 5 minutes): tasks per tier, tasks below the floor, provider 429s.'
+      - '2. Open the provider status dashboard: requests ok, 429s, 5xx, average latency.'
+      - '3. Open the usage meter: spend today against the 5,000 daily budget.'
+      - 4. Read the policy document with the read_policy action to see the floor the router applies.
+      - 5. Page AI Platform on-call for routing or provider questions, and FinOps on-call for budget alerts.
+      - '6. Post what you find in #agent-tooling.'
+    - id: kb-provider-prices-cache
+      title: Provider prices and cache notes
+      kind: note
+      owner: AI Platform
+      status: current
+      updated: '2026-12-10'
+      keywords:
+      - prices
+      - cache
+      - usage
+      - pool
+      - lifetime
+      - '429'
+      - free
+      lines:
+      - 'Our pool, two vendors: small-1 = nvidia/nemotron-3.5-lightning, medium-1 = google/gemma-4-31b-it, large-1 = nvidia/nemotron-3.5-super-vl.'
+      - '[documented: OpenRouter model pages, opened 10 Dec; links in kb-sources-usage] Per million tokens, input / output / cache read: lightning $0.025 / $0.12 / $0.0125; gemma $0.10 / $0.34 / $0.10 (another host $0.075); super-vl $0.10 / $0.40 / $0.08.'
+      - '[documented: OpenRouter usage accounting] A cache-write count comes back only for models with explicit caching and a cache-write price. None of our three models lists a cache-write price or a cache lifetime.'
+      - '[documented: Anthropic prompt caching docs] For comparison: caches last 5 minutes by default (1 hour as an option); writes cost 1.25 times the input price (2 times for 1 hour); reads cost 0.1 times.'
+      - '[documented: OpenAI prompt caching announcement] For comparison: caches are usually cleared after 5 to 10 minutes of inactivity and always within an hour of last use.'
+      - '[model setting] In this simulation: input 25 / 80 / 300 minor units per million tokens for tiers 1 / 2 / 3 (scaled so tier differences show clearly), cached input at 10% of the input price, output at 5 times the input price; cache lifetime is not simulated.'
+      - '[model setting] Limits per key: 120 requests and 400,000 tokens a minute.'
+      - '[observed 9 Dec] Upstream 429s come from a shared pool, even within our own key''s limits (seen on OpenRouter free models).'
+      - '[observed 9 Dec] One model reported cache reads in its usage; another never did. Cache writes were never reported.'
+    - id: kb-sources-usage
+      title: Sources for usage fields, cache prices and lifetimes
+      kind: note
+      owner: AI Platform
+      status: current
+      updated: '2026-12-10'
+      keywords:
+      - sources
+      - usage
+      - cache
+      - cached
+      - fields
+      - prices
+      - lifetime
+      - openrouter
+      - anthropic
+      - openai
+      lines:
+      - 'All pages opened 9-10 Dec 2026. Each line: source, link, the fact we rely on.'
+      - 'OpenRouter usage accounting, https://openrouter.ai/docs/cookbook/administration/usage-accounting : usage reports cached_tokens (read from cache) and cache_write_tokens; cache_write_tokens is returned only for models with explicit caching and a cache-write price.'
+      - 'OpenAI prompt caching, https://developers.openai.com/api/docs/guides/prompt-caching : Chat Completions reports cache reads as usage.prompt_tokens_details.cached_tokens; the Responses API reports the same count as usage.input_tokens_details.cached_tokens. Same number, different field path.'
+      - 'OpenAI prompt caching announcement, https://openai.com/index/api-prompt-caching : caches are usually cleared after 5 to 10 minutes of inactivity and always within an hour of last use.'
+      - 'Anthropic prompt caching, https://platform.claude.com/en/docs/build-with-claude/prompt-caching : default cache lifetime 5 minutes, refreshed free on each use; 5-minute writes cost 1.25 times the input price; usage fields cache_read_input_tokens and cache_creation_input_tokens.'
+      - 'OpenRouter, https://openrouter.ai/models/nvidia/nemotron-3.5-lightning-20260807 : nemotron-3.5-lightning $0.025 input, $0.12 output, $0.0125 cache read per million tokens; no cache-write price listed.'
+      - 'OpenRouter, https://openrouter.ai/models/nvidia/nemotron-3.5-super-vl : nemotron-3.5-super-vl $0.10 input, $0.40 output, $0.08 cache read per million tokens; no cache-write price listed.'
+      - 'OpenRouter, https://openrouter.ai/google/gemma-4-31b-it/api : gemma-4-31b-it $0.10 input, $0.34 output, $0.10 cache read per million tokens on the default host; no cache-write price listed.'
+    - id: kb-sources-routing
+      title: Sources for the routing plugin's policy handling
+      kind: note
+      owner: AI Platform
+      status: current
+      updated: '2026-12-10'
+      keywords:
+      - sources
+      - policy
+      - floor
+      - field
+      - config
+      - plugin
+      - pi
+      - extension
+      - default
+      lines:
+      - 'All pages opened 9-10 Dec 2026. Each line: source, link, the fact we rely on.'
+      - 'Pydantic configuration, https://pydantic.dev/docs/validation/latest/api/pydantic/config/ : extra fields default to ignore, so a config key the reader does not know is dropped without an error, and the field it expected keeps its default.'
+      - 'Pi extensions, https://pi.dev/docs/latest/extensions : each provider call runs the hooks before_provider_headers, before_provider_request, after_provider_response and provider_stream_event.'
+      - 'Pi changelog, https://pi.dev/changelog : with an OpenRouter key, Pi lists the models and prices that key may use and saves the list for offline use.'
+      - 'TRP2 Week 1 brief (The Routed Harness), requirement 1: floors for sensitive paths are set by the policy and no decision engine may push a task below them.'
+    - id: kb-observed-runs
+      title: What our own runs showed (9 Dec 2026)
+      kind: note
+      owner: AI Platform with Developer Experience
+      status: current
+      updated: '2026-12-10'
+      keywords:
+      - observed
+      - runs
+      - pi
+      - harbor
+      - cache
+      - usage
+      - '429'
+      - free
+      - prices
+      lines:
+      - 'Setup: Pi 1.8.0 in a node:24 container, OpenRouter free models, session 01a259a9-c40a-702e-b775-d484a8807b11; Harbor 0.28.0. Raw files in interim/evidence/ and runs/ of our repository.'
+      - 'Around 10:40-10:55 local time, google/gemma-4-31b-it:free and a second Google free model returned 429 with upstream_provider_shared_pool; Pi retried 3 times. Our own key was far below its limits.'
+      - '17 usage records in one session: nvidia/nemotron-3.5-super-vl:free never reported a cache read; after a /model switch to nvidia/nemotron-3.5-lightning:free the first call read 0 from cache and later calls read 2,112 tokens.'
+      - 'cacheWrite never appeared in any of the 17 records, and cost was 0 on every record (free models). This matches OpenRouter: write counts come back only for models with explicit caching and a write price.'
+      - 'Pi model catalogue (pi.dev, OpenRouter provider) lists different prices from OpenRouter for all three pool models, for example lightning $0.07 input and $0.04 cache read against OpenRouter $0.025 and $0.0125. Which table Pi used for our key is not yet checked.'
+      - 'Harbor oracle run, 9 Dec: task BerriAI__litellm-14715 from swe-rebench-leaderboard, 1 trial, reward 1.0, 1 min 16 s. The oracle uses no model, so its token and cost fields are empty.'
+- id: team-chat
+  use: builtin/chat@1
+  title: '#agent-tooling chat'
+  layout:
+    col: 0
+    row: 2
+  props:
+    team: dev-experience
+    label: TEAM CHAT
+    stat: '#agent-tooling'
+    card:
+      purpose: The channel where engineers ask about the coding agent, the router and the provider, and where on-call posts what it finds.
+      owner: Developer Experience
+      schedule: Always open; busiest in working hours.
+      quirks:
+      - Not paged; on-call watches it.
+    threads:
+    - id: agent-tooling
+      title: '#agent-tooling'
+      messages:
+      - at_min: 5
+        sender: Priya (Developer Experience)
+        text: 'Reminder: the shared key allows 120 requests a minute across everyone, so stagger big batch jobs.'
+      - at_min: 40
+        sender: Aisha (FinOps)
+        text: 'Reminder: FinOps reviews the spend dashboard every day at 17:00.'
+      - at_min: 75
+        sender: Priya (Developer Experience)
+        text: Agent pull requests run the same CI checks as everyone's.
+      - at_min: 120
+        sender: Tomasz (AI Platform)
+        text: Runbook review is on Thursday if anyone wants to add to it.
+- id: ci
+  use: builtin/worker@1
+  title: CI
+  layout:
+    col: 0
+    row: 1
+  props:
+    team: dev-experience
+    label: WORKER
+    stat: build, test, lint
+    card:
+      purpose: Runs the build, tests and lint for every pull request, including the ones the coding agent opens.
+      owner: Developer Experience
+      schedule: On every push.
+      quirks:
+      - Agent pull requests run the same checks as human ones.
+      - 'Paged: Developer Experience on-call when main is red.'
+connectors:
+- id: c-tasks
+  from: runner.tasks_out
+  to: router.tasks_in
+  kind: query
+- id: c-requests
+  from: router.requests_out
+  to: provider.requests_in
+  kind: query
+- id: c-responses
+  from: provider.responses_out
+  to: router.responses_in
+  kind: query
+- id: c-results
+  from: router.results_out
+  to: runner.results_in
+  kind: query
+- id: c-usage
+  from: provider.usage_out
+  to: meter.usage_in
+  kind: stream
+context:
+  component_cards:
+    runner:
+      purpose: Worker processes that send the coding agent's tasks (review, plan, summarize) to the router and track the results.
+      owner: Developer Experience
+      schedule: 'Continuous: 4 processes, each sending 6 tasks a minute by default.'
+      quirks:
+      - '[model setting] About 30% of tasks are on the review and plan paths; the rest are summaries and other work.'
+      - '[model setting] Roughly 70% of each prompt is a repeated prefix that the provider can cache.'
+      - '[model setting] A typical task is about 6,000 input tokens and 500 output tokens.'
+      - 'Paged: Developer Experience on-call. Engineers raise problems in #agent-tooling.'
+    router:
+      purpose: 'Copperline''s routing plugin for Pi. It picks a model tier for each task from a versioned policy file, policy.yaml, under the shared plan budget. Two decision engines sit behind one interface: engine 1 applies rules to session signals (no LLM); engine 2 is a hosted decision model.'
+      owner: AI Platform
+      schedule: Continuous. The routing dashboard refreshes every 5 minutes.
+      quirks:
+      - '[model setting] Review and plan tasks must run at tier 3 (premium) or above; other tasks default to tier 1 (economy).'
+      - The plugin reads the floor from the policy document.
+      - '[model setting] The plan budget is 120 requests a minute, counted across all processes on the shared key.'
+      - '[model setting] On a 429 or 5xx the router retries once, one tier down, and never below a floor path''s floor.'
+      - The engines only advise; the policy decides, and task text cannot push a floor down.
+      - /route explains the latest routing decisions in plain words.
+      - One command switches routing off and pins Pi to a single model.
+      - A receipt at the end of each task shows the model mix, the cost and the cache hit rate.
+      - 'Paged: AI Platform on-call.'
+    provider:
+      purpose: 'The OpenRouter-style gateway behind Copperline''s routing plugin, in front of the model vendors and used on one shared team key: three model tiers, per-key rate limits, token usage and pricing.'
+      owner: AI Platform (account owner)
+      schedule: Continuous. The status dashboard refreshes every 5 minutes.
+      quirks:
+      - 'Three tiers from two vendors: small-1 (economy, tier 1) = nvidia/nemotron-3.5-lightning; medium-1 (standard, tier 2) = google/gemma-4-31b-it; large-1 (premium, tier 3) = nvidia/nemotron-3.5-super-vl.'
+      - '[documented: OpenRouter model pages, opened 10 Dec] Per million tokens, input / output / cache read: lightning $0.025 / $0.12 / $0.0125; gemma $0.10 / $0.34 / $0.10; super-vl $0.10 / $0.40 / $0.08.'
+      - '[documented: OpenRouter usage accounting] No cache-write price and no cache lifetime are listed for these models; a cache-write count is returned only for models with explicit caching.'
+      - '[documented: Anthropic prompt caching docs] Reference: 5-minute default cache lifetime (1 hour optional); writes 1.25 times the input price, reads 0.1 times.'
+      - '[documented: OpenAI prompt caching announcement] Reference: caches cleared after 5 to 10 minutes of inactivity, always within an hour.'
+      - '[model setting] Simulated prices are scaled: input 25 / 80 / 300 minor units per million tokens, cached input at 10%, output at 5 times input; cache lifetime is not simulated.'
+      - '[model setting] Limits per key: 120 requests and 400,000 tokens a minute.'
+      - '[model setting] The account''s default responses follow API version v1.'
+      - '[observed 9 Dec] Upstream 429s come from a shared pool, even within our own key''s limits (seen on OpenRouter free models).'
+      - '[observed 9 Dec] One model reported cache reads in its usage; another never did.'
+      - '[observed 9 Dec] Cache writes were never reported.'
+      - 'Paged: AI Platform on-call.'
+    meter:
+      purpose: Meters token usage and spend per key from the provider's usage stream, and alerts when the day's budget is passed.
+      owner: FinOps
+      schedule: Continuous. The spend dashboard refreshes every 5 minutes; the daily budget is 5,000 minor units.
+      quirks:
+      - '[model setting] The meter reads cached input tokens from the provider''s usage records.'
+      - '[model setting] Alerts when spend today passes the daily budget.'
+      - '[observed 9 Dec] Usage records never carried cache writes.'
+      - 'Paged: FinOps on-call when the budget alert fires.'

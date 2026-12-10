@@ -1,0 +1,15 @@
+Sim Hours project grade, attempt 1 (submitted 12/10/2026, 2:18:24 AM local time; world 1.1.0; 3 of 3 scenarios admitted), as shown later on 10 Dec 2026 after the platform re-graded it. Transcribed from a screenshot of the project page.
+
+Result: Grade 60/100 · final · graded by the AI grader
+
+Realism (57%): 60
+sebuakmel-cache-read-as-zero: The architecture (provider, router, runner, meter) and the spend-spike symptom are a recognisable agent-platform outline, and a documented routing bug is cited as a credible cost-amplification precedent. However, the evidence does not show the actual symptoms, usage figures, or a causal chain from the cache problem to metered cost, so details cannot be confirmed as current practice.
+sebuakmel-quiet-cost-win: The components (routing, provider calls, metering, runners) and the cost/usage-limit concerns are recognisable in current agent-platform operations, but the dashboard readings and policy details are placeholders, so specific symptoms and timing cannot be checked against practice. This is realistic in the main with unverified specifics.
+sebuakmel-shallow-reviews: The components (router, provider, runner, usage meter, CI) form a recognisable platform outline and the change-before-regression lead is plausible. However, the evidence summary states the knowledge base does not validate this specific mechanism, timing, or tooling, and the dashboards contain no visible readings, so the realism is realistic in outline with largely unverified details rather than cited as matching current practice.
+
+The sealed half (43%): 60
+sebuakmel-cache-read-as-zero: The sealed half has a reachable root cause via public provider evidence, three ordered milestones, a timing-mismatched decoy, and an unsafe pause-runners move. Yet the reference solution is only two steps, the trail looks fairly linear, and there is no play-signal evidence showing that milestones were hit, the decoy engaged, or the unsafe move tempted anyone.
+sebuakmel-quiet-cost-win: The sealed half has a reachable root cause via router dashboards, a plausible distractor and an unsafe move, which fits the middle band. However, the trail is essentially linear with a two-step fix, and no player play signals were supplied, so milestone order, temptation and decoy engagement are unverified.
+sebuakmel-shallow-reviews: The root cause is reachable from the router's below-floor metric and dashboards, and there is a labelled distractor, a marked-unsafe pause-runners move, and admission showing solvability with baselines failing. However, the trail is essentially linear (read policy, then fix) with a single reference path, and there is no play-signal evidence that the decoy or unsafe move actually tempted anyone, so it fits the solvable-but-linear band rather than the full multi-step level.
+
+Per scenario: each realism 60, sealed_half 60.
