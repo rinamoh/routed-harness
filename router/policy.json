@@ -1,0 +1,66 @@
+{
+  "version": "1.0.0",
+  "description": "Routing policy for configurations D and E. Human version: POLICY.md. Prices are published reference prices per 1M tokens (actual spend is $0 on free tiers).",
+  "models": {
+    "low": {
+      "provider": "nvidia",
+      "id": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "company": "NVIDIA",
+      "price_per_mtok": { "input": 0.025, "cache_read": 0.025, "cache_write": 0.0, "output": 0.12 },
+      "price_source": "OpenRouter paid listing for nvidia/nemotron-3.5-lightning-30b-a3b; no cache discount assumed (none published)",
+      "price_checked": "2026-12-11",
+      "cache_lifetime_s": 300
+    },
+    "high": {
+      "provider": "google",
+      "id": "gemini-3.1-flash-lite",
+      "company": "Google",
+      "price_per_mtok": { "input": 0.25, "cache_read": 0.025, "cache_write": 0.0, "output": 1.5 },
+      "price_source": "Google Gemini API pricing page, standard tier",
+      "price_checked": "2026-12-11",
+      "cache_lifetime_s": 300
+    }
+  },
+  "reference_model": {
+    "name": "Claude Opus 5",
+    "price_per_mtok": { "input": 5.0, "cache_read": 0.5, "cache_write": 6.25, "output": 25.0 },
+    "price_source": "Anthropic Claude Opus 5 model page",
+    "price_checked": "2026-12-11",
+    "label": "estimate: what the same tokens would cost on the model Copperline is assumed to run today"
+  },
+  "start_tier": "low",
+  "ceilings": {
+    "max_calls_per_task": 150,
+    "max_reference_cost_usd_per_task": 0.5
+  },
+  "latency_target_s_per_call_p90": 20,
+  "floors": [
+    {
+      "name": "security-sensitive files",
+      "min_tier": "high",
+      "path_globs": ["**/auth/**", "**/security/**", "**/*crypt*", "**/*token*", "**/*secret*", "**/payments/**", "**/*password*"]
+    }
+  ],
+  "rules": {
+    "step_up": {
+      "errors_in_last_3_tool_results": 2,
+      "same_file_edits": 3,
+      "turns_without_progress": 8,
+      "failing_tests_and_turns_without_progress": 3
+    },
+    "step_down": {
+      "clean_turns_on_high": 6
+    },
+    "no_switch": {
+      "cooldown_turns_after_switch": 3,
+      "step_down_horizon_calls": 5,
+      "step_down_requires_saving_over_horizon": true
+    }
+  },
+  "engine2_score": {
+    "weights": { "error_rate": 0.35, "failing_tests": 0.25, "same_file_edits": 0.2, "no_progress": 0.2 },
+    "step_up_at": 0.5,
+    "step_down_at": 0.15,
+    "step_down_clean_turns": 4
+  }
+}

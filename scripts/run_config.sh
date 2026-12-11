@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 # One command to run any configuration through Harbor (deliverable 1).
-# Usage:  scripts/run_config.sh <A|B|B0> <task> [<task> ...]
+# Usage:  scripts/run_config.sh <A|B|D|E|B0> <task> [<task> ...]
 #         scripts/run_config.sh <A|B|B0> @tasks/tuning.txt      (one task name per line)
 # Env:    N=<parallel trials> (default 1)    KEYSLOT=2 uses GEMINI_API_KEY_2 (second Google project)
 # Configs: A  = Pi + routed-harness adapter, pinned to gemini-3.1-flash-lite (pacing + trace, no routing)
 #          B  = Pi + routed-harness adapter, pinned to Nemotron 3.5 Lightning on NVIDIA NIM
+#          D  = adapter + routing, engine 1 (rules); E = adapter + routing, engine 2 (score); start low (NIM)
 #          B0 = stock Harbor Pi adapter, Lightning (how the 11 Dec B evidence/tuning runs were made)
 # Every run: keys from ~/.trp2-keys.env (outside the repo), Pi pinned to 1.8.0, nvm via curl
 # (METHOD=script), setup crashes retried by Harbor, key-leak check, summary table.
@@ -21,9 +22,13 @@ case "$CONFIG" in
       if [ "${KEYSLOT:-1}" = "2" ]; then export GEMINI_API_KEY="${GEMINI_API_KEY_2:?GEMINI_API_KEY_2 not set}"; fi ;;
   B)  MODEL="nvidia/nvidia/nemotron-3.5-lightning-30b-a3b"; KEY="NVIDIA_API_KEY"
       PACE=(--ae PACE_TPM=0 --ae PACE_RPM=30) ;;
+  D|E) MODEL="nvidia/nvidia/nemotron-3.5-lightning-30b-a3b"; KEY="NVIDIA_API_KEY"   # starts on the low tier
+      if [ "${KEYSLOT:-1}" = "2" ]; then export GEMINI_API_KEY="${GEMINI_API_KEY_2:?GEMINI_API_KEY_2 not set}"; fi
+      # the high tier needs the Google key inside the container too; Pace to the stricter (Gemini) limits
+      PACE=(--ae PACE_TPM=230000 --ae PACE_RPM=13 --ae GEMINI_API_KEY="$GEMINI_API_KEY") ;;
   B0) MODEL="nvidia/nvidia/nemotron-3.5-lightning-30b-a3b"; KEY="NVIDIA_API_KEY"
       PACE=(); AGENT=(-a pi) ;;
-  *)  echo "unknown config $CONFIG (D/E added with the routing engines)"; exit 1 ;;
+  *)  echo "unknown config $CONFIG"; exit 1 ;;
 esac
 [ -n "${!KEY:-}" ] || { echo "$KEY is not set in ~/.trp2-keys.env"; exit 1; }
 export PYTHONPATH="$PWD${PYTHONPATH:+:$PYTHONPATH}"

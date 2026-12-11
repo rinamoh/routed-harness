@@ -7,7 +7,8 @@ Changes to Harbor's Pi adapter, and only these:
 2. configure(): uploads ../router/ into the container at /tmp/routed-harness/router and writes
    Pi's global settings with longer retry backoff for rate limits (Pi's default is 2s, 4s, 8s;
    free tiers ask for ~60s).
-3. build_cli_flags(): appends `--extension /tmp/routed-harness/router/index.ts`. Harbor inserts
+3. build_cli_flags(): appends `--extension /tmp/routed-harness/router/index.ts` (every config) and,
+   when the agent env ROUTER_CONFIG is D or E, `--extension .../route.ts` (routing). Harbor inserts
    this string into Pi's start command (pi.py run()).
 
 Used with:  harbor run ... -a harness.routed_pi:RoutedPi   (PYTHONPATH must include the repo root)
@@ -65,5 +66,8 @@ class RoutedPi(Pi):
 
     def build_cli_flags(self) -> str:
         flags = super().build_cli_flags()
-        extension = f"--extension {shlex.quote((REMOTE_DIR / 'index.ts').as_posix())}"
-        return f"{flags} {extension}".strip()
+        files = ["index.ts"]
+        if (self._get_env("ROUTER_CONFIG") or "") in {"D", "E"}:
+            files.append("route.ts")
+        extensions = " ".join(f"--extension {shlex.quote((REMOTE_DIR / f).as_posix())}" for f in files)
+        return f"{flags} {extensions}".strip()
