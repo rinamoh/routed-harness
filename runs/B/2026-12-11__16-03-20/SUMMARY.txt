@@ -1,0 +1,7 @@
+JOB runs/B/2026-12-11__16-03-20  trials=5
+task | reward | exception | calls | errors | input(all) cached output | cost_usd(ref) | nvm | last error
+copier-org__copier-2646 | 0.0 | None | 5 | 4 | 1802 0 156 | None | ? | 429 {"status":429,"title":"Too Many Requests"}
+nesquena__hermes-webui-330_inter | 0.0 | None | 11 | 6 | 46843 21120 557 | None | ? | 429 {"status":429,"title":"Too Many Requests"}
+olofk__fusesoc-776_interface | 0.0 | None | 22 | 12 | 76741 57024 3674 | None | ? | 429 {"status":429,"title":"Too Many Requests"}
+pyinfra-dev__pyinfra-1679_interf | 0.0 | None | 20 | 11 | 58694 44352 2393 | None | ? | 429 {"status":429,"title":"Too Many Requests"}
+sigma67__ytmusicapi-909_interfac | 0.0 | None | 7 | 5 | 4868 2112 193 | None | ? | 429 {"status":429,"title":"Too Many Requests"}

@@ -1,0 +1,26 @@
+Updated 0 paths from 85b129c
+It is highly recommended to configure Git before using DataLad. Set both 'user.name' and 'user.email' configuration variables.
+============================= test session starts ==============================
+collecting ... collected 1 item
+
+tests/integration/test_conversion_with_sanitization.py::test_convert_nwb_dataset_basic_sanitization FAILED [100%]
+
+=================================== FAILURES ===================================
+E   AssertionError: assert 'bad subject id' == 'sub-bad subject id'
+      
+      - sub-bad subject id
+      ? ----
+      + bad subject id
+/testbed/tests/integration/test_conversion_with_sanitization.py:55: AssertionError: assert 'bad subject id' == 'sub-bad subject id'
+=============================== warnings summary ===============================
+tests/integration/test_conversion_with_sanitization.py::test_convert_nwb_dataset_basic_sanitization
+  /testbed/src/nwb2bids/_converters/_dataset_converter.py:186: UserWarning: No modality information found in session metadata - assuming ecephys.
+    session_converter.extract_metadata()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/integration/test_conversion_with_sanitization.py::test_convert_nwb_dataset_basic_sanitization
+========================= 1 failed, 1 warning in 0.28s =========================
+Updated 1 path from 85b129c
+SWE-rebench results:
+FAILED

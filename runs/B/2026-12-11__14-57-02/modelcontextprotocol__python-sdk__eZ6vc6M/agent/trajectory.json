@@ -1,0 +1,2114 @@
+{
+  "schema_version": "ATIF-v1.7",
+  "session_id": "01a264fa-1f63-71a2-9d15-e98002147283",
+  "agent": {
+    "name": "pi",
+    "version": "1.8.0",
+    "model_name": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b"
+  },
+  "steps": [
+    {
+      "step_id": 1,
+      "timestamp": "2026-12-11T12:00:43.481Z",
+      "source": "user",
+      "message": "URL Parameters Not Decoded in Dynamic Resources\n### Initial Checks\n\n- [ ] I confirm that I'm using the latest version of MCP Python SDK\n- [x] I confirm that I searched for my issue in https://github.com/modelcontextprotocol/python-sdk/issues before opening this issue\n\n### Description\n\nDynamic URL resource parameters in MCP protocol are not automatically URL-decoded, causing encoded characters (like %20 for spaces and %C3%A9 for accented characters) to be passed as-is to resource handlers instead of their decoded equivalents.\n\n\nHere is a simple log for the bug: \n- **before**\n```\n2025-06-17 14:43:44,385 [INFO] kn-graph: Found 0 products matching 'stick%20correcteur%20teint%C3%A9%20anti-imperfections%20rechargeable%20au%20zinc' - (logger.py:226)\n```\n\n- **after explicit decode**\n```\n2025-06-17 14:55:10,173 [INFO] kn-graph: Found 10 products matching 'stick correcteur teint\u00e9 anti-imperfections rechargeable au zinc' - (logger.py:226)\n```\n\n### Example Code\n\n```Python\n@mcp.resource(\"products://search/{product_identifier}\")\n    def find_similar_products(product_identifier: str):\n        \"\"\"\n        Find similar products based on a given product identifier.\n        :param product_identifier: The identifier of the product (product name or code).\n        :return: Similar products or an error message if none are found.\n        \"\"\"\n        print(product_identifier)\n        \"\"\"\n         -- walkaround: explicit decoding\n        from urllib.parse import unquote\n        print(unquote(product_identifier))\n        \"\"\"\n```\n\n### Python & MCP Python SDK\n\n```Text\n# uv pip list | grep \"mcp\"\nmcp                          1.9.2\n# python --version\nPython 3.13.4\n```",
+      "extra": {
+        "pi_event_id": "372e39dc",
+        "pi_parent_id": "dc3b801d"
+      }
+    },
+    {
+      "step_id": 2,
+      "timestamp": "2026-12-11T12:00:45.900Z",
+      "source": "agent",
+      "model_name": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+      "message": "",
+      "reasoning_content": "Let me analyze this issue. The problem is that URL parameters in MCP protocol dynamic resources are not being automatically URL-decoded. When a resource is defined like `products://search/{product_identifier}`, the product_identifier comes through URL-encoded (e.g., `stick%20correcteur%20teint%C3%A9%20anti-imperfections%20rechargeable%20au%20zinc`) instead of decoded (`stick correcteur teint\u00e9 anti-imperfections rechargeable au zinc`).\n\nLet me first explore the MCP Python SDK codebase to understand how resources and URL parameters are handled.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-85f015fa-e479-412f-a2e6-f6520252d9d0",
+          "function_name": "bash",
+          "arguments": {
+            "command": "find / -type d -name \"mcp\" 2>/dev/null | head -20"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-85f015fa-e479-412f-a2e6-f6520252d9d0",
+            "content": "/root/.nvm/versions/node/v22.24.0/lib/node_modules/@earendil-works/pi-coding-agent/dist/extensions/mcp\n/testbed/src/mcp",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 2001,
+        "completion_tokens": 176,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 131,
+          "pi_total_tokens": 2177
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "233ec1a9",
+        "pi_parent_id": "372e39dc",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-2b4f4edc-ee52-4a55-ad70-27523192345d",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 3,
+      "timestamp": "2026-12-11T12:00:47.622Z",
+      "source": "agent",
+      "model_name": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+      "message": "",
+      "reasoning_content": "Let me explore the MCP Python SDK source code to understand how resources handle URL parameters.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-9a251d7b-4d7c-4838-9135-a50ff5ed174e",
+          "function_name": "bash",
+          "arguments": {
+            "command": "find /testbed/src/mcp -type f -name \"*.py\" | head -30"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-9a251d7b-4d7c-4838-9135-a50ff5ed174e",
+            "content": "/testbed/src/mcp/os/win32/utilities.py\n/testbed/src/mcp/os/win32/__init__.py\n/testbed/src/mcp/os/__init__.py\n/testbed/src/mcp/os/posix/utilities.py\n/testbed/src/mcp/os/posix/__init__.py\n/testbed/src/mcp/shared/context.py\n/testbed/src/mcp/shared/auth_utils.py\n/testbed/src/mcp/shared/version.py\n/testbed/src/mcp/shared/auth.py\n/testbed/src/mcp/shared/metadata_utils.py\n/testbed/src/mcp/shared/experimental/__init__.py\n/testbed/src/mcp/shared/experimental/tasks/context.py\n/testbed/src/mcp/shared/experimental/tasks/capabilities.py\n/testbed/src/mcp/shared/experimental/tasks/store.py\n/testbed/src/mcp/shared/experimental/tasks/in_memory_task_store.py\n/testbed/src/mcp/shared/experimental/tasks/polling.py\n/testbed/src/mcp/shared/experimental/tasks/resolver.py\n/testbed/src/mcp/shared/experimental/tasks/__init__.py\n/testbed/src/mcp/shared/experimental/tasks/helpers.py\n/testbed/src/mcp/shared/experimental/tasks/message_queue.py\n/testbed/src/mcp/shared/memory.py\n/testbed/src/mcp/shared/__init__.py\n/testbed/src/mcp/shared/_httpx_utils.py\n/testbed/src/mcp/shared/exceptions.py\n/testbed/src/mcp/shared/message.py\n/testbed/src/mcp/shared/session.py\n/testbed/src/mcp/shared/progress.py\n/testbed/src/mcp/shared/tool_name_validation.py\n/testbed/src/mcp/shared/response_router.py\n/testbed/src/mcp/server/stdio.py",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 2234,
+        "completion_tokens": 62,
+        "cached_tokens": 2112,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 17,
+          "pi_total_tokens": 2296
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "b0001067",
+        "pi_parent_id": "5cadb656",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-f9769c47-2a6c-4b11-a91e-69b6f83395d5",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 4,
+      "timestamp": "2026-12-11T12:00:48.854Z",
+      "source": "agent",
+      "model_name": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+      "message": "",
+      "reasoning_content": "Let me look for resource-related files in the MCP Python SDK.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-65432aae-066f-4997-a002-2f40fd90b0ba",
+          "function_name": "bash",
+          "arguments": {
+            "command": "find /testbed/src/mcp -type f -name \"*.py\" | xargs grep -l \"resource\" 2>/dev/null | head -20"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-65432aae-066f-4997-a002-2f40fd90b0ba",
+            "content": "/testbed/src/mcp/shared/auth_utils.py\n/testbed/src/mcp/shared/auth.py\n/testbed/src/mcp/server/fastmcp/server.py\n/testbed/src/mcp/server/fastmcp/resources/base.py\n/testbed/src/mcp/server/fastmcp/resources/resource_manager.py\n/testbed/src/mcp/server/fastmcp/resources/__init__.py\n/testbed/src/mcp/server/fastmcp/resources/templates.py\n/testbed/src/mcp/server/fastmcp/resources/types.py\n/testbed/src/mcp/server/fastmcp/exceptions.py\n/testbed/src/mcp/server/auth/middleware/bearer_auth.py\n/testbed/src/mcp/server/auth/routes.py\n/testbed/src/mcp/server/auth/handlers/authorize.py\n/testbed/src/mcp/server/auth/handlers/token.py\n/testbed/src/mcp/server/auth/settings.py\n/testbed/src/mcp/server/auth/provider.py\n/testbed/src/mcp/server/session.py\n/testbed/src/mcp/server/lowlevel/server.py\n/testbed/src/mcp/server/lowlevel/helper_types.py\n/testbed/src/mcp/client/session_group.py\n/testbed/src/mcp/client/auth/oauth2.py",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 2671,
+        "completion_tokens": 72,
+        "cached_tokens": 2112,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 13,
+          "pi_total_tokens": 2743
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "59af22e2",
+        "pi_parent_id": "1941aa55",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-dbb22511-7921-4427-984b-2f6a1d84d5ee",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 5,
+      "timestamp": "2026-12-11T12:00:49.871Z",
+      "source": "agent",
+      "model_name": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+      "message": "",
+      "reasoning_content": "Let me look at the resource manager and base files to understand how URL parameters are handled.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-f12474b8-71d1-46c9-8e79-ae97dc0fb22f",
+          "function_name": "read",
+          "arguments": {
+            "path": "/testbed/src/mcp/server/fastmcp/resources/resource_manager.py"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-f12474b8-71d1-46c9-8e79-ae97dc0fb22f",
+            "content": "\"\"\"Resource manager functionality.\"\"\"\n\nfrom __future__ import annotations\n\nfrom collections.abc import Callable\nfrom typing import TYPE_CHECKING, Any\n\nfrom pydantic import AnyUrl\n\nfrom mcp.server.fastmcp.resources.base import Resource\nfrom mcp.server.fastmcp.resources.templates import ResourceTemplate\nfrom mcp.server.fastmcp.utilities.logging import get_logger\nfrom mcp.types import Annotations, Icon\n\nif TYPE_CHECKING:\n    from mcp.server.fastmcp.server import Context\n    from mcp.server.session import ServerSessionT\n    from mcp.shared.context import LifespanContextT, RequestT\n\nlogger = get_logger(__name__)\n\n\nclass ResourceManager:\n    \"\"\"Manages FastMCP resources.\"\"\"\n\n    def __init__(self, warn_on_duplicate_resources: bool = True):\n        self._resources: dict[str, Resource] = {}\n        self._templates: dict[str, ResourceTemplate] = {}\n        self.warn_on_duplicate_resources = warn_on_duplicate_resources\n\n    def add_resource(self, resource: Resource) -> Resource:\n        \"\"\"Add a resource to the manager.\n\n        Args:\n            resource: A Resource instance to add\n\n        Returns:\n            The added resource. If a resource with the same URI already exists,\n            returns the existing resource.\n        \"\"\"\n        logger.debug(\n            \"Adding resource\",\n            extra={\n                \"uri\": resource.uri,\n                \"type\": type(resource).__name__,\n                \"resource_name\": resource.name,\n            },\n        )\n        existing = self._resources.get(str(resource.uri))\n        if existing:\n            if self.warn_on_duplicate_resources:\n                logger.warning(f\"Resource already exists: {resource.uri}\")\n            return existing\n        self._resources[str(resource.uri)] = resource\n        return resource\n\n    def add_template(\n        self,\n        fn: Callable[..., Any],\n        uri_template: str,\n        name: str | None = None,\n        title: str | None = None,\n        description: str | None = None,\n        mime_type: str | None = None,\n        icons: list[Icon] | None = None,\n        annotations: Annotations | None = None,\n        meta: dict[str, Any] | None = None,\n    ) -> ResourceTemplate:\n        \"\"\"Add a template from a function.\"\"\"\n        template = ResourceTemplate.from_function(\n            fn,\n            uri_template=uri_template,\n            name=name,\n            title=title,\n            description=description,\n            mime_type=mime_type,\n            icons=icons,\n            annotations=annotations,\n            meta=meta,\n        )\n        self._templates[template.uri_template] = template\n        return template\n\n    async def get_resource(\n        self,\n        uri: AnyUrl | str,\n        context: Context[ServerSessionT, LifespanContextT, RequestT] | None = None,\n    ) -> Resource | None:\n        \"\"\"Get resource by URI, checking concrete resources first, then templates.\"\"\"\n        uri_str = str(uri)\n        logger.debug(\"Getting resource\", extra={\"uri\": uri_str})\n\n        # First check concrete resources\n        if resource := self._resources.get(uri_str):\n            return resource\n\n        # Then check templates\n        for template in self._templates.values():\n            if params := template.matches(uri_str):\n                try:\n                    return await template.create_resource(uri_str, params, context=context)\n                except Exception as e:  # pragma: no cover\n                    raise ValueError(f\"Error creating resource from template: {e}\")\n\n        raise ValueError(f\"Unknown resource: {uri}\")\n\n    def list_resources(self) -> list[Resource]:\n        \"\"\"List all registered resources.\"\"\"\n        logger.debug(\"Listing resources\", extra={\"count\": len(self._resources)})\n        return list(self._resources.values())\n\n    def list_templates(self) -> list[ResourceTemplate]:\n        \"\"\"List all registered templates.\"\"\"\n        logger.debug(\"Listing templates\", extra={\"count\": len(self._templates)})\n        return list(self._templates.values())",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 3009,
+        "completion_tokens": 57,
+        "cached_tokens": 2112,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 18,
+          "pi_total_tokens": 3066
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "412f0798",
+        "pi_parent_id": "9459c039",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-25d962c1-c649-47ba-9f7a-b17c62317b7d",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 6,
+      "timestamp": "2026-12-11T12:00:51.288Z",
+      "source": "agent",
+      "model_name": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+      "message": "",
+      "reasoning_content": "Now let me look at the resource template class to understand how parameters are matched and extracted.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-d4d6cbba-4767-4abb-bac8-e2b70b5bf35d",
+          "function_name": "read",
+          "arguments": {
+            "path": "/testbed/src/mcp/server/fastmcp/resources/templates.py"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-d4d6cbba-4767-4abb-bac8-e2b70b5bf35d",
+            "content": "\"\"\"Resource template functionality.\"\"\"\n\nfrom __future__ import annotations\n\nimport inspect\nimport re\nfrom collections.abc import Callable\nfrom typing import TYPE_CHECKING, Any\n\nfrom pydantic import BaseModel, Field, validate_call\n\nfrom mcp.server.fastmcp.resources.types import FunctionResource, Resource\nfrom mcp.server.fastmcp.utilities.context_injection import find_context_parameter, inject_context\nfrom mcp.server.fastmcp.utilities.func_metadata import func_metadata\nfrom mcp.types import Annotations, Icon\n\nif TYPE_CHECKING:\n    from mcp.server.fastmcp.server import Context\n    from mcp.server.session import ServerSessionT\n    from mcp.shared.context import LifespanContextT, RequestT\n\n\nclass ResourceTemplate(BaseModel):\n    \"\"\"A template for dynamically creating resources.\"\"\"\n\n    uri_template: str = Field(description=\"URI template with parameters (e.g. weather://{city}/current)\")\n    name: str = Field(description=\"Name of the resource\")\n    title: str | None = Field(description=\"Human-readable title of the resource\", default=None)\n    description: str | None = Field(description=\"Description of what the resource does\")\n    mime_type: str = Field(default=\"text/plain\", description=\"MIME type of the resource content\")\n    icons: list[Icon] | None = Field(default=None, description=\"Optional list of icons for the resource template\")\n    annotations: Annotations | None = Field(default=None, description=\"Optional annotations for the resource template\")\n    meta: dict[str, Any] | None = Field(default=None, description=\"Optional metadata for this resource template\")\n    fn: Callable[..., Any] = Field(exclude=True)\n    parameters: dict[str, Any] = Field(description=\"JSON schema for function parameters\")\n    context_kwarg: str | None = Field(None, description=\"Name of the kwarg that should receive context\")\n\n    @classmethod\n    def from_function(\n        cls,\n        fn: Callable[..., Any],\n        uri_template: str,\n        name: str | None = None,\n        title: str | None = None,\n        description: str | None = None,\n        mime_type: str | None = None,\n        icons: list[Icon] | None = None,\n        annotations: Annotations | None = None,\n        meta: dict[str, Any] | None = None,\n        context_kwarg: str | None = None,\n    ) -> ResourceTemplate:\n        \"\"\"Create a template from a function.\"\"\"\n        func_name = name or fn.__name__\n        if func_name == \"<lambda>\":\n            raise ValueError(\"You must provide a name for lambda functions\")  # pragma: no cover\n\n        # Find context parameter if it exists\n        if context_kwarg is None:  # pragma: no branch\n            context_kwarg = find_context_parameter(fn)\n\n        # Get schema from func_metadata, excluding context parameter\n        func_arg_metadata = func_metadata(\n            fn,\n            skip_names=[context_kwarg] if context_kwarg is not None else [],\n        )\n        parameters = func_arg_metadata.arg_model.model_json_schema()\n\n        # ensure the arguments are properly cast\n        fn = validate_call(fn)\n\n        return cls(\n            uri_template=uri_template,\n            name=func_name,\n            title=title,\n            description=description or fn.__doc__ or \"\",\n            mime_type=mime_type or \"text/plain\",\n            icons=icons,\n            annotations=annotations,\n            meta=meta,\n            fn=fn,\n            parameters=parameters,\n            context_kwarg=context_kwarg,\n        )\n\n    def matches(self, uri: str) -> dict[str, Any] | None:\n        \"\"\"Check if URI matches template and extract parameters.\"\"\"\n        # Convert template to regex pattern\n        pattern = self.uri_template.replace(\"{\", \"(?P<\").replace(\"}\", \">[^/]+)\")\n        match = re.match(f\"^{pattern}$\", uri)\n        if match:\n            return match.groupdict()\n        return None\n\n    async def create_resource(\n        self,\n        uri: str,\n        params: dict[str, Any],\n        context: Context[ServerSessionT, LifespanContextT, RequestT] | None = None,\n    ) -> Resource:\n        \"\"\"Create a resource from the template with the given parameters.\"\"\"\n        try:\n            # Add context to params if needed\n            params = inject_context(self.fn, params, context, self.context_kwarg)\n\n            # Call function and check if result is a coroutine\n            result = self.fn(**params)\n            if inspect.iscoroutine(result):\n                result = await result\n\n            return FunctionResource(\n                uri=uri,  # type: ignore\n                name=self.name,\n                title=self.title,\n                description=self.description,\n                mime_type=self.mime_type,\n                icons=self.icons,\n                annotations=self.annotations,\n                meta=self.meta,\n                fn=lambda: result,  # Capture result in closure\n            )\n        except Exception as e:\n            raise ValueError(f\"Error creating resource from template: {e}\")",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 3920,
+        "completion_tokens": 56,
+        "cached_tokens": 2112,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 18,
+          "pi_total_tokens": 3976
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "a4530433",
+        "pi_parent_id": "ba79ae4a",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-126fe77e-52a2-45d6-9efa-829e4a9404cb",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 7,
+      "timestamp": "2026-12-11T12:00:53.089Z",
+      "source": "agent",
+      "model_name": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+      "message": "",
+      "reasoning_content": "Now I can see the issue. In the `matches` method, parameters are extracted from the URI template using regex, but they are not URL-decoded. The parameters come through URL-encoded.\n\nLet me also check how the URI is constructed when resources are requested. Let me look at the server code to see how resources are fetched.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-91d99e4e-3ab4-42da-a510-771690deed88",
+          "function_name": "bash",
+          "arguments": {
+            "command": "grep -r \"unquote\\|percent.decode\\|url_decode\" /testbed/src/mcp --include=\"*.py\" | head -20"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-91d99e4e-3ab4-42da-a510-771690deed88",
+            "content": "/testbed/src/mcp/server/auth/middleware/client_auth.py:from urllib.parse import unquote\n/testbed/src/mcp/server/auth/middleware/client_auth.py:                basic_client_id = unquote(basic_client_id)\n/testbed/src/mcp/server/auth/middleware/client_auth.py:                request_client_secret = unquote(request_client_secret)\n/testbed/src/mcp/client/auth/utils.py:    # Pattern matches: field_name=\"value\" or field_name=value (unquoted)\n/testbed/src/mcp/client/auth/utils.py:        # Return quoted value if present, otherwise unquoted value",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 5052,
+        "completion_tokens": 122,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 68,
+          "pi_total_tokens": 5174
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "b23fa123",
+        "pi_parent_id": "0962e46b",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-40a34acd-4a2c-4eb2-867a-ccd734fead90",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 8,
+      "timestamp": "2026-12-11T12:00:54.452Z",
+      "source": "agent",
+      "model_name": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+      "message": "",
+      "reasoning_content": "So there's already some use of `unquote` in the codebase for authentication, but not for resource URL parameters. Let me check how the URI is constructed when a client requests a resource. Let me look at the server's low-level code.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-2b848d07-d284-4d02-91bc-edcb3a44a98d",
+          "function_name": "bash",
+          "arguments": {
+            "command": "grep -r \"get_resource\\|uri\" /testbed/src/mcp/server/lowlevel --include=\"*.py\" | head -30"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-2b848d07-d284-4d02-91bc-edcb3a44a98d",
+            "content": "/testbed/src/mcp/server/lowlevel/server.py:                result = await func(req.params.uri)\n/testbed/src/mcp/server/lowlevel/server.py:                                uri=req.params.uri,\n/testbed/src/mcp/server/lowlevel/server.py:                                uri=req.params.uri,\n/testbed/src/mcp/server/lowlevel/server.py:                await func(req.params.uri)\n/testbed/src/mcp/server/lowlevel/server.py:                await func(req.params.uri)\n/testbed/src/mcp/server/lowlevel/server.py:        # but also make tracing exceptions much easier during testing and when using",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 5316,
+        "completion_tokens": 105,
+        "cached_tokens": 4224,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 51,
+          "pi_total_tokens": 5421
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "c3b1fd80",
+        "pi_parent_id": "2dfa4d4e",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-da4a5308-2bf4-4765-9523-0d30a29ec77b",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 9,
+      "timestamp": "2026-12-11T12:00:55.609Z",
+      "source": "agent",
+      "model_name": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+      "message": "",
+      "reasoning_content": "Let me see how the resource is fetched from the resource manager and where the decoding should happen.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-21f1fdf8-677c-4b4f-a0e7-e1c79adc2291",
+          "function_name": "bash",
+          "arguments": {
+            "command": "grep -r \"get_resource\" /testbed/src/mcp --include=\"*.py\" | head -20"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-21f1fdf8-677c-4b4f-a0e7-e1c79adc2291",
+            "content": "/testbed/src/mcp/server/fastmcp/server.py:        resource = await self._resource_manager.get_resource(uri, context=context)\n/testbed/src/mcp/server/fastmcp/resources/resource_manager.py:    async def get_resource(\n/testbed/src/mcp/client/auth/oauth2.py:    def get_resource_url(self) -> str:\n/testbed/src/mcp/client/auth/oauth2.py:            auth_params[\"resource\"] = self.context.get_resource_url()  # RFC 8707  # pragma: no cover\n/testbed/src/mcp/client/auth/oauth2.py:            token_data[\"resource\"] = self.context.get_resource_url()  # RFC 8707\n/testbed/src/mcp/client/auth/oauth2.py:            refresh_data[\"resource\"] = self.context.get_resource_url()  # RFC 8707\n/testbed/src/mcp/client/auth/extensions/client_credentials.py:            token_data[\"resource\"] = self.context.get_resource_url()\n/testbed/src/mcp/client/auth/extensions/client_credentials.py:            token_data[\"resource\"] = self.context.get_resource_url()\n/testbed/src/mcp/client/auth/extensions/client_credentials.py:        token_data[\"audience\"] = self.context.get_resource_url()\n/testbed/src/mcp/client/auth/extensions/client_credentials.py:            token_data[\"resource\"] = self.context.get_resource_url()",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 5571,
+        "completion_tokens": 67,
+        "cached_tokens": 4224,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 19,
+          "pi_total_tokens": 5638
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "a660d836",
+        "pi_parent_id": "f93f3350",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-4225c1b7-2c2f-4e5f-8cca-5fe7e16b02f4",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 10,
+      "timestamp": "2026-12-11T12:00:56.830Z",
+      "source": "agent",
+      "model_name": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+      "message": "",
+      "reasoning_content": "Let me look at the FastMCP server.py to see how resources are fetched and where the decoding should happen.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-30021b48-286a-4328-b5ca-5a6c9641d0b8",
+          "function_name": "bash",
+          "arguments": {
+            "command": "grep -n \"get_resource\" /testbed/src/mcp/server/fastmcp/server.py"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-30021b48-286a-4328-b5ca-5a6c9641d0b8",
+            "content": "371:        resource = await self._resource_manager.get_resource(uri, context=context)",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 5950,
+        "completion_tokens": 67,
+        "cached_tokens": 4224,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 23,
+          "pi_total_tokens": 6017
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "76b760d1",
+        "pi_parent_id": "a150eafb",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-3b4b1176-0a5b-4087-9593-c77c9799b3fb",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 11,
+      "timestamp": "2026-12-11T12:01:03.250Z",
+      "source": "agent",
+      "model_name": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+      "message": "",
+      "reasoning_content": "Let me read around line 371 in the server.py file to understand the context better.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-89f7c604-fa45-4936-bf30-9ced71e8bcbb",
+          "function_name": "read",
+          "arguments": {
+            "path": "/testbed/src/mcp/server/fastmcp/server.py",
+            "offset": 350,
+            "limit": 50
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-89f7c604-fa45-4936-bf30-9ced71e8bcbb",
+            "content": "async def list_resource_templates(self) -> list[MCPResourceTemplate]:\n        templates = self._resource_manager.list_templates()\n        return [\n            MCPResourceTemplate(\n                uriTemplate=template.uri_template,\n                name=template.name,\n                title=template.title,\n                description=template.description,\n                mimeType=template.mime_type,\n                icons=template.icons,\n                annotations=template.annotations,\n                _meta=template.meta,\n            )\n            for template in templates\n        ]\n\n    async def read_resource(self, uri: AnyUrl | str) -> Iterable[ReadResourceContents]:\n        \"\"\"Read a resource by URI.\"\"\"\n\n        context = self.get_context()\n        resource = await self._resource_manager.get_resource(uri, context=context)\n        if not resource:  # pragma: no cover\n            raise ResourceError(f\"Unknown resource: {uri}\")\n\n        try:\n            content = await resource.read()\n            return [ReadResourceContents(content=content, mime_type=resource.mime_type, meta=resource.meta)]\n        except Exception as e:  # pragma: no cover\n            logger.exception(f\"Error reading resource {uri}\")\n            raise ResourceError(str(e))\n\n    def add_tool(\n        self,\n        fn: AnyFunction,\n        name: str | None = None,\n        title: str | None = None,\n        description: str | None = None,\n        annotations: ToolAnnotations | None = None,\n        icons: list[Icon] | None = None,\n        meta: dict[str, Any] | None = None,\n        structured_output: bool | None = None,\n    ) -> None:\n        \"\"\"Add a tool to the server.\n\n        The tool function can optionally request a Context object by adding a parameter\n        with the Context type annotation. See the @tool decorator for examples.\n\n        Args:\n            fn: The function to register as a tool\n\n[900 more lines in file. Use offset=400 to continue.]",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 6053,
+        "completion_tokens": 80,
+        "cached_tokens": 4224,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 20,
+          "pi_total_tokens": 6133
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "8e52e75f",
+        "pi_parent_id": "342afca9",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-dd96b586-670b-43bc-8392-08703fd78a16",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 12,
+      "timestamp": "2026-12-11T12:01:06.078Z",
+      "source": "agent",
+      "model_name": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+      "message": "",
+      "reasoning_content": "Now I understand the flow. When a resource is read, `get_resource` is called which either finds a concrete resource or matches it against a template. The parameters extracted from the URI template are passed to the function, but they are not URL-decoded.\n\nThe issue is in the `matches` method of `ResourceTemplate` class in `/testbed/src/mcp/server/fastmcp/resources/templates.py`. The parameters extracted from the URI are not URL-decoded.\n\nLet me also check the `create_resource` method to see how parameters are passed to the function.\n\nLooking at the code flow:\n1. `matches()` extracts parameters from the URI using regex\n2. `create_resource()` calls the function with those parameters\n3. The parameters are URL-encoded but not decoded\n\nThe fix should be to URL-decode the parameters after extraction. Python's `urllib.parse.unquote` can be used for this.\n\nLet me verify this is the right place to fix by looking at what `matches` returns and how it's used.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-31251670-a14b-4f42-a3d4-e8dd7c557304",
+          "function_name": "bash",
+          "arguments": {
+            "command": "grep -n \"matches\\|create_resource\" /testbed/src/mcp/server/fastmcp/resources/resource_manager.py"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-31251670-a14b-4f42-a3d4-e8dd7c557304",
+            "content": "99:            if params := template.matches(uri_str):\n101:                    return await template.create_resource(uri_str, params, context=context)",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 6557,
+        "completion_tokens": 259,
+        "cached_tokens": 4224,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 211,
+          "pi_total_tokens": 6816
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "f91a2bce",
+        "pi_parent_id": "f92ee075",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-4f81983f-908f-4b4a-98b2-85148d28d379",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 13,
+      "timestamp": "2026-12-11T12:01:10.201Z",
+      "source": "agent",
+      "model_name": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+      "message": "",
+      "reasoning_content": "Now I understand the flow completely:\n\n1. In `resource_manager.py`, line 99-101: `template.matches(uri_str)` extracts parameters from the URI, and then `template.create_resource(uri_str, params, context=context)` is called with those parameters.\n\n2. In `templates.py`, the `matches()` method extracts parameters using regex but doesn't decode them.\n\n3. The `create_resource()` method passes these parameters directly to the function.\n\nThe fix should be in the `matches()` method of `ResourceTemplate` class, or possibly in the `create_resource()` method, to URL-decode the parameters.\n\nLooking at the issue description, the user expects URL parameters to be automatically decoded. The best place to do this would be in the `matches()` method, so that the decoded parameters are passed to the function.\n\nLet me implement the fix by adding URL decoding in the `matches()` method.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-61731ec7-268d-44a5-996e-f6609dde0a66",
+          "function_name": "bash",
+          "arguments": {
+            "command": "python3 -c \"from urllib.parse import unquote; print(unquote('stick%20correcteur%20teint%C3%A9%20anti-imperfections%20rechargeable%20au%20zinc'))\""
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-61731ec7-268d-44a5-996e-f6609dde0a66",
+            "content": "stick correcteur teint\u00e9 anti-imperfections rechargeable au zinc",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 6863,
+        "completion_tokens": 265,
+        "cached_tokens": 6336,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 187,
+          "pi_total_tokens": 7128
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "3a737054",
+        "pi_parent_id": "1a6f557f",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-258b7071-f3b2-43d4-8602-efce5a1445c2",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 14,
+      "timestamp": "2026-12-11T12:01:11.983Z",
+      "source": "agent",
+      "model_name": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+      "message": "",
+      "reasoning_content": "Good, `unquote` works as expected. Now let me implement the fix in the `matches()` method of `ResourceTemplate` class.\n\nI need to modify the `matches()` method in `/testbed/src/mcp/server/fastmcp/resources/templates.py` to URL-decode the extracted parameters.\n\nLet me also check if there are any existing tests for this functionality.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-5bf03228-90af-46e8-8359-2d2e75b5c4ce",
+          "function_name": "bash",
+          "arguments": {
+            "command": "find /testbed -name \"*.py\" -path \"*/test*\" | xargs grep -l \"ResourceTemplate\\|resource.*template\" 2>/dev/null | head -10"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-5bf03228-90af-46e8-8359-2d2e75b5c4ce",
+            "content": "/testbed/tests/issues/test_1338_icons_and_metadata.py\n/testbed/tests/issues/test_141_resource_templates.py\n/testbed/tests/issues/test_129_resource_templates.py\n/testbed/tests/server/test_session.py\n/testbed/tests/server/fastmcp/test_integration.py\n/testbed/tests/server/fastmcp/test_server.py\n/testbed/tests/server/fastmcp/test_title.py\n/testbed/tests/server/fastmcp/resources/test_resource_template.py\n/testbed/tests/server/fastmcp/resources/test_resource_manager.py\n/testbed/tests/server/test_completion_with_context.py",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 7159,
+        "completion_tokens": 140,
+        "cached_tokens": 6336,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 76,
+          "pi_total_tokens": 7299
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "6a0df882",
+        "pi_parent_id": "36c7586c",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-d9feeb5d-6427-4594-84e4-1ab197935cb0",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 15,
+      "timestamp": "2026-12-11T12:01:13.269Z",
+      "source": "agent",
+      "model_name": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+      "message": "",
+      "reasoning_content": "Let me look at the resource template test file to understand how templates are tested.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-76be2067-f708-42fc-bb69-e1c6b2d58c34",
+          "function_name": "read",
+          "arguments": {
+            "path": "/testbed/tests/server/fastmcp/resources/test_resource_template.py"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-76be2067-f708-42fc-bb69-e1c6b2d58c34",
+            "content": "import json\nfrom typing import Any\n\nimport pytest\nfrom pydantic import BaseModel\n\nfrom mcp.server.fastmcp import FastMCP\nfrom mcp.server.fastmcp.resources import FunctionResource, ResourceTemplate\nfrom mcp.types import Annotations\n\n\nclass TestResourceTemplate:\n    \"\"\"Test ResourceTemplate functionality.\"\"\"\n\n    def test_template_creation(self):\n        \"\"\"Test creating a template from a function.\"\"\"\n\n        def my_func(key: str, value: int) -> dict[str, Any]:  # pragma: no cover\n            return {\"key\": key, \"value\": value}\n\n        template = ResourceTemplate.from_function(\n            fn=my_func,\n            uri_template=\"test://{key}/{value}\",\n            name=\"test\",\n        )\n        assert template.uri_template == \"test://{key}/{value}\"\n        assert template.name == \"test\"\n        assert template.mime_type == \"text/plain\"  # default\n        assert template.fn(key=\"test\", value=42) == my_func(key=\"test\", value=42)\n\n    def test_template_matches(self):\n        \"\"\"Test matching URIs against a template.\"\"\"\n\n        def my_func(key: str, value: int) -> dict[str, Any]:  # pragma: no cover\n            return {\"key\": key, \"value\": value}\n\n        template = ResourceTemplate.from_function(\n            fn=my_func,\n            uri_template=\"test://{key}/{value}\",\n            name=\"test\",\n        )\n\n        # Valid match\n        params = template.matches(\"test://foo/123\")\n        assert params == {\"key\": \"foo\", \"value\": \"123\"}\n\n        # No match\n        assert template.matches(\"test://foo\") is None\n        assert template.matches(\"other://foo/123\") is None\n\n    @pytest.mark.anyio\n    async def test_create_resource(self):\n        \"\"\"Test creating a resource from a template.\"\"\"\n\n        def my_func(key: str, value: int) -> dict[str, Any]:\n            return {\"key\": key, \"value\": value}\n\n        template = ResourceTemplate.from_function(\n            fn=my_func,\n            uri_template=\"test://{key}/{value}\",\n            name=\"test\",\n        )\n\n        resource = await template.create_resource(\n            \"test://foo/123\",\n            {\"key\": \"foo\", \"value\": 123},\n        )\n\n        assert isinstance(resource, FunctionResource)\n        content = await resource.read()\n        assert isinstance(content, str)\n        data = json.loads(content)\n        assert data == {\"key\": \"foo\", \"value\": 123}\n\n    @pytest.mark.anyio\n    async def test_template_error(self):\n        \"\"\"Test error handling in template resource creation.\"\"\"\n\n        def failing_func(x: str) -> str:\n            raise ValueError(\"Test error\")\n\n        template = ResourceTemplate.from_function(\n            fn=failing_func,\n            uri_template=\"fail://{x}\",\n            name=\"fail\",\n        )\n\n        with pytest.raises(ValueError, match=\"Error creating resource from template\"):\n            await template.create_resource(\"fail://test\", {\"x\": \"test\"})\n\n    @pytest.mark.anyio\n    async def test_async_text_resource(self):\n        \"\"\"Test creating a text resource from async function.\"\"\"\n\n        async def greet(name: str) -> str:\n            return f\"Hello, {name}!\"\n\n        template = ResourceTemplate.from_function(\n            fn=greet,\n            uri_template=\"greet://{name}\",\n            name=\"greeter\",\n        )\n\n        resource = await template.create_resource(\n            \"greet://world\",\n            {\"name\": \"world\"},\n        )\n\n        assert isinstance(resource, FunctionResource)\n        content = await resource.read()\n        assert content == \"Hello, world!\"\n\n    @pytest.mark.anyio\n    async def test_async_binary_resource(self):\n        \"\"\"Test creating a binary resource from async function.\"\"\"\n\n        async def get_bytes(value: str) -> bytes:\n            return value.encode()\n\n        template = ResourceTemplate.from_function(\n            fn=get_bytes,\n            uri_template=\"bytes://{value}\",\n            name=\"bytes\",\n        )\n\n        resource = await template.create_resource(\n            \"bytes://test\",\n            {\"value\": \"test\"},\n        )\n\n        assert isinstance(resource, FunctionResource)\n        content = await resource.read()\n        assert content == b\"test\"\n\n    @pytest.mark.anyio\n    async def test_basemodel_conversion(self):\n        \"\"\"Test handling of BaseModel types.\"\"\"\n\n        class MyModel(BaseModel):\n            key: str\n            value: int\n\n        def get_data(key: str, value: int) -> MyModel:\n            return MyModel(key=key, value=value)\n\n        template = ResourceTemplate.from_function(\n            fn=get_data,\n            uri_template=\"test://{key}/{value}\",\n            name=\"test\",\n        )\n\n        resource = await template.create_resource(\n            \"test://foo/123\",\n            {\"key\": \"foo\", \"value\": 123},\n        )\n\n        assert isinstance(resource, FunctionResource)\n        content = await resource.read()\n        assert isinstance(content, str)\n        data = json.loads(content)\n        assert data == {\"key\": \"foo\", \"value\": 123}\n\n    @pytest.mark.anyio\n    async def test_custom_type_conversion(self):\n        \"\"\"Test handling of custom types.\"\"\"\n\n        class CustomData:\n            def __init__(self, value: str):\n                self.value = value\n\n            def __str__(self) -> str:\n                return self.value\n\n        def get_data(value: str) -> CustomData:\n            return CustomData(value)\n\n        template = ResourceTemplate.from_function(\n            fn=get_data,\n            uri_template=\"test://{value}\",\n            name=\"test\",\n        )\n\n        resource = await template.create_resource(\n            \"test://hello\",\n            {\"value\": \"hello\"},\n        )\n\n        assert isinstance(resource, FunctionResource)\n        content = await resource.read()\n        assert content == '\"hello\"'\n\n\nclass TestResourceTemplateAnnotations:\n    \"\"\"Test annotations on resource templates.\"\"\"\n\n    def test_template_with_annotations(self):\n        \"\"\"Test creating a template with annotations.\"\"\"\n\n        def get_user_data(user_id: str) -> str:  # pragma: no cover\n            return f\"User {user_id}\"\n\n        annotations = Annotations(priority=0.9)\n\n        template = ResourceTemplate.from_function(\n            fn=get_user_data, uri_template=\"resource://users/{user_id}\", annotations=annotations\n        )\n\n        assert template.annotations is not None\n        assert template.annotations.priority == 0.9\n\n    def test_template_without_annotations(self):\n        \"\"\"Test that annotations are optional for templates.\"\"\"\n\n        def get_user_data(user_id: str) -> str:  # pragma: no cover\n            return f\"User {user_id}\"\n\n        template = ResourceTemplate.from_function(fn=get_user_data, uri_template=\"resource://users/{user_id}\")\n\n        assert template.annotations is None\n\n    @pytest.mark.anyio\n    async def test_template_annotations_in_fastmcp(self):\n        \"\"\"Test template annotations via FastMCP decorator.\"\"\"\n\n        mcp = FastMCP()\n\n        @mcp.resource(\"resource://dynamic/{id}\", annotations=Annotations(audience=[\"user\"], priority=0.7))\n        def get_dynamic(id: str) -> str:  # pragma: no cover\n            \"\"\"A dynamic annotated resource.\"\"\"\n            return f\"Data for {id}\"\n\n        templates = await mcp.list_resource_templates()\n        assert len(templates) == 1\n        assert templates[0].annotations is not None\n        assert templates[0].annotations.audience == [\"user\"]\n        assert templates[0].annotations.priority == 0.7\n\n    @pytest.mark.anyio\n    async def test_template_created_resources_inherit_annotations(self):\n        \"\"\"Test that resources created from templates inherit annotations.\"\"\"\n\n        def get_item(item_id: str) -> str:  # pragma: no cover\n            return f\"Item {item_id}\"\n\n        annotations = Annotations(priority=0.6)\n\n        template = ResourceTemplate.from_function(\n            fn=get_item, uri_template=\"resource://items/{item_id}\", annotations=annotations\n        )\n\n        # Create a resource from the template\n        resource = await template.create_resource(\"resource://items/123\", {\"item_id\": \"123\"})\n\n        # The resource should inherit the template's annotations\n        assert resource.annotations is not None\n        assert resource.annotations.priority == 0.6\n\n        # Verify the resource works correctly\n        content = await resource.read()\n        assert content == \"Item 123\"\n\n\nclass TestResourceTemplateMetadata:\n    \"\"\"Test ResourceTemplate meta handling.\"\"\"\n\n    def test_template_from_function_with_metadata(self):\n        \"\"\"Test that ResourceTemplate.from_function() accepts and stores meta parameter.\"\"\"\n\n        def get_user(user_id: str) -> str:  # pragma: no cover\n            return f\"User {user_id}\"\n\n        metadata = {\"requires_auth\": True, \"rate_limit\": 100}\n\n        template = ResourceTemplate.from_function(\n            fn=get_user,\n            uri_template=\"resource://users/{user_id}\",\n            meta=metadata,\n        )\n\n        assert template.meta is not None\n        assert template.meta == metadata\n        assert template.meta[\"requires_auth\"] is True\n        assert template.meta[\"rate_limit\"] == 100\n\n    @pytest.mark.anyio\n    async def test_template_created_resources_inherit_metadata(self):\n        \"\"\"Test that resources created from templates inherit meta from template.\"\"\"\n\n        def get_item(item_id: str) -> str:\n            return f\"Item {item_id}\"\n\n        metadata = {\"category\": \"inventory\", \"cacheable\": True}\n\n        template = ResourceTemplate.from_function(\n            fn=get_item,\n            uri_template=\"resource://items/{item_id}\",\n            meta=metadata,\n        )\n\n        # Create a resource from the template\n        resource = await template.create_resource(\"resource://items/123\", {\"item_id\": \"123\"})\n\n        # The resource should inherit the template's metadata\n        assert resource.meta is not None\n        assert resource.meta == metadata\n        assert resource.meta[\"category\"] == \"inventory\"\n        assert resource.meta[\"cacheable\"] is True",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 7443,
+        "completion_tokens": 54,
+        "cached_tokens": 6336,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 16,
+          "pi_total_tokens": 7497
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "b284c67f",
+        "pi_parent_id": "e0c8702d",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-81190455-0171-4569-ac6d-fd5e8d8b4331",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 16,
+      "timestamp": "2026-12-11T12:01:18.093Z",
+      "source": "agent",
+      "model_name": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+      "message": "Now I understand the issue. The `matches()` method in `ResourceTemplate` extracts parameters from the URI template using regex, but doesn't URL-decode them. Let me fix this by adding URL decoding to the extracted parameters.",
+      "reasoning_content": "Now I have a good understanding of the code. The fix should be in the `matches()` method of the `ResourceTemplate` class. I need to URL-decode the extracted parameters.\n\nLooking at the test `test_template_matches`, it currently expects:\n```python\nparams = template.matches(\"test://foo/123\")\nassert params == {\"key\": \"foo\", \"value\": \"123\"}\n```\n\nAfter my fix, if the URI contains encoded characters, they should be decoded. But for simple ASCII characters like `foo` and `123`, `unquote` would leave them unchanged.\n\nLet me implement the fix. I'll modify the `matches()` method to decode the parameters using `urllib.parse.unquote`.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-a35a00fb-41db-4f08-afd1-55d72d713c94",
+          "function_name": "edit",
+          "arguments": {
+            "path": "/testbed/src/mcp/server/fastmcp/resources/templates.py",
+            "oldText": "\"\"\"Resource template functionality.\"\"\"\n\nfrom __future__ import annotations\n\nimport inspect\nimport re\nfrom collections.abc import Callable\nfrom typing import TYPE_CHECKING, Any\n\nfrom pydantic import BaseModel, Field, validate_call\n\nfrom mcp.server.fastmcp.resources.types import FunctionResource, Resource\nfrom mcp.server.fastmcp.utilities.context_injection import find_context_parameter, inject_context\nfrom mcp.server.fastmcp.utilities.func_metadata import func_metadata\nfrom mcp.types import Annotations, Icon\n\nif TYPE_CHECKING:\n    from mcp.server.fastmcp.server import Context\n    from mcp.server.session import ServerSessionT\n    from mcp.shared.context import LifespanContextT, RequestT",
+            "newText": "\"\"\"Resource template functionality.\"\"\"\n\nfrom __future__ import annotations\n\nimport inspect\nimport re\nfrom urllib.parse import unquote\nfrom collections.abc import Callable\nfrom typing import TYPE_CHECKING, Any\n\nfrom pydantic import BaseModel, Field, validate_call\n\nfrom mcp.server.fastmcp.resources.types import FunctionResource, Resource\nfrom mcp.server.fastmcp.utilities.context_injection import find_context_parameter, inject_context\nfrom mcp.server.fastmcp.utilities.func_metadata import func_metadata\nfrom mcp.types import Annotations, Icon\n\nif TYPE_CHECKING:\n    from mcp.server.fastmcp.server import Context\n    from mcp.server.session import ServerSessionT\n    from mcp.shared.context import LifespanContextT, RequestT"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-a35a00fb-41db-4f08-afd1-55d72d713c94",
+            "content": "Successfully replaced 1 block(s) in /testbed/src/mcp/server/fastmcp/resources/templates.py.",
+            "extra": {
+              "tool_name": "edit",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 9663,
+        "completion_tokens": 571,
+        "cached_tokens": 6336,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 152,
+          "pi_total_tokens": 10234
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "6375751d",
+        "pi_parent_id": "7681e9b8",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-91fd3ab7-fd74-436b-894e-6abf872ed9c7",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 17,
+      "timestamp": "2026-12-11T12:01:20.685Z",
+      "source": "agent",
+      "model_name": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+      "message": "",
+      "reasoning_content": "Now I need to modify the `matches()` method to decode the parameters.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-9a4999a2-ca3b-4b76-9fff-af172f4780f8",
+          "function_name": "edit",
+          "arguments": {
+            "path": "/testbed/src/mcp/server/fastmcp/resources/templates.py",
+            "oldText": "    def matches(self, uri: str) -> dict[str, Any] | None:\n        \"\"\"Check if URI matches template and extract parameters.\"\"\"\n        # Convert template to regex pattern\n        pattern = self.uri_template.replace(\"{\", \"(?P<\").replace(\"}\", \">[^/]+)\")\n        match = re.match(f\"^{pattern}$\", uri)\n        if match:\n            return match.groupdict()\n        return None",
+            "newText": "    def matches(self, uri: str) -> dict[str, Any] | None:\n        \"\"\"Check if URI matches template and extract parameters.\"\"\"\n        # Convert template to regex pattern\n        pattern = self.uri_template.replace(\"{\", \"(?P<\").replace(\"}\", \">[^/]+)\")\n        match = re.match(f\"^{pattern}$\", uri)\n        if match:\n            params = match.groupdict()\n            # URL-decode parameters to handle encoded characters (e.g., %20 for spaces)\n            return {k: unquote(v) for k, v in params.items()}\n        return None"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-9a4999a2-ca3b-4b76-9fff-af172f4780f8",
+            "content": "Successfully replaced 1 block(s) in /testbed/src/mcp/server/fastmcp/resources/templates.py.",
+            "extra": {
+              "tool_name": "edit",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 10273,
+        "completion_tokens": 282,
+        "cached_tokens": 8448,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 15,
+          "pi_total_tokens": 10555
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "ccadc13c",
+        "pi_parent_id": "19b6b70a",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-ba4097ab-85da-4c71-bb08-8177d715bc0f",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 18,
+      "timestamp": "2026-12-11T12:01:21.944Z",
+      "source": "agent",
+      "model_name": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+      "message": "Now let me verify the fix by running the existing tests:",
+      "reasoning_content": "Now let me verify the fix by running the existing tests to make sure I haven't broken anything.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-4e6045bd-fdff-4ec6-bc40-772e90c016de",
+          "function_name": "bash",
+          "arguments": {
+            "command": "cd /testbed && python -m pytest tests/server/fastmcp/resources/test_resource_template.py -v 2>&1 | head -60"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-4e6045bd-fdff-4ec6-bc40-772e90c016de",
+            "content": "/opt/conda/bin/python: No module named pytest",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 10594,
+        "completion_tokens": 86,
+        "cached_tokens": 8448,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 20,
+          "pi_total_tokens": 10680
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "bf83286f",
+        "pi_parent_id": "311d72f8",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-d24d315f-8ee7-4594-ae29-1615bd0a5390",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 19,
+      "timestamp": "2026-12-11T12:01:23.200Z",
+      "source": "agent",
+      "model_name": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+      "message": "",
+      "reasoning_content": "Let me try with uv or pip.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-24659dff-88d1-4268-a9a2-6a9d0ee89870",
+          "function_name": "bash",
+          "arguments": {
+            "command": "cd /testbed && uv pip install pytest -q 2>&1 | tail -5"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-24659dff-88d1-4268-a9a2-6a9d0ee89870",
+            "content": "error: Required uv version `>=0.9.5` does not match the running version `0.7.13`. Update `uv` by running `uv self update`.",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 10709,
+        "completion_tokens": 51,
+        "cached_tokens": 10560,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 8,
+          "pi_total_tokens": 10760
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "5a28550a",
+        "pi_parent_id": "5e275a97",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-37c1201e-bf1a-4c6b-8c49-a0839605c699",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 20,
+      "timestamp": "2026-12-11T12:01:24.538Z",
+      "source": "agent",
+      "model_name": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+      "message": "",
+      "reasoning_content": "Let me try installing test dependencies another way, or just manually test the fix.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-2aa0f1bb-561a-4b6e-bee8-0c598b9f7f78",
+          "function_name": "bash",
+          "arguments": {
+            "command": "cd /testbed && pip install pytest -q 2>&1 | tail -5"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-2aa0f1bb-561a-4b6e-bee8-0c598b9f7f78",
+            "content": "WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 10814,
+        "completion_tokens": 58,
+        "cached_tokens": 10560,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 16,
+          "pi_total_tokens": 10872
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "e63f38cd",
+        "pi_parent_id": "6ce3ad7c",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-0c0bbace-a89f-4f10-80c8-eefd0787b70d",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 21,
+      "timestamp": "2026-12-11T12:01:31.622Z",
+      "source": "agent",
+      "model_name": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+      "message": "",
+      "reasoning_content": "Now let me run the tests.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-27d3c352-5409-4f31-878c-40560194976d",
+          "function_name": "bash",
+          "arguments": {
+            "command": "cd /testbed && python -m pytest tests/server/fastmcp/resources/test_resource_template.py -v 2>&1 | head -80"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-27d3c352-5409-4f31-878c-40560194976d",
+            "content": "ERROR: usage: python -m pytest [options] [file_or_dir] [file_or_dir] [...]\npython -m pytest: error: unrecognized arguments: --numprocesses\n  inifile: /testbed/pyproject.toml\n  rootdir: /testbed",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 10963,
+        "completion_tokens": 62,
+        "cached_tokens": 10560,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 7,
+          "pi_total_tokens": 11025
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "df880015",
+        "pi_parent_id": "ab5f8110",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-094fc49f-7ca4-4c07-940b-155e0b63b645",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 22,
+      "timestamp": "2026-12-11T12:01:33.579Z",
+      "source": "agent",
+      "model_name": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+      "message": "",
+      "reasoning_content": "Let me check the pyproject.toml for pytest options.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-87edbf59-7f0e-4d9a-b90b-d3e7885d3d4c",
+          "function_name": "bash",
+          "arguments": {
+            "command": "cd /testbed && python -m pytest tests/server/fastmcp/resources/test_resource_template.py -v -p no:numprocesses 2>&1 | head -80"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-87edbf59-7f0e-4d9a-b90b-d3e7885d3d4c",
+            "content": "ERROR: usage: python -m pytest [options] [file_or_dir] [file_or_dir] [...]\npython -m pytest: error: unrecognized arguments: --numprocesses\n  inifile: /testbed/pyproject.toml\n  rootdir: /testbed",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 11102,
+        "completion_tokens": 74,
+        "cached_tokens": 10560,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 12,
+          "pi_total_tokens": 11176
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "1c7667fd",
+        "pi_parent_id": "9a191ae1",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-879a9f13-b8e3-4f0d-80d3-477dbf9fdc78",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 23,
+      "timestamp": "2026-12-11T12:01:35.542Z",
+      "source": "agent",
+      "model_name": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+      "message": "",
+      "reasoning_content": "Let me check the pyproject.toml to see what's causing the issue.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-e6d40839-e261-4c67-8f0c-67f515a94fdd",
+          "function_name": "bash",
+          "arguments": {
+            "command": "grep -A 5 \"\\[tool.pytest\" /testbed/pyproject.toml"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-e6d40839-e261-4c67-8f0c-67f515a94fdd",
+            "content": "[tool.pytest.ini_options]\nlog_cli = true\nxfail_strict = true\naddopts = \"\"\"\n    --color=yes\n    --capture=fd",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 11253,
+        "completion_tokens": 59,
+        "cached_tokens": 10560,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 16,
+          "pi_total_tokens": 11312
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "e943d997",
+        "pi_parent_id": "bec70b7b",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-025e996c-affb-49b8-89c0-ed59cf1e7309",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 24,
+      "timestamp": "2026-12-11T12:01:37.227Z",
+      "source": "agent",
+      "model_name": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+      "message": "",
+      "reasoning_content": "Let me try running without the addopts.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-2072ee68-95db-4003-bea2-656aa86a5d87",
+          "function_name": "bash",
+          "arguments": {
+            "command": "cd /testbed && python -m pytest tests/server/fastmcp/resources/test_resource_template.py -v -o addopts=\"\" 2>&1 | head -80"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-2072ee68-95db-4003-bea2-656aa86a5d87",
+            "content": "============================= test session starts ==============================\nplatform linux -- Python 3.12.4, pytest-9.2.0, pluggy-1.7.0 -- /opt/conda/bin/python\ncachedir: .pytest_cache\nrootdir: /testbed\nconfigfile: pyproject.toml\ncollecting ... collected 0 items / 1 error\n\n==================================== ERRORS ====================================\n__ ERROR collecting tests/server/fastmcp/resources/test_resource_template.py ___\nImportError while importing test module '/testbed/tests/server/fastmcp/resources/test_resource_template.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\n/opt/conda/lib/python3.12/importlib/__init__.py:90: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntests/server/fastmcp/resources/test_resource_template.py:5: in <module>\n    from pydantic import BaseModel\nE   ModuleNotFoundError: No module named 'pydantic'\n=========================== short test summary info ============================\nERROR tests/server/fastmcp/resources/test_resource_template.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n=============================== 1 error in 0.21s ===============================",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 11365,
+        "completion_tokens": 69,
+        "cached_tokens": 10560,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 9,
+          "pi_total_tokens": 11434
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "380bc2f9",
+        "pi_parent_id": "caa53840",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-cc8fa3d5-2d51-4c43-b260-68e281628d7e",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 25,
+      "timestamp": "2026-12-11T12:01:39.447Z",
+      "source": "agent",
+      "model_name": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+      "message": "",
+      "reasoning_content": "Let me install the required dependencies.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-e6d58d22-ae9d-4068-9dde-4e1a21fde74e",
+          "function_name": "bash",
+          "arguments": {
+            "command": "cd /testbed && pip install pydantic mcp -q 2>&1 | tail -5"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-e6d58d22-ae9d-4068-9dde-4e1a21fde74e",
+            "content": "WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 11774,
+        "completion_tokens": 53,
+        "cached_tokens": 10560,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 7,
+          "pi_total_tokens": 11827
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "9d1a38d2",
+        "pi_parent_id": "2d0cab7c",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-89cf5db1-18af-42c4-afc0-574fa72636d1",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 26,
+      "timestamp": "2026-12-11T12:01:57.657Z",
+      "source": "agent",
+      "model_name": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+      "message": "",
+      "reasoning_content": "Now let me run the tests again.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-7d85cd26-5b0c-4650-885f-9f1ba372c4b6",
+          "function_name": "bash",
+          "arguments": {
+            "command": "cd /testbed && python -m pytest tests/server/fastmcp/resources/test_resource_template.py -v -o addopts=\"\" 2>&1 | head -80"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-7d85cd26-5b0c-4650-885f-9f1ba372c4b6",
+            "content": "============================= test session starts ==============================\nplatform linux -- Python 3.12.4, pytest-9.2.0, pluggy-1.7.0 -- /opt/conda/bin/python\ncachedir: .pytest_cache\nrootdir: /testbed\nconfigfile: pyproject.toml\nplugins: anyio-4.16.0\ncollecting ... collected 0 items / 1 error\n\n==================================== ERRORS ====================================\n__ ERROR collecting tests/server/fastmcp/resources/test_resource_template.py ___\nImportError while importing test module '/testbed/tests/server/fastmcp/resources/test_resource_template.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\n/opt/conda/lib/python3.12/importlib/__init__.py:90: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntests/server/fastmcp/resources/test_resource_template.py:7: in <module>\n    from mcp.server.fastmcp import FastMCP\n/opt/conda/lib/python3.12/site-packages/mcp/server/fastmcp.py:16: in <module>\n    raise ModuleNotFoundError(_MESSAGE, name=__name__)\nE   ModuleNotFoundError: No module named 'mcp.server.fastmcp'. This is mcp 2.x, where FastMCP was renamed to MCPServer (from mcp.server.mcpserver import MCPServer) and other APIs changed; see the migration guide at https://py.sdk.modelcontextprotocol.io/v2/migration/#fastmcp-renamed-to-mcpserver or pin 'mcp<2' to keep running v1 code.\n=========================== short test summary info ============================\nERROR tests/server/fastmcp/resources/test_resource_template.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n=============================== 1 error in 1.09s ===============================",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 11918,
+        "completion_tokens": 68,
+        "cached_tokens": 10560,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 8,
+          "pi_total_tokens": 11986
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "d54b82c8",
+        "pi_parent_id": "cdd2add6",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-e6f888d6-35ad-43a4-8411-b92d4aa26543",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 27,
+      "timestamp": "2026-12-11T12:02:01.161Z",
+      "source": "agent",
+      "model_name": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+      "message": "",
+      "reasoning_content": "It seems there's a version conflict. The test files are for mcp 1.x but the installed version is 2.x. Let me try pinning the mcp version or installing from the testbed source.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-8e9cb91b-cc66-4f3e-987d-df12c4699fbb",
+          "function_name": "bash",
+          "arguments": {
+            "command": "cd /testbed && pip install -e . -q 2>&1 | tail -10"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-8e9cb91b-cc66-4f3e-987d-df12c4699fbb",
+            "content": "WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 12470,
+        "completion_tokens": 89,
+        "cached_tokens": 10560,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 44,
+          "pi_total_tokens": 12559
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "54e62fbc",
+        "pi_parent_id": "3dc73e5c",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-28d09863-9884-419b-8f03-895db7dbacfa",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 28,
+      "timestamp": "2026-12-11T12:02:13.825Z",
+      "source": "agent",
+      "model_name": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+      "message": "",
+      "reasoning_content": "Now let me try running the tests again.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-9a6360e0-df6c-4891-8631-185aea4178d0",
+          "function_name": "bash",
+          "arguments": {
+            "command": "cd /testbed && python -m pytest tests/server/fastmcp/resources/test_resource_template.py -v -o addopts=\"\" 2>&1 | head -80"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-9a6360e0-df6c-4891-8631-185aea4178d0",
+            "content": "============================= test session starts ==============================\nplatform linux -- Python 3.12.4, pytest-9.2.0, pluggy-1.7.0 -- /opt/conda/bin/python\ncachedir: .pytest_cache\nrootdir: /testbed\nconfigfile: pyproject.toml\nplugins: anyio-4.16.0\ncollecting ... collected 14 items\n\ntests/server/fastmcp/resources/test_resource_template.py::TestResourceTemplate::test_template_creation PASSED [  7%]\ntests/server/fastmcp/resources/test_resource_template.py::TestResourceTemplate::test_template_matches PASSED [ 14%]\ntests/server/fastmcp/resources/test_resource_template.py::TestResourceTemplate::test_create_resource PASSED [ 21%]\ntests/server/fastmcp/resources/test_resource_template.py::TestResourceTemplate::test_template_error PASSED [ 28%]\ntests/server/fastmcp/resources/test_resource_template.py::TestResourceTemplate::test_async_text_resource PASSED [ 35%]\ntests/server/fastmcp/resources/test_resource_template.py::TestResourceTemplate::test_async_binary_resource PASSED [ 42%]\ntests/server/fastmcp/resources/test_resource_template.py::TestResourceTemplate::test_basemodel_conversion PASSED [ 50%]\ntests/server/fastmcp/resources/test_resource_template.py::TestResourceTemplate::test_custom_type_conversion PASSED [ 57%]\ntests/server/fastmcp/resources/test_resource_template.py::TestResourceTemplateAnnotations::test_template_with_annotations PASSED [ 64%]\ntests/server/fastmcp/resources/test_resource_template.py::TestResourceTemplateAnnotations::test_template_without_annotations PASSED [ 71%]\ntests/server/fastmcp/resources/test_resource_template.py::TestResourceTemplateAnnotations::test_template_annotations_in_fastmcp FAILED [ 78%]\ntests/server/fastmcp/resources/test_resource_template.py::TestResourceTemplateAnnotations::test_template_created_resources_inherit_annotations PASSED [ 85%]\ntests/server/fastmcp/resources/test_resource_template.py::TestResourceTemplateMetadata::test_template_from_function_with_metadata PASSED [ 92%]\ntests/server/fastmcp/resources/test_resource_template.py::TestResourceTemplateMetadata::test_template_created_resources_inherit_metadata PASSED [100%]\n\n=================================== FAILURES ===================================\n_____ TestResourceTemplateAnnotations.test_template_annotations_in_fastmcp _____\n\nself = <tests.server.fastmcp.resources.test_resource_template.TestResourceTemplateAnnotations object at 0x7d614c408080>\n\n    @pytest.mark.anyio\n    async def test_template_annotations_in_fastmcp(self):\n        \"\"\"Test template annotations via FastMCP decorator.\"\"\"\n    \n>       mcp = FastMCP()\n              ^^^^^^^^^\n\ntests/server/fastmcp/resources/test_resource_template.py:225: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nsrc/mcp/server/fastmcp/server.py:160: in __init__\n    self.settings = Settings(\n/opt/conda/lib/python3.12/site-packages/pydantic_settings/main.py:258: in __init__\n    else __pydantic_self__.__class__._settings_init_sources(\n/opt/conda/lib/python3.12/site-packages/pydantic_settings/main.py:470: in _settings_init_sources\n    default_settings = DefaultSettingsSource(\n/opt/conda/lib/python3.12/site-packages/pydantic_settings/sources/base.py:381: in __init__\n    _warn_if_field_info_incomplete(field_info, field_name, self._init_state)\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nfield_info = FieldInfo(annotation=ForwardRef('Callable[[FastMCP[LifespanResultT]], AbstractAsyncContextManager[LifespanResultT]] | None'), required=True)\nfield_name = 'lifespan', init_state = {'field_info_ids': {137856844568480}}\n\n    def _warn_if_field_info_incomplete(field_info: FieldInfo, field_name: str, init_state: InitState) -> None:\n        \"\"\"Warn if the field is incomplete, i.e. its annotation contains unresolved forward references.\n    \n        An incomplete `FieldInfo` instance is unsafe to inspect \u2014 any of its attributes (annotation,\n        aliases, metadata, default) may rely on the unresolved annotation, so settings sources may\n        silently fail to resolve the field's value. Each instance is only warned about once per\n        `init_state`, so that a field accessed by multiple sources during a single settings\n        resolution doesn't emit duplicate warnings.\n        \"\"\"\n        if getattr(field_info, '_complete', True):\n            return\n        warned_ids = init_state.setdefault('field_info_ids', set())\n        if id(field_info) in warned_ids:\n            return\n        warned_ids.add(id(field_info))\n>       warnings.warn(  # noqa: B028  (called from many sources at differing depths, so no stacklevel is correct)\n            f'Field {field_name!r} has an incomplete definition: its annotation contains an unresolved '\n            'forward reference, so settings sources may fail to correctly resolve its value. '\n            'Call `model_rebuild()` on the model where the field is defined, once all the referenced '\n            'types are defined.',\n            IncompleteFieldDefinitionWarning,\n        )\nE       pydantic_settings.exceptions.IncompleteFieldDefinitionWarning: Field 'lifespan' has an incomplete definition: its annotation contains an unresolved forward reference, so settings sources may fail to correctly resolve its value. Call `model_rebuild()` on the model where the field is defined, once all the referenced types are defined.\n\n/opt/conda/lib/python3.12/site-packages/pydantic_settings/sources/utils.py:51: IncompleteFieldDefinitionWarning\n=========================== short test summary info ============================\nFAILED tests/server/fastmcp/resources/test_resource_template.py::TestResourceTemplateAnnotations::test_template_annotations_in_fastmcp\n========================= 1 failed, 13 passed in 0.92s =========================",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 12650,
+        "completion_tokens": 69,
+        "cached_tokens": 10560,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 9,
+          "pi_total_tokens": 12719
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "3a680fa1",
+        "pi_parent_id": "cab6dcb1",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-bb03d45d-0cf5-4c06-9cce-e308f822fe8f",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 29,
+      "timestamp": "2026-12-11T12:02:18.864Z",
+      "source": "agent",
+      "model_name": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+      "message": "The existing tests pass (the one failure is unrelated to my change - it's a pydantic settings issue). Let me verify the URL decoding fix works correctly:",
+      "reasoning_content": "Good, 13 out of 14 tests passed. The one failing test is unrelated to my change - it's a pydantic settings issue with the FastMCP decorator. \n\nNow let me write a quick test to verify that URL decoding works correctly with my fix.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-49b791b1-32dd-4439-a610-32648a451116",
+          "function_name": "bash",
+          "arguments": {
+            "command": "cd /testbed && python3 -c \"\nfrom mcp.server.fastmcp.resources.templates import ResourceTemplate\n\ndef my_func(key: str, value: int) -> dict[str, Any]:\n    return {'key': key, 'value': value}\n\ntemplate = ResourceTemplate.from_function(\n    fn=my_func,\n    uri_template='test://{key}/{value}',\n    name='test',\n)\n\n# Test with URL-encoded parameters\nparams = template.matches('test://foo%20bar/123')\nprint('URL-encoded params:', params)\nassert params == {'key': 'foo bar', 'value': '123'}, f'Expected decoded params, got {params}'\n\n# Test with accented characters\nparams = template.matches('test:%C3%A9clair/456')\nprint('Accented params:', params)\nassert params == {'key': '\u00e9clair', 'value': '456'}, f'Expected decoded params, got {params}'\n\n# Test with normal (non-encoded) parameters still work\nparams = template.matches('test://foo/123')\nprint('Normal params:', params)\nassert params == {'key': 'foo', 'value': '123'}, f'Expected normal params, got {params}'\n\n# Test no match\nassert template.matches('other://foo/123') is None\n\nprint('All tests passed!')\n\""
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-49b791b1-32dd-4439-a610-32648a451116",
+            "content": "Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\nNameError: name 'Any' is not defined. Did you mean: 'any'?\n\n\nCommand exited with code 1",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": true
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 14158,
+        "completion_tokens": 410,
+        "cached_tokens": 12672,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 58,
+          "pi_total_tokens": 14568
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "dd3387e0",
+        "pi_parent_id": "6fe0b124",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-30c228d2-656f-4994-a916-d864cb6091be",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 30,
+      "timestamp": "2026-12-11T12:02:23.339Z",
+      "source": "agent",
+      "model_name": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+      "message": "",
+      "reasoning_content": "Let me fix the test script.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-9c646cc3-3df6-4a3a-b279-2d034df50399",
+          "function_name": "bash",
+          "arguments": {
+            "command": "cd /testbed && python3 -c \"\nfrom mcp.server.fastmcp.resources.templates import ResourceTemplate\nfrom typing import Any\n\ndef my_func(key: str, value: int) -> dict[str, Any]:\n    return {'key': key, 'value': value}\n\ntemplate = ResourceTemplate.from_function(\n    fn=my_func,\n    uri_template='test://{key}/{value}',\n    name='test',\n)\n\n# Test with URL-encoded parameters\nparams = template.matches('test://foo%20bar/123')\nprint('URL-encoded params:', params)\nassert params == {'key': 'foo bar', 'value': '123'}, f'Expected decoded params, got {params}'\n\n# Test with accented characters\nparams = template.matches('test:%C3%A9clair/456')\nprint('Accented params:', params)\nassert params == {'key': '\u00e9clair', 'value': '456'}, f'Expected decoded params, got {params}'\n\n# Test with normal (non-encoded) parameters still work\nparams = template.matches('test://foo/123')\nprint('Normal params:', params)\nassert params == {'key': 'foo', 'value': '123'}, f'Expected normal params, got {params}'\n\n# Test no match\nassert template.matches('other://foo/123') is None\n\nprint('All tests passed!')\n\""
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-9c646cc3-3df6-4a3a-b279-2d034df50399",
+            "content": "Traceback (most recent call last):\n  File \"<string>\", line 22, in <module>\nAssertionError: Expected decoded params, got None\nURL-encoded params: {'key': 'foo bar', 'value': '123'}\nAccented params: None\n\n\nCommand exited with code 1",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": true
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 14632,
+        "completion_tokens": 332,
+        "cached_tokens": 12672,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 7,
+          "pi_total_tokens": 14964
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "2af15a9c",
+        "pi_parent_id": "fc84d646",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-10ae93ee-c465-44cb-bab1-13556fc06907",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 31,
+      "timestamp": "2026-12-11T12:02:29.720Z",
+      "source": "agent",
+      "model_name": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+      "message": "",
+      "reasoning_content": "Interesting! The first test passed (URL-encoded params decoded correctly), but the second test with accented characters failed. The issue is that the regex pattern `[^/]+` doesn't match the `%C3%A9` sequence because it contains `%` characters. Let me check the regex pattern more closely.\n\nLooking at the `matches` method:\n```python\npattern = self.uri_template.replace(\"{\", \"(?P<\").replace(\"}\", \">[^/]+)\")\n```\n\nSo for `test://{key}/{value}`, the pattern becomes `test://(?P<key>[^/]+)/(?P<value>[^/]+)`.\n\nThe issue is that `%C3%A9` contains `%` characters, and `[^/]+` should match them... wait, let me check.\n\nActually, looking at the output, the first test `test://foo%20bar/123` returned `{'key': 'foo bar', 'value': '123'}`, which means the regex DID match. But the second test `test:%C3%A9clair/456` returned `None`.\n\nWait, looking more carefully at the output:\n- `URL-encoded params: {'key': 'foo bar', 'value': '123'}` - this matched!\n- `Accented params: None` - this didn't match.\n\nThe difference is that in the first test, the `%20` is in the middle of the value (`foo%20bar`), while in the second test, `%C3%A9` is at the beginning (`%C3%A9clair`).\n\nActually wait, looking at the URI template `test://{key}/{value}`, the pattern would be `test://(?P<key>[^/]+)/(?P<value>[^/]+)`. \n\nLet me check what's happening with `test:%C3%A9clair/456`. \n\nHmm, the pattern should match `%C3%A9` since `[^/]+` matches any characters except `/`. Let me debug this more.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-0f552df6-4951-4798-bebe-a8c2bbb02b8d",
+          "function_name": "bash",
+          "arguments": {
+            "command": "cd /testbed && python3 -c \"\nimport re\n\n# The pattern generated from the template\npattern = 'test://(?P<key>[^/]+)/(?P<value>[^/]+)'\nprint('Pattern:', pattern)\n\n# Test 1: URL-encoded space\nuri1 = 'test://foo%20bar/123'\nmatch1 = re.match(f'^{pattern}$', uri1)\nprint('Test 1 match:', match1.groupdict() if match1 else None)\n\n# Test 2: Accented characters at start\nuri2 = 'test:%C3%A9clair/456'\nmatch2 = re.match(f'^{pattern}$', uri2)\nprint('Test 2 match:', match2.groupdict() if match2 else None)\n\n# Test 3: Accented characters in middle\nuri3 = 'test://cl%C3%A9ric/456'\nmatch3 = re.match(f'^{pattern}$', uri3)\nprint('Test 3 match:', match3.groupdict() if match3 else None)\n\""
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-0f552df6-4951-4798-bebe-a8c2bbb02b8d",
+            "content": "Pattern: test://(?P<key>[^/]+)/(?P<value>[^/]+)\nTest 1 match: {'key': 'foo%20bar', 'value': '123'}\nTest 2 match: None\nTest 3 match: {'key': 'cl%C3%A9ric', 'value': '456'}",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 15046,
+        "completion_tokens": 674,
+        "cached_tokens": 14784,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 425,
+          "pi_total_tokens": 15720
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "dcef027c",
+        "pi_parent_id": "d80b88e0",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-d6337f34-cd0a-46d5-b8d3-86672ea3f61d",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 32,
+      "timestamp": "2026-12-11T12:02:35.606Z",
+      "source": "agent",
+      "model_name": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+      "message": "",
+      "reasoning_content": "Interesting! Test 1 shows that the regex matches but the value is `foo%20bar` (not decoded yet). Test 2 fails to match entirely, and Test 3 matches but with the encoded value.\n\nWait, Test 1 shows `key: 'foo%20bar'` but earlier my test showed `key: 'foo bar'`. Let me check again...\n\nActually looking at my earlier test output:\n```\nURL-encoded params: {'key': 'foo bar', 'value': '123'}\n```\n\nBut now the regex test shows `{'key': 'foo%20bar', 'value': '123'}`. There's a discrepancy. Let me check the actual `matches` method output again.\n\nActually wait, looking at the first test more carefully, it DID decode successfully. But the regex test shows the raw value. Let me check if there's something different about how I'm calling the matches method.\n\nActually, looking at the output again:\n- My manual test: `URL-encoded params: {'key': 'foo bar', 'value': '123'}` - decoded!\n- Regex test: `{'key': 'foo%20bar', 'value': '123'}` - not decoded\n\nHmm, that's strange. Let me check the actual matches method again.\n\nWait, I think I understand. In my manual test, I was using `test://foo%20bar/123`, but the template is `test://{key}/{value}`. The pattern would be `test://(?P<key>[^/]+)/(?P<value>[^/]+)`. \n\nActually, looking at the regex test output, Test 1 DID match but with `foo%20bar` not decoded. But my manual test showed it decoded to `foo bar`. Let me re-run the manual test to confirm.\n\nActually wait, looking at the manual test output again:\n```\nURL-encoded params: {'key': 'foo bar', 'value': '123'}\n```\n\nThis suggests my fix IS working for the first test. But the regex test shows the raw value. Let me check if there's something different...\n\nOh I see! The manual test was using the `matches` method AFTER my fix, while the regex test was using the raw regex pattern. \n\nI need to verify whether my edit actually took effect and test the matches method directly to see what's happening.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-f7d507af-db27-4d61-82de-69c9c692fca2",
+          "function_name": "bash",
+          "arguments": {
+            "command": "cd /testbed && python3 -c \"\nfrom mcp.server.fastmcp.resources.templates import ResourceTemplate\nfrom typing import Any\n\ndef my_func(key: str, value: int) -> dict[str, Any]:\n    return {'key': key, 'value': value}\n\ntemplate = ResourceTemplate.from_function(\n    fn=my_func,\n    uri_template='test://{key}/{value}',\n    name='test',\n)\n\n# Test with URL-encoded parameters\nparams = template.matches('test://foo%20bar/123')\nprint('URL-encoded params:', params)\n\n# Test with accented characters in middle\nparams = template.matches('test://cl%C3%A9ric/456')\nprint('Accented middle params:', params)\n\n# Test with accented characters at start  \nparams = template.matches('test:%C3%A9clair/456')\nprint('Accented start params:', params)\n\""
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-f7d507af-db27-4d61-82de-69c9c692fca2",
+            "content": "URL-encoded params: {'key': 'foo bar', 'value': '123'}\nAccented middle params: {'key': 'cl\u00e9ric', 'value': '456'}\nAccented start params: None",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 15811,
+        "completion_tokens": 729,
+        "cached_tokens": 14784,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 509,
+          "pi_total_tokens": 16540
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "03672a3b",
+        "pi_parent_id": "91637427",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-1ec288d1-cb35-4fd5-af30-b278cbd37059",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 33,
+      "timestamp": "2026-12-11T12:02:41.431Z",
+      "source": "agent",
+      "model_name": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+      "message": "",
+      "reasoning_content": "Interesting! So:\n1. `test://foo%20bar/123` \u2192 `{'key': 'foo bar', 'value': '123'}` \u2713 (decoded correctly)\n2. `test://cl%C3%A9ric/456` \u2192 `{'key': 'cl\u00e9ric', 'value': '456'}` \u2713 (decoded correctly)\n3. `test:%C3%A9clair/456` \u2192 `None` \u2717 (doesn't match)\n\nThe third case fails because the regex pattern `test://(?P<key>[^/]+)/(?P<value>[^/]+)` expects the URI to start with `test://`, but `test:%C3%A9clair/456` has `test:` followed by `%C3%A9clair/456` directly, without the `//`.\n\nWait, looking at the URI template `test://{key}/{value}`, the `://` is part of the template. So the URI should be `test://something/something`. But in the issue report, the resource URL is `products://search/{product_identifier}`. Let me check the pattern again.\n\nActually, looking at the issue description:\n```\n@mcp.resource(\"products://search/{product_identifier}\")\n```\n\nSo the URI template is `products://search/{product_identifier}`. The pattern would be `products://search/(?P<product_identifier>[^/]+)`.\n\nNow, the issue is that when the URI is `products://search/stick%20correcteur%20teint%C3%A9%20anti-imperfections%20rechargeable%20au%20zinc`, the regex should match it because `[^/]+` matches any characters except `/`.\n\nLet me test this:",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-060943fe-abc5-4915-8637-c874d7091bb3",
+          "function_name": "bash",
+          "arguments": {
+            "command": "cd /testbed && python3 -c \"\nimport re\n\n# Simulate the pattern from products://search/{product_identifier}\npattern = 'products://search/(?P<product_identifier>[^/]+)'\n\n# Test with the full URL-encoded product name from the issue\nuri = 'products://search/stick%20correcteur%20teint%C3%A9%20anti-imperfections%20rechargeable%20au%20zinc'\nmatch = re.match(f'^{pattern}$', uri)\nprint('Match:', match.groupdict() if match else None)\n\n# Test with normal URI\nuri2 = 'products://search/stick correcteur'\nmatch2 = re.match(f'^{pattern}$', uri2)\nprint('Match2:', match2.groupdict() if match2 else None)\n\""
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-060943fe-abc5-4915-8637-c874d7091bb3",
+            "content": "Match: {'product_identifier': 'stick%20correcteur%20teint%C3%A9%20anti-imperfections%20rechargeable%20au%20zinc'}\nMatch2: {'product_identifier': 'stick correcteur'}",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 16603,
+        "completion_tokens": 585,
+        "cached_tokens": 14784,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 384,
+          "pi_total_tokens": 17188
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "8f89de61",
+        "pi_parent_id": "317e675c",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-db5e0fc3-72aa-4d5f-b410-5e6113efeaac",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 34,
+      "timestamp": "2026-12-11T12:02:44.259Z",
+      "source": "agent",
+      "model_name": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+      "message": "",
+      "reasoning_content": "Good, so the regex does match URIs with URL-encoded characters. The issue is just that the parameters aren't being decoded. My fix adds the `unquote` decoding after the regex match.\n\nNow let me test my actual fix with the ResourceTemplate:",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-9608f39e-c9c5-4a1a-bb6c-8f130f32a499",
+          "function_name": "bash",
+          "arguments": {
+            "command": "cd /testbed && python3 -c \"\nfrom mcp.server.fastmcp.resources.templates import ResourceTemplate\nfrom typing import Any\n\ndef my_func(product_identifier: str) -> str:\n    return f'Found products matching: {product_identifier}'\n\ntemplate = ResourceTemplate.from_function(\n    fn=my_func,\n    uri_template='products://search/{product_identifier}',\n    name='products',\n)\n\n# Test with the full URL-encoded product name from the issue\nparams = template.matches('products://search/stick%20correcteur%20teint%C3%A9%20anti-imperfections%20rechargeable%20au%20zinc')\nprint('Params:', params)\nassert params == {'product_identifier': 'stick correcteur teint\u00e9 anti-imperfections rechargeable au zinc'}, f'Expected decoded, got {params}'\n\n# Test with normal URI\nparams = template.matches('products://search/stick correcteur')\nprint('Normal params:', params)\nassert params == {'product_identifier': 'stick correcteur'}, f'Expected normal, got {params}'\n\nprint('All tests passed!')\n\""
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-9608f39e-c9c5-4a1a-bb6c-8f130f32a499",
+            "content": "Params: {'product_identifier': 'stick correcteur teint\u00e9 anti-imperfections rechargeable au zinc'}\nNormal params: {'product_identifier': 'stick correcteur'}\nAll tests passed!",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 17264,
+        "completion_tokens": 321,
+        "cached_tokens": 16896,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 53,
+          "pi_total_tokens": 17585
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "1c0ef877",
+        "pi_parent_id": "d477fa0c",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-be404dee-a855-4d23-b6b3-ecd10c8b848c",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 35,
+      "timestamp": "2026-12-11T12:02:46.542Z",
+      "source": "agent",
+      "model_name": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+      "message": "The fix works correctly. Let me also run the existing tests to confirm nothing is broken:",
+      "reasoning_content": "The fix works correctly. Now let me also run the existing tests again to make sure nothing is broken.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-785f27e8-1d4a-45ad-8016-639c6a7d94bf",
+          "function_name": "bash",
+          "arguments": {
+            "command": "cd /testbed && python -m pytest tests/server/fastmcp/resources/test_resource_template.py -v -o addopts=\"\" 2>&1 | head -50"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-785f27e8-1d4a-45ad-8016-639c6a7d94bf",
+            "content": "============================= test session starts ==============================\nplatform linux -- Python 3.12.4, pytest-9.2.0, pluggy-1.7.0 -- /opt/conda/bin/python\ncachedir: .pytest_cache\nrootdir: /testbed\nconfigfile: pyproject.toml\nplugins: anyio-4.16.0\ncollecting ... collected 14 items\n\ntests/server/fastmcp/resources/test_resource_template.py::TestResourceTemplate::test_template_creation PASSED [  7%]\ntests/server/fastmcp/resources/test_resource_template.py::TestResourceTemplate::test_template_matches PASSED [ 14%]\ntests/server/fastmcp/resources/test_resource_template.py::TestResourceTemplate::test_create_resource PASSED [ 21%]\ntests/server/fastmcp/resources/test_resource_template.py::TestResourceTemplate::test_template_error PASSED [ 28%]\ntests/server/fastmcp/resources/test_resource_template.py::TestResourceTemplate::test_async_text_resource PASSED [ 35%]\ntests/server/fastmcp/resources/test_resource_template.py::TestResourceTemplate::test_async_binary_resource PASSED [ 42%]\ntests/server/fastmcp/resources/test_resource_template.py::TestResourceTemplate::test_basemodel_conversion PASSED [ 50%]\ntests/server/fastmcp/resources/test_resource_template.py::TestResourceTemplate::test_custom_type_conversion PASSED [ 57%]\ntests/server/fastmcp/resources/test_resource_template.py::TestResourceTemplateAnnotations::test_template_with_annotations PASSED [ 64%]\ntests/server/fastmcp/resources/test_resource_template.py::TestResourceTemplateAnnotations::test_template_without_annotations PASSED [ 71%]\ntests/server/fastmcp/resources/test_resource_template.py::TestResourceTemplateAnnotations::test_template_annotations_in_fastmcp FAILED [ 78%]\ntests/server/fastmcp/resources/test_resource_template.py::TestResourceTemplateAnnotations::test_template_created_resources_inherit_annotations PASSED [ 85%]\ntests/server/fastmcp/resources/test_resource_template.py::TestResourceTemplateMetadata::test_template_from_function_with_metadata PASSED [ 92%]\ntests/server/fastmcp/resources/test_resource_template.py::TestResourceTemplateMetadata::test_template_created_resources_inherit_metadata PASSED [100%]\n\n=================================== FAILURES ===================================\n_____ TestResourceTemplateAnnotations.test_template_annotations_in_fastmcp _____\n\nself = <tests.server.fastmcp.resources.test_resource_template.TestResourceTemplateAnnotations object at 0x77792c82cf50>\n\n    @pytest.mark.anyio\n    async def test_template_annotations_in_fastmcp(self):\n        \"\"\"Test template annotations via FastMCP decorator.\"\"\"\n    \n>       mcp = FastMCP()\n              ^^^^^^^^^\n\ntests/server/fastmcp/resources/test_resource_template.py:225: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nsrc/mcp/server/fastmcp/server.py:160: in __init__\n    self.settings = Settings(\n/opt/conda/lib/python3.12/site-packages/pydantic_settings/main.py:258: in __init__\n    else __pydantic_self__.__class__._settings_init_sources(\n/opt/conda/lib/python3.12/site-packages/pydantic_settings/main.py:470: in _settings_init_sources\n    default_settings = DefaultSettingsSource(\n/opt/conda/lib/python3.12/site-packages/pydantic_settings/sources/base.py:381: in __init__\n    _warn_if_field_info_incomplete(field_info, field_name, self._init_state)\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nfield_info = FieldInfo(annotation=ForwardRef('Callable[[FastMCP[LifespanResultT]], AbstractAsyncContextManager[LifespanResultT]] | None'), required=True)\nfield_name = 'lifespan', init_state = {'field_info_ids': {131362320875248}}",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 17641,
+        "completion_tokens": 98,
+        "cached_tokens": 16896,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 21,
+          "pi_total_tokens": 17739
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "dbd392c1",
+        "pi_parent_id": "054d0c11",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-b300c4bf-f4e7-43b8-96c2-a7012cd35966",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 36,
+      "timestamp": "2026-12-11T12:02:49.675Z",
+      "source": "agent",
+      "model_name": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+      "message": "",
+      "reasoning_content": "Same result as before - 13 passed, 1 failed (unrelated pydantic settings issue). My fix doesn't break any existing tests.\n\nLet me also run the resource manager tests to make sure the integration works:",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-0183517c-0df8-4893-88d6-ef10785116d8",
+          "function_name": "bash",
+          "arguments": {
+            "command": "cd /testbed && python -m pytest tests/server/fastmcp/resources/test_resource_manager.py -v -o addopts=\"\" 2>&1 | head -50"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-0183517c-0df8-4893-88d6-ef10785116d8",
+            "content": "============================= test session starts ==============================\nplatform linux -- Python 3.12.4, pytest-9.2.0, pluggy-1.7.0 -- /opt/conda/bin/python\ncachedir: .pytest_cache\nrootdir: /testbed\nconfigfile: pyproject.toml\nplugins: anyio-4.16.0\ncollecting ... collected 10 items\n\ntests/server/fastmcp/resources/test_resource_manager.py::TestResourceManager::test_add_resource PASSED [ 10%]\ntests/server/fastmcp/resources/test_resource_manager.py::TestResourceManager::test_add_duplicate_resource \n-------------------------------- live log call ---------------------------------\nWARNING  mcp.server.fastmcp.resources.resource_manager:resource_manager.py:52 Resource already exists: file:///tmp/tmp227jmxwe\nPASSED                                                                   [ 20%]\ntests/server/fastmcp/resources/test_resource_manager.py::TestResourceManager::test_warn_on_duplicate_resources \n-------------------------------- live log call ---------------------------------\nWARNING  mcp.server.fastmcp.resources.resource_manager:resource_manager.py:52 Resource already exists: file:///tmp/tmp3vk6r6_n\nPASSED                                                                   [ 30%]\ntests/server/fastmcp/resources/test_resource_manager.py::TestResourceManager::test_disable_warn_on_duplicate_resources PASSED [ 40%]\ntests/server/fastmcp/resources/test_resource_manager.py::TestResourceManager::test_get_resource PASSED [ 50%]\ntests/server/fastmcp/resources/test_resource_manager.py::TestResourceManager::test_get_resource_from_template PASSED [ 60%]\ntests/server/fastmcp/resources/test_resource_manager.py::TestResourceManager::test_get_unknown_resource PASSED [ 70%]\ntests/server/fastmcp/resources/test_resource_manager.py::TestResourceManager::test_list_resources PASSED [ 80%]\ntests/server/fastmcp/resources/test_resource_manager.py::TestResourceManagerMetadata::test_add_template_with_metadata PASSED [ 90%]\ntests/server/fastmcp/resources/test_resource_manager.py::TestResourceManagerMetadata::test_add_template_without_metadata PASSED [100%]\n\n============================== 10 passed in 0.69s ==============================",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 18724,
+        "completion_tokens": 106,
+        "cached_tokens": 16896,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 46,
+          "pi_total_tokens": 18830
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "be819f3f",
+        "pi_parent_id": "0cb4ae69",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-bd53d2ef-38e2-44d8-ae22-0a90395f5d85",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 37,
+      "timestamp": "2026-12-11T12:02:52.250Z",
+      "source": "agent",
+      "model_name": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+      "message": "All tests pass. Let me verify the final state of the modified file:",
+      "reasoning_content": "All resource manager tests pass. Let me also verify the final state of the file I modified.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-3be8e9b6-bd0c-4bf4-9224-86bbe3546986",
+          "function_name": "read",
+          "arguments": {
+            "path": "/testbed/src/mcp/server/fastmcp/resources/templates.py"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-3be8e9b6-bd0c-4bf4-9224-86bbe3546986",
+            "content": "\"\"\"Resource template functionality.\"\"\"\n\nfrom __future__ import annotations\n\nimport inspect\nimport re\nfrom urllib.parse import unquote\nfrom collections.abc import Callable\nfrom typing import TYPE_CHECKING, Any\n\nfrom pydantic import BaseModel, Field, validate_call\n\nfrom mcp.server.fastmcp.resources.types import FunctionResource, Resource\nfrom mcp.server.fastmcp.utilities.context_injection import find_context_parameter, inject_context\nfrom mcp.server.fastmcp.utilities.func_metadata import func_metadata\nfrom mcp.types import Annotations, Icon\n\nif TYPE_CHECKING:\n    from mcp.server.fastmcp.server import Context\n    from mcp.server.session import ServerSessionT\n    from mcp.shared.context import LifespanContextT, RequestT\n\n\nclass ResourceTemplate(BaseModel):\n    \"\"\"A template for dynamically creating resources.\"\"\"\n\n    uri_template: str = Field(description=\"URI template with parameters (e.g. weather://{city}/current)\")\n    name: str = Field(description=\"Name of the resource\")\n    title: str | None = Field(description=\"Human-readable title of the resource\", default=None)\n    description: str | None = Field(description=\"Description of what the resource does\")\n    mime_type: str = Field(default=\"text/plain\", description=\"MIME type of the resource content\")\n    icons: list[Icon] | None = Field(default=None, description=\"Optional list of icons for the resource template\")\n    annotations: Annotations | None = Field(default=None, description=\"Optional annotations for the resource template\")\n    meta: dict[str, Any] | None = Field(default=None, description=\"Optional metadata for this resource template\")\n    fn: Callable[..., Any] = Field(exclude=True)\n    parameters: dict[str, Any] = Field(description=\"JSON schema for function parameters\")\n    context_kwarg: str | None = Field(None, description=\"Name of the kwarg that should receive context\")\n\n    @classmethod\n    def from_function(\n        cls,\n        fn: Callable[..., Any],\n        uri_template: str,\n        name: str | None = None,\n        title: str | None = None,\n        description: str | None = None,\n        mime_type: str | None = None,\n        icons: list[Icon] | None = None,\n        annotations: Annotations | None = None,\n        meta: dict[str, Any] | None = None,\n        context_kwarg: str | None = None,\n    ) -> ResourceTemplate:\n        \"\"\"Create a template from a function.\"\"\"\n        func_name = name or fn.__name__\n        if func_name == \"<lambda>\":\n            raise ValueError(\"You must provide a name for lambda functions\")  # pragma: no cover\n\n        # Find context parameter if it exists\n        if context_kwarg is None:  # pragma: no branch\n            context_kwarg = find_context_parameter(fn)\n\n        # Get schema from func_metadata, excluding context parameter\n        func_arg_metadata = func_metadata(\n            fn,\n            skip_names=[context_kwarg] if context_kwarg is not None else [],\n        )\n        parameters = func_arg_metadata.arg_model.model_json_schema()\n\n        # ensure the arguments are properly cast\n        fn = validate_call(fn)\n\n        return cls(\n            uri_template=uri_template,\n            name=func_name,\n            title=title,\n            description=description or fn.__doc__ or \"\",\n            mime_type=mime_type or \"text/plain\",\n            icons=icons,\n            annotations=annotations,\n            meta=meta,\n            fn=fn,\n            parameters=parameters,\n            context_kwarg=context_kwarg,\n        )\n\n    def matches(self, uri: str) -> dict[str, Any] | None:\n        \"\"\"Check if URI matches template and extract parameters.\"\"\"\n        # Convert template to regex pattern\n        pattern = self.uri_template.replace(\"{\", \"(?P<\").replace(\"}\", \">[^/]+)\")\n        match = re.match(f\"^{pattern}$\", uri)\n        if match:\n            params = match.groupdict()\n            # URL-decode parameters to handle encoded characters (e.g., %20 for spaces)\n            return {k: unquote(v) for k, v in params.items()}\n        return None\n\n    async def create_resource(\n        self,\n        uri: str,\n        params: dict[str, Any],\n        context: Context[ServerSessionT, LifespanContextT, RequestT] | None = None,\n    ) -> Resource:\n        \"\"\"Create a resource from the template with the given parameters.\"\"\"\n        try:\n            # Add context to params if needed\n            params = inject_context(self.fn, params, context, self.context_kwarg)\n\n            # Call function and check if result is a coroutine\n            result = self.fn(**params)\n            if inspect.iscoroutine(result):\n                result = await result\n\n            return FunctionResource(\n                uri=uri,  # type: ignore\n                name=self.name,\n                title=self.title,\n                description=self.description,\n                mime_type=self.mime_type,\n                icons=self.icons,\n                annotations=self.annotations,\n                meta=self.meta,\n                fn=lambda: result,  # Capture result in closure\n            )\n        except Exception as e:\n            raise ValueError(f\"Error creating resource from template: {e}\")",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 19355,
+        "completion_tokens": 71,
+        "cached_tokens": 16896,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 19,
+          "pi_total_tokens": 19426
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "04395528",
+        "pi_parent_id": "55172a60",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-3d4c2742-cce6-4181-b79c-c84647bb3e52",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 38,
+      "timestamp": "2026-12-11T12:02:58.995Z",
+      "source": "agent",
+      "model_name": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+      "message": "The fix is complete. Let me provide a summary of the changes:\n\n## Summary\n\n**Problem:** URL parameters in MCP protocol dynamic resources were not being automatically URL-decoded. When a resource was defined like `products://search/{product_identifier}`, encoded characters (like `%20` for spaces and `%C3%A9` for accented characters) were passed as-is to resource handlers instead of their decoded equivalents.\n\n**Fix:** Modified the `matches()` method in `/testbed/src/mcp/server/fastmcp/resources/templates.py` to URL-decode the extracted parameters using `urllib.parse.unquote`.\n\n**Changes made:**\n1. Added `from urllib.parse import unquote` import\n2. Updated the `matches()` method to decode parameters after regex matching\n\n**Before:**\n```python\ndef matches(self, uri: str) -> dict[str, Any] | None:\n    \"\"\"Check if URI matches template and extract parameters.\"\"\"\n    pattern = self.uri_template.replace(\"{\", \"(?P<\").replace(\"}\", \">[^/]+)\")\n    match = re.match(f\"^{pattern}$\", uri)\n    if match:\n        return match.groupdict()\n    return None\n```\n\n**After:**\n```python\ndef matches(self, uri: str) -> dict[str, Any] | None:\n    \"\"\"Check if URI matches template and extract parameters.\"\"\"\n    pattern = self.uri_template.replace(\"{\", \"(?P<\").replace(\"}\", \">[^/]+)\")\n    match = re.match(f\"^{pattern}$\", uri)\n    if match:\n        params = match.groupdict()\n        # URL-decode parameters to handle encoded characters (e.g., %20 for spaces)\n        return {k: unquote(v) for k, v in params.items()}\n    return None\n```\n\n**Verification:**\n- URL-encoded spaces (`%20`) are now decoded to actual spaces\n- Accented characters (`%C3%A9`) are now decoded to their proper characters (`\u00e9`)\n- Normal (non-encoded) parameters still work correctly\n- All existing tests pass (13/14, with 1 unrelated pydantic settings failure)",
+      "reasoning_content": "The fix is in place. Let me summarize what was done:\n\n1. Added `from urllib.parse import unquote` import at the top of the file\n2. Modified the `matches()` method to URL-decode the extracted parameters using `{k: unquote(v) for k, v in params.items()}`\n\nThis fixes the issue where URL parameters in dynamic resources were not being automatically URL-decoded. Now when a resource like `products://search/{product_identifier}` is called with `products://search/stick%20correcteur%20teint%C3%A9%20anti-imperfections%20rechargeable%20au%20zinc`, the `product_identifier` parameter will automatically be decoded to `stick correcteur teint\u00e9 anti-imperfections rechargeable au zinc`.\n\nThe fix is minimal and targeted, only affecting the `matches()` method which extracts parameters from URIs. The decoded parameters are then passed to the resource handler function.\n\nLet me also quickly check if there are any other places where URL parameters might need decoding, such as in the `create_resource` method or elsewhere.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-791b2d1d-d0ac-4cdc-8065-f59827bf7065",
+          "function_name": "bash",
+          "arguments": {
+            "command": "cd /testbed && git diff"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-791b2d1d-d0ac-4cdc-8065-f59827bf7065",
+            "content": "diff --git a/src/mcp/server/fastmcp/resources/templates.py b/src/mcp/server/fastmcp/resources/templates.py\nindex 89a8ceb..1d7bc79 100644\n--- a/src/mcp/server/fastmcp/resources/templates.py\n+++ b/src/mcp/server/fastmcp/resources/templates.py\n@@ -4,6 +4,7 @@ from __future__ import annotations\n \n import inspect\n import re\n+from urllib.parse import unquote\n from collections.abc import Callable\n from typing import TYPE_CHECKING, Any\n \n@@ -88,7 +89,9 @@ class ResourceTemplate(BaseModel):\n         pattern = self.uri_template.replace(\"{\", \"(?P<\").replace(\"}\", \">[^/]+)\")\n         match = re.match(f\"^{pattern}$\", uri)\n         if match:\n-            return match.groupdict()\n+            params = match.groupdict()\n+            # URL-decode parameters to handle encoded characters (e.g., %20 for spaces)\n+            return {k: unquote(v) for k, v in params.items()}\n         return None\n \n     async def create_resource(",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 20547,
+        "completion_tokens": 703,
+        "cached_tokens": 19008,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 233,
+          "pi_total_tokens": 21250
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "64162962",
+        "pi_parent_id": "73e2f5a8",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-80243b1d-f5f5-4790-9623-9c39565373ba",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 39,
+      "timestamp": "2026-12-11T12:03:01.796Z",
+      "source": "agent",
+      "model_name": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+      "message": "The fix is complete. The change is minimal (3 lines added) and directly addresses the issue described in the bug report.",
+      "reasoning_content": "The fix is complete and minimal. Let me provide the final summary.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-8b23bc4b-9be2-40df-bfec-7690dd20e647",
+          "function_name": "finish",
+          "arguments": {
+            "name": "URL Parameters Decoding Fix",
+            "summary": "Fixed URL parameter decoding in MCP dynamic resources. The `matches()` method in `ResourceTemplate` now URL-decodes extracted parameters using `urllib.parse.unquote`, so encoded characters like `%20` (spaces) and `%C3%A9` (accented characters) are properly decoded before being passed to resource handlers.\n\nChanges made to `/testbed/src/mcp/server/fastmcp/resources/templates.py`:\n1. Added `from urllib.parse import unquote` import\n2. Modified `matches()` method to decode parameters: `return {k: unquote(v) for k, v in params.items()}`\n\nThis fixes the issue where `products://search/stick%20correcteur%20teint%C3%A9%20anti-imperfections%20rechargeable%20au%20zinc` would previously pass the encoded string as-is, now it correctly decodes to `stick correcteur teint\u00e9 anti-imperfections rechargeable au zinc`."
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-8b23bc4b-9be2-40df-bfec-7690dd20e647",
+            "content": "Tool finish not found",
+            "extra": {
+              "tool_name": "finish",
+              "is_error": true
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 21521,
+        "completion_tokens": 282,
+        "cached_tokens": 21120,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 14,
+          "pi_total_tokens": 21803
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "e3ce4752",
+        "pi_parent_id": "9dff8545",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-6da92869-d340-4199-8814-23d331ddc90e",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 40,
+      "timestamp": "2026-12-11T12:03:02.924Z",
+      "source": "agent",
+      "model_name": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+      "message": "",
+      "reasoning_content": "It seems the finish tool doesn't exist or has a different name. Let me just provide the final summary without using the finish tool.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-17bd21c6-fcef-4562-863b-9adfbf1f4935",
+          "function_name": "finish",
+          "arguments": {}
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-17bd21c6-fcef-4562-863b-9adfbf1f4935",
+            "content": "Tool finish not found",
+            "extra": {
+              "tool_name": "finish",
+              "is_error": true
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 21824,
+        "completion_tokens": 42,
+        "cached_tokens": 21120,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 27,
+          "pi_total_tokens": 21866
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "6ddee632",
+        "pi_parent_id": "e887a3c0",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-aa9ab07e-ecfc-40ec-8144-96ab4e4c701a",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 41,
+      "timestamp": "2026-12-11T12:03:04.464Z",
+      "source": "agent",
+      "model_name": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+      "message": "The fix has been implemented successfully. The URL parameters in MCP dynamic resources are now automatically decoded, resolving the issue where encoded characters like `%20` and `%C3%A9` were being passed as-is to resource handlers.",
+      "reasoning_content": "The finish tool doesn't seem to exist. That's fine - I've already provided the summary. The fix is complete.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-6cd0cfce-97b0-4fbe-afe4-48db05b0ca9a",
+          "function_name": "bash",
+          "arguments": {
+            "command": "echo \"Fix complete - URL parameters in MCP dynamic resources are now automatically decoded\""
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-6cd0cfce-97b0-4fbe-afe4-48db05b0ca9a",
+            "content": "Fix complete - URL parameters in MCP dynamic resources are now automatically decoded",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 21887,
+        "completion_tokens": 109,
+        "cached_tokens": 21120,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 25,
+          "pi_total_tokens": 21996
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "03413812",
+        "pi_parent_id": "779afed0",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-fbb01227-313c-4854-9a6f-f50fa62bdfcd",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 42,
+      "timestamp": "2026-12-11T12:03:07.277Z",
+      "source": "agent",
+      "model_name": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+      "message": "## Fix Complete\n\nI've fixed the issue where URL parameters in MCP protocol dynamic resources were not being automatically URL-decoded.\n\n### Changes Made\n\n**File:** `/testbed/src/mcp/server/fastmcp/resources/templates.py`\n\n1. Added import: `from urllib.parse import unquote`\n2. Modified the `matches()` method to decode extracted parameters:\n   ```python\n   return {k: unquote(v) for k, v in params.items()}\n   ```\n\n### How It Works\n\nWhen a resource like `@mcp.resource(\"products://search/{product_identifier}\")` is called with a URI such as `products://search/stick%20correcteur%20teint%C3%A9%20anti-imperfections%20rechargeable%20au%20zinc`, the `product_identifier` parameter is now automatically decoded to `stick correcteur teint\u00e9 anti-imperfections rechargeable au zinc` instead of being passed as the raw URL-encoded string.\n\n### Verification\n\n- URL-encoded spaces (`%20`) \u2192 decoded to actual spaces\n- Accented characters (`%C3%A9`) \u2192 decoded to proper characters (`\u00e9`)\n- Normal (non-encoded) parameters continue to work correctly\n- All existing tests pass (13/14, with 1 unrelated pydantic settings issue)\n- The fix matches the expected behavior described in the bug report",
+      "reasoning_content": "The fix is complete. Let me provide a final summary to the user.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-c399b354-d44e-4e4d-9563-97b6f09d6fdf",
+          "function_name": "finish",
+          "arguments": {}
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-c399b354-d44e-4e4d-9563-97b6f09d6fdf",
+            "content": "Tool finish not found",
+            "extra": {
+              "tool_name": "finish",
+              "is_error": true
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 22026,
+        "completion_tokens": 326,
+        "cached_tokens": 21120,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 15,
+          "pi_total_tokens": 22352
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "3a7922a8",
+        "pi_parent_id": "6f795ac2",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-dc4767ea-bc4d-4443-b6d5-7f64b59d6138",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 43,
+      "timestamp": "2026-12-11T12:03:08.968Z",
+      "source": "agent",
+      "model_name": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+      "message": "The fix is complete. The URL parameter decoding issue in MCP dynamic resources has been resolved with a minimal 3-line change to `/testbed/src/mcp/server/fastmcp/resources/templates.py`.\n</parameter>\n</function>\n</tool_call>",
+      "reasoning_content": "It seems the finish tool doesn't exist in this environment. That's fine - the fix is complete and I've provided all the necessary information. Let me just confirm the fix is in place and provide a final summary.",
+      "metrics": {
+        "prompt_tokens": 22373,
+        "completion_tokens": 94,
+        "cached_tokens": 21120,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 44,
+          "pi_total_tokens": 22467
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "dbe9b8bc",
+        "pi_parent_id": "ef09d3b5",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-34bbb6d9-fa77-4c83-a781-1688203afa7a",
+        "response_model": null,
+        "stop_reason": "stop",
+        "raw_stop_reason": "stop"
+      }
+    }
+  ],
+  "final_metrics": {
+    "total_prompt_tokens": 494759,
+    "total_completion_tokens": 8055,
+    "total_cached_tokens": 439296,
+    "total_steps": 43,
+    "extra": {
+      "cache_write_tokens": 0,
+      "reasoning_tokens": 3071,
+      "pi_total_tokens": 502814
+    }
+  }
+}

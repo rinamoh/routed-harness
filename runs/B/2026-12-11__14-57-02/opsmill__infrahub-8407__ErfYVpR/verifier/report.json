@@ -1,0 +1,36 @@
+{
+  "fail_to_pass": {
+    "backend/tests/component/core/diff/test_diff_combiner.py::TestDiffCombiner::test_added_removed_parent_with_surviving_child": "FAILED"
+  },
+  "pass_to_pass": {
+    "backend/tests/component/core/diff/test_diff_combiner.py::TestDiffCombiner::test_add_and_remove_node_cancel_one_another[added-removed]": "PASSED",
+    "backend/tests/component/core/diff/test_diff_combiner.py::TestDiffCombiner::test_add_and_remove_node_cancel_one_another[removed-added]": "PASSED",
+    "backend/tests/component/core/diff/test_diff_combiner.py::TestDiffCombiner::test_add_and_remove_node_cancel_one_another[unchanged-unchanged]": "PASSED",
+    "backend/tests/component/core/diff/test_diff_combiner.py::TestDiffCombiner::test_node_action_addition[added-updated-added]": "PASSED",
+    "backend/tests/component/core/diff/test_diff_combiner.py::TestDiffCombiner::test_node_action_addition[added-unchanged-added]": "PASSED",
+    "backend/tests/component/core/diff/test_diff_combiner.py::TestDiffCombiner::test_node_action_addition[updated-removed-removed]": "PASSED",
+    "backend/tests/component/core/diff/test_diff_combiner.py::TestDiffCombiner::test_node_action_addition[updated-unchanged-updated]": "PASSED",
+    "backend/tests/component/core/diff/test_diff_combiner.py::TestDiffCombiner::test_node_action_addition[updated-updated-updated]": "PASSED",
+    "backend/tests/component/core/diff/test_diff_combiner.py::TestDiffCombiner::test_node_action_addition[unchanged-removed-removed]": "PASSED",
+    "backend/tests/component/core/diff/test_diff_combiner.py::TestDiffCombiner::test_node_action_addition[unchanged-updated-updated]": "PASSED",
+    "backend/tests/component/core/diff/test_diff_combiner.py::TestDiffCombiner::test_stale_parent_node_removed": "PASSED",
+    "backend/tests/component/core/diff/test_diff_combiner.py::TestDiffCombiner::test_attributes_combined": "PASSED",
+    "backend/tests/component/core/diff/test_diff_combiner.py::TestDiffCombiner::test_early_conflict_removed": "PASSED",
+    "backend/tests/component/core/diff/test_diff_combiner.py::TestDiffCombiner::test_later_conflict_added": "PASSED",
+    "backend/tests/component/core/diff/test_diff_combiner.py::TestDiffCombiner::test_conflict_value_and_selection_update[early_values0-later_values0-selections0]": "PASSED",
+    "backend/tests/component/core/diff/test_diff_combiner.py::TestDiffCombiner::test_conflict_value_and_selection_update[early_values1-later_values1-selections1]": "PASSED",
+    "backend/tests/component/core/diff/test_diff_combiner.py::TestDiffCombiner::test_conflict_value_and_selection_update[early_values2-later_values2-selections2]": "PASSED",
+    "backend/tests/component/core/diff/test_diff_combiner.py::TestDiffCombiner::test_conflict_value_and_selection_update[early_values3-later_values3-selections3]": "PASSED",
+    "backend/tests/component/core/diff/test_diff_combiner.py::TestDiffCombiner::test_conflict_value_and_selection_update[early_values4-later_values4-selections4]": "PASSED",
+    "backend/tests/component/core/diff/test_diff_combiner.py::TestDiffCombiner::test_conflict_value_and_selection_update[early_values5-later_values5-selections5]": "PASSED",
+    "backend/tests/component/core/diff/test_diff_combiner.py::TestDiffCombiner::test_conflict_value_and_selection_update[early_values6-later_values6-selections6]": "PASSED",
+    "backend/tests/component/core/diff/test_diff_combiner.py::TestDiffCombiner::test_conflict_value_and_selection_update[early_values7-later_values7-selections7]": "PASSED",
+    "backend/tests/component/core/diff/test_diff_combiner.py::TestDiffCombiner::test_conflict_value_and_selection_update[early_values8-later_values8-selections8]": "PASSED",
+    "backend/tests/component/core/diff/test_diff_combiner.py::TestDiffCombiner::test_unchanged_parents_correctly_updated": "PASSED",
+    "backend/tests/component/core/diff/test_diff_combiner.py::TestDiffCombiner::test_updated_parents_correctly_updated": "PASSED",
+    "backend/tests/component/core/diff/test_diff_combiner.py::TestDiffCombiner::test_resetting_attr_makes_it_unchanged": "PASSED"
+  },
+  "fail_to_pass_ok": false,
+  "pass_to_pass_ok": true,
+  "resolved": false
+}
