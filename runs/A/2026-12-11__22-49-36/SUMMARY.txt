@@ -1,0 +1,3 @@
+JOB runs/A/2026-12-11__22-49-36  trials=1
+task | reward | exception | calls | errors | input(all) cached output | cost_usd(ref) | nvm | last error
+delgan__loguru-1425 | None | RuntimeError | 0 | 0 | None None None | None | ? | 

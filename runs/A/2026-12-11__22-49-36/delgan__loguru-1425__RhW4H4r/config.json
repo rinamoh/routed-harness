@@ -1,0 +1,80 @@
+{
+    "schema_version": 1,
+    "task": {
+        "path": null,
+        "git_url": null,
+        "git_commit_id": null,
+        "name": "swe-rebench/delgan__loguru-1425",
+        "ref": "sha256:b3dcfd39d8b3173317b77e30ddc7b5c09b3cf8e3262345fc1c60d19abb243d97",
+        "overwrite": false,
+        "download_dir": null,
+        "source": "swe-rebench/swe-rebench-leaderboard"
+    },
+    "trial_name": "delgan__loguru-1425__RhW4H4r",
+    "trials_dir": "runs/A/2026-12-11__22-49-36",
+    "install_only": false,
+    "timeout_multiplier": 1.0,
+    "agent_timeout_multiplier": null,
+    "verifier_timeout_multiplier": null,
+    "agent_setup_timeout_multiplier": null,
+    "environment_build_timeout_multiplier": null,
+    "agent": {
+        "name": "harness.routed_pi:RoutedPi",
+        "import_path": null,
+        "model_name": "google/gemini-3.1-flash-lite",
+        "base_url": null,
+        "model_api_key_name": "GEMINI_API_KEY",
+        "model_api_format": null,
+        "skip_model_parsing": false,
+        "n_concurrent": null,
+        "concurrency_group": null,
+        "skills": [],
+        "override_timeout_sec": null,
+        "override_setup_timeout_sec": null,
+        "max_timeout_sec": null,
+        "resume_trajectory": false,
+        "load_trajectory": null,
+        "extra_allowed_hosts": [],
+        "kwargs": {
+            "version": "1.8.0"
+        },
+        "env": {
+            "METHOD": "script",
+            "ROUTER_CONFIG": "A",
+            "PACE_TPM": "230000",
+            "PACE_RPM": "13"
+        },
+        "mcp_servers": []
+    },
+    "user_agent": null,
+    "environment": {
+        "type": "docker",
+        "import_path": null,
+        "force_build": false,
+        "delete": true,
+        "stream": false,
+        "record": false,
+        "cpu_enforcement_policy": "auto",
+        "memory_enforcement_policy": "auto",
+        "override_cpus": null,
+        "override_memory_mb": null,
+        "override_storage_mb": null,
+        "override_gpus": null,
+        "override_tpu": null,
+        "mounts": null,
+        "extra_docker_compose": [],
+        "kwargs": {},
+        "extra_allowed_hosts": []
+    },
+    "verifier": {
+        "override_timeout_sec": null,
+        "max_timeout_sec": null,
+        "disable": false
+    },
+    "override_error_policy": {},
+    "artifacts": [],
+    "extra_instruction_paths": [],
+    "extra_instructions": [],
+    "job_id": "21c36aee-6eb8-45e6-8754-069f92f822c7",
+    "source_trial": null
+}
