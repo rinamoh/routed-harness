@@ -1,0 +1,3 @@
+JOB runs/B/2026-12-11__13-22-08  trials=1
+task | reward | exception | calls | errors | input(all) cached output | cost_usd(ref) | nvm | last error
+BerriAI__litellm-14715 | 0.0 | None | 79 | 0 | 3045335 2893440 15407 | None | ? | 
