@@ -1,0 +1,24 @@
+/route explanation for E tuning opsmill__infrahub-8407 (runs/E/2026-12-12__10-19-21/opsmill__infrahub-8407__AprE8Fj); generated from the trace with the wording of router/route.ts
+outcome: reward 0.0, 21 calls, 1 switches
+
+turn 1: stayed on low because engine: score 0.02: stay; next call: stay $0.00015 vs switch $0.00152
+turn 2: stayed on low because engine: score 0.04: stay; next call: stay $0.00028 vs switch $0.00276
+turn 3: stayed on low because engine: score 0.06: stay; next call: stay $0.00030 vs switch $0.00304
+turn 4: stayed on low because engine: score 0.08: stay; next call: stay $0.00059 vs switch $0.00589
+turn 5: stayed on low because engine: score 0.1: stay; next call: stay $0.00059 vs switch $0.00589
+turn 6: stayed on low because engine: score 0.12: stay; next call: stay $0.00061 vs switch $0.00609
+turn 7: stayed on low because engine: score 0.14: stay; next call: stay $0.00062 vs switch $0.00618
+turn 8: stayed on low because engine: score 0.05: stay; next call: stay $0.00063 vs switch $0.00628
+turn 9: stayed on low because engine: score 0.07: stay; next call: stay $0.00063 vs switch $0.00628
+turn 10: stayed on low because engine: score 0.09: stay; next call: stay $0.00064 vs switch $0.00635
+turn 11: stayed on low because engine: score 0.227: stay; next call: stay $0.00065 vs switch $0.00645
+turn 12: stayed on low because engine: score 0.363: stay; next call: stay $0.00065 vs switch $0.00649
+turn 13: switched low -> high because engine: score 0.5 >= 0.5; next call: stay $0.00065 vs switch $0.00652
+turn 14: stayed on high because engine: score 0.353: stay; next call: stay $0.00117 vs switch $0.00072
+turn 15: stayed on high because engine: score 0.257: stay; next call: stay $0.00118 vs switch $0.00073
+turn 16: stayed on high because engine: score 0.16: stay; next call: stay $0.00119 vs switch $0.00074
+turn 17: stayed on high because engine: score 0.347: stay; next call: stay $0.00119 vs switch $0.00074
+turn 18: stayed on high because engine: score 0.217: stay; next call: stay $0.00120 vs switch $0.00075
+turn 19: stayed on high because engine: score 0.353: stay; next call: stay $0.00121 vs switch $0.00076
+turn 20: stayed on high because engine: score 0.373: stay; next call: stay $0.00121 vs switch $0.00076
+turn 21: stayed on high because engine: score 0.393: stay; next call: stay $0.00122 vs switch $0.00077

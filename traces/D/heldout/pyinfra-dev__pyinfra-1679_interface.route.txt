@@ -1,0 +1,22 @@
+/route explanation for D heldout pyinfra-dev__pyinfra-1679_interface (runs/D/2026-12-12__15-15-31/pyinfra-dev__pyinfra-1679_interf__ttghQZd); generated from the trace with the wording of router/route.ts
+outcome: reward 0.0, 19 calls, 1 switches
+
+turn 1: stayed on low because engine: no rule fired; next call: stay $0.00011 vs switch $0.00110
+turn 2: stayed on low because engine: no rule fired; next call: stay $0.00012 vs switch $0.00118
+turn 3: stayed on low because engine: no rule fired; next call: stay $0.00019 vs switch $0.00188
+turn 4: stayed on low because engine: no rule fired; next call: stay $0.00020 vs switch $0.00200
+turn 5: stayed on low because engine: no rule fired; next call: stay $0.00021 vs switch $0.00210
+turn 6: stayed on low because engine: no rule fired; next call: stay $0.00023 vs switch $0.00225
+turn 7: stayed on low because engine: no rule fired; next call: stay $0.00024 vs switch $0.00241
+turn 8: switched low -> high because engine: 8 turns without progress; next call: stay $0.00026 vs switch $0.00256
+turn 9: stayed on high because engine: 9 turns without progress; next call: stay $0.00068 vs switch $0.00023
+turn 10: stayed on high because engine: 10 turns without progress; next call: stay $0.00068 vs switch $0.00023
+turn 11: stayed on high because engine: no rule fired; next call: stay $0.00071 vs switch $0.00026
+turn 12: stayed on high because engine: no rule fired; next call: stay $0.00075 vs switch $0.00030
+turn 13: stayed on high because engine: no rule fired; next call: stay $0.00079 vs switch $0.00034
+turn 14: stayed on high because engine: 2 errors in last 3 tool results; next call: stay $0.00081 vs switch $0.00036
+turn 15: stayed on high because engine: no rule fired; next call: stay $0.00085 vs switch $0.00040
+turn 16: stayed on high because engine: 2 errors in last 3 tool results; next call: stay $0.00086 vs switch $0.00041
+turn 17: stayed on high because engine: no rule fired; next call: stay $0.00090 vs switch $0.00045
+turn 18: stayed on high because engine: no rule fired; next call: stay $0.00090 vs switch $0.00045
+turn 19: stayed on high because engine: no rule fired; next call: stay $0.00091 vs switch $0.00046

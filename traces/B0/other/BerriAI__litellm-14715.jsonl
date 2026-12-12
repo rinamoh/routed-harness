@@ -1,0 +1,1 @@
+{"kind": "task_outcome", "config": "B0", "set": "other", "task": "BerriAI__litellm-14715", "run": "runs/B/2026-12-11__13-22-08/BerriAI__litellm-14715__dh8iZJQ", "router_trace": false, "reward": 0.0, "passed": false, "calls": 79, "reference_cost_usd": 0.07798221500000004, "switches": 0}

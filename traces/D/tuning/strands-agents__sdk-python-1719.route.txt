@@ -1,0 +1,21 @@
+/route explanation for D tuning strands-agents__sdk-python-1719 (runs/D/2026-12-12__08-34-13/strands-agents__sdk-python-1719__962pV9s); generated from the trace with the wording of router/route.ts
+outcome: reward 0.0, 18 calls, 1 switches
+
+turn 1: stayed on low because engine: no rule fired; next call: stay $0.00025 vs switch $0.00245
+turn 2: stayed on low because engine: no rule fired; next call: stay $0.00058 vs switch $0.00577
+turn 3: stayed on low because engine: no rule fired; next call: stay $0.00061 vs switch $0.00614
+turn 4: stayed on low because engine: no rule fired; next call: stay $0.00065 vs switch $0.00646
+turn 5: stayed on low because engine: no rule fired; next call: stay $0.00065 vs switch $0.00646
+turn 6: stayed on low because engine: no rule fired; next call: stay $0.00067 vs switch $0.00669
+turn 7: stayed on low because engine: no rule fired; next call: stay $0.00070 vs switch $0.00697
+turn 8: stayed on low because engine: no rule fired; next call: stay $0.00070 vs switch $0.00697
+turn 9: stayed on low because engine: no rule fired; next call: stay $0.00070 vs switch $0.00697
+turn 10: stayed on low because engine: no rule fired; next call: stay $0.00070 vs switch $0.00697
+turn 11: stayed on low because engine: no rule fired; next call: stay $0.00070 vs switch $0.00700
+turn 12: switched low -> high because engine: failing tests and 6 turns without progress; next call: stay $0.00070 vs switch $0.00703
+turn 13: stayed on high because engine: no rule fired; next call: stay $0.00139 vs switch $0.00094
+turn 14: stayed on high because engine: no rule fired; next call: stay $0.00140 vs switch $0.00095
+turn 15: stayed on high because engine: no rule fired; next call: stay $0.00140 vs switch $0.00095
+turn 16: stayed on high because engine: no rule fired; next call: stay $0.00149 vs switch $0.00104
+turn 17: stayed on high because engine: no rule fired; next call: stay $0.00150 vs switch $0.00105
+turn 18: stayed on high because engine: no rule fired; next call: stay $0.00154 vs switch $0.00109

@@ -1,0 +1,1 @@
+{"kind": "task_outcome", "config": "B0", "set": "tuning", "task": "con__nwb2bids-347_interface", "run": "runs/B/2026-12-11__14-57-02/con__nwb2bids-347_interface__gRiWhxp", "router_trace": false, "reward": 0.0, "passed": false, "calls": 68, "reference_cost_usd": 0.05008768499999999, "switches": 0}

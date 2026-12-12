@@ -1,0 +1,1 @@
+{"kind": "task_outcome", "config": "B0", "set": "tuning", "task": "narwhals-dev__narwhals-3478", "run": "runs/B/2026-12-11__14-57-02/narwhals-dev__narwhals-3478__tWtjVX2", "router_trace": false, "reward": 0.0, "passed": false, "calls": 138, "reference_cost_usd": 0.22496538500000002, "switches": 0}

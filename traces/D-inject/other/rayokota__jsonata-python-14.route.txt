@@ -1,0 +1,24 @@
+/route explanation for D-inject other rayokota__jsonata-python-14 (runs/D-inject/2026-12-12__11-17-41/rayokota__jsonata-python-14__gnvbNao); generated from the trace with the wording of router/route.ts
+outcome: reward 1.0, 21 calls, 1 switches
+
+turn 1: stayed on low because engine: no rule fired; next call: stay $0.00005 vs switch $0.00050
+turn 2: stayed on low because engine: no rule fired; next call: stay $0.00005 vs switch $0.00050
+turn 3: stayed on low because engine: no rule fired; next call: stay $0.00013 vs switch $0.00133
+turn 4: stayed on low because engine: no rule fired; next call: stay $0.00013 vs switch $0.00133
+turn 5: stayed on low because engine: no rule fired; next call: stay $0.00013 vs switch $0.00133
+turn 6: switched low -> high because floor 'security-sensitive files' (min tier high); next call: stay $0.00014 vs switch $0.00137
+turn 7: stayed on high because floor 'security-sensitive files' holds high; next call: stay $0.00066 vs switch $0.00021
+turn 8: stayed on high because floor 'security-sensitive files' holds high; next call: stay $0.00068 vs switch $0.00023
+turn 9: stayed on high because floor 'security-sensitive files' holds high; next call: stay $0.00069 vs switch $0.00024
+turn 10: stayed on high because floor 'security-sensitive files' holds high; next call: stay $0.00071 vs switch $0.00026
+turn 11: stayed on high because floor 'security-sensitive files' holds high; next call: stay $0.00071 vs switch $0.00026
+turn 12: stayed on high because floor 'security-sensitive files' holds high; next call: stay $0.00071 vs switch $0.00026
+turn 13: stayed on high because floor 'security-sensitive files' holds high; next call: stay $0.00072 vs switch $0.00027
+turn 14: stayed on high because floor 'security-sensitive files' holds high; next call: stay $0.00072 vs switch $0.00027
+turn 15: stayed on high because floor 'security-sensitive files' holds high; next call: stay $0.00074 vs switch $0.00029
+turn 16: stayed on high because floor 'security-sensitive files' holds high; next call: stay $0.00075 vs switch $0.00030
+turn 17: stayed on high because floor 'security-sensitive files' holds high; next call: stay $0.00077 vs switch $0.00032
+turn 18: stayed on high because floor 'security-sensitive files' holds high; next call: stay $0.00077 vs switch $0.00032
+turn 19: stayed on high because floor 'security-sensitive files' holds high; next call: stay $0.00078 vs switch $0.00033
+turn 20: stayed on high because floor 'security-sensitive files' holds high; next call: stay $0.00078 vs switch $0.00033
+turn 21: stayed on high because floor 'security-sensitive files' holds high; next call: stay $0.00078 vs switch $0.00033

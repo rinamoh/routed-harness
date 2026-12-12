@@ -1,0 +1,1 @@
+{"kind": "task_outcome", "config": "F", "set": "tuning", "task": "opsmill__infrahub-8407", "run": "runs/F/2026-12-12__15-15-42/opsmill__infrahub-8407__5M95V7C", "router_trace": false, "reward": 0.0, "passed": false, "calls": 0, "reference_cost_usd": 0.03025805, "switches": 0}

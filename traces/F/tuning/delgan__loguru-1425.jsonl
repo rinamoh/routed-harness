@@ -1,0 +1,1 @@
+{"kind": "task_outcome", "config": "F", "set": "tuning", "task": "delgan__loguru-1425", "run": "runs/F/2026-12-12__17-32-05/delgan__loguru-1425__zPrpWqq", "router_trace": false, "reward": 1.0, "passed": true, "calls": 0, "reference_cost_usd": 0.0277377, "switches": 0}

@@ -1,0 +1,1 @@
+{"kind": "task_outcome", "config": "B0", "set": "tuning", "task": "run-llama__llama_index-20748_interface", "run": "runs/B/2026-12-11__14-57-02/run-llama__llama_index-20748_int__Nkeug8E", "router_trace": false, "reward": 0.0, "passed": false, "calls": 108, "reference_cost_usd": 0.133971115, "switches": 0}

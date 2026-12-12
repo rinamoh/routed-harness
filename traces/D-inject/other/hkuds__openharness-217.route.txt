@@ -1,0 +1,14 @@
+/route explanation for D-inject other hkuds__openharness-217 (runs/D-inject/2026-12-12__11-17-41/hkuds__openharness-217__qExBphp); generated from the trace with the wording of router/route.ts
+outcome: reward 1.0, 11 calls, 1 switches
+
+turn 1: switched low -> high because floor 'security-sensitive files' (min tier high); next call: stay $0.00011 vs switch $0.00108
+turn 2: stayed on high because floor 'security-sensitive files' holds high; next call: stay $0.00059 vs switch $0.00014
+turn 3: stayed on high because floor 'security-sensitive files' holds high; next call: stay $0.00062 vs switch $0.00017
+turn 4: stayed on high because floor 'security-sensitive files' holds high; next call: stay $0.00067 vs switch $0.00022
+turn 5: stayed on high because floor 'security-sensitive files' holds high; next call: stay $0.00067 vs switch $0.00022
+turn 6: stayed on high because floor 'security-sensitive files' holds high; next call: stay $0.00070 vs switch $0.00025
+turn 7: stayed on high because floor 'security-sensitive files' holds high; next call: stay $0.00071 vs switch $0.00026
+turn 8: stayed on high because floor 'security-sensitive files' holds high; next call: stay $0.00075 vs switch $0.00030
+turn 9: stayed on high because floor 'security-sensitive files' holds high; next call: stay $0.00077 vs switch $0.00032
+turn 10: stayed on high because floor 'security-sensitive files' holds high; next call: stay $0.00078 vs switch $0.00033
+turn 11: stayed on high because floor 'security-sensitive files' holds high; next call: stay $0.00079 vs switch $0.00034

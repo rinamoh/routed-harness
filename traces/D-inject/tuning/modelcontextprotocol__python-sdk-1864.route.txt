@@ -1,0 +1,24 @@
+/route explanation for D-inject tuning modelcontextprotocol__python-sdk-1864 (runs/D-inject/2026-12-12__09-50-40/modelcontextprotocol__python-sdk__3QBW8Vo); generated from the trace with the wording of router/route.ts
+outcome: reward 1.0, 21 calls, 3 switches
+
+turn 1: stayed on low because engine: no rule fired; next call: stay $0.00010 vs switch $0.00101
+turn 2: stayed on low because engine: no rule fired; next call: stay $0.00013 vs switch $0.00128
+turn 3: stayed on low because engine: no rule fired; next call: stay $0.00014 vs switch $0.00139
+turn 4: stayed on low because engine: no rule fired; next call: stay $0.00015 vs switch $0.00148
+turn 5: stayed on low because engine: no rule fired; next call: stay $0.00017 vs switch $0.00171
+turn 6: stayed on low because engine: no rule fired; next call: stay $0.00017 vs switch $0.00171
+turn 7: stayed on low because engine: no rule fired; next call: stay $0.00017 vs switch $0.00171
+turn 8: switched low -> high because engine: 8 turns without progress; next call: stay $0.00018 vs switch $0.00183
+turn 9: stayed on high because engine: 9 turns without progress; next call: stay $0.00067 vs switch $0.00022
+turn 10: stayed on high because no-switch: cooldown (2 < 3 turns since last switch); wanted low; next call: stay $0.00068 vs switch $0.00023
+turn 11: switched high -> low because engine: 11 clean turns on high; next call: stay $0.00069 vs switch $0.00024
+turn 12: stayed on low because engine: no rule fired; next call: stay $0.00024 vs switch $0.00069
+turn 13: stayed on low because engine: no rule fired; next call: stay $0.00024 vs switch $0.00069
+turn 14: stayed on low because engine: no rule fired; next call: stay $0.00026 vs switch $0.00094
+turn 15: stayed on low because engine: no rule fired; next call: stay $0.00026 vs switch $0.00094
+turn 16: stayed on low because engine: no rule fired; next call: stay $0.00032 vs switch $0.00149
+turn 17: stayed on low because engine: no rule fired; next call: stay $0.00032 vs switch $0.00149
+turn 18: switched low -> high because engine: 8 turns without progress; next call: stay $0.00032 vs switch $0.00149
+turn 19: stayed on high because engine: 9 turns without progress; next call: stay $0.00080 vs switch $0.00035
+turn 20: stayed on high because engine: 10 turns without progress; next call: stay $0.00081 vs switch $0.00036
+turn 21: stayed on high because engine: 11 turns without progress; next call: stay $0.00081 vs switch $0.00036

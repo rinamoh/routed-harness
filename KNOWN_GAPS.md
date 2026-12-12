@@ -37,6 +37,10 @@ Every assumption, limit and deviation I know of, disclosed before grading.
 - D's (best) held-out runs all started after `frozen-v1`. A's held-out runs (`runs/A/2026-12-12__14-12-51`, 11:12–11:47 UTC) and B's counted runs for hermes-webui and ytmusicapi (`runs/B/2026-12-11__23-34-11`, overnight) started after the held-out list was posted (11 Dec) but before the tag; B's other three (`runs/B/2026-12-12__16-23-14`) started after it. They load no routing code. Between the commit "Adapter + extension v0.1.1" and `frozen-v1`, `router/index.ts` is unchanged and `harness/routed_pi.py` changed in 10 lines (7 added, 3 removed: the docstring and `build_cli_flags`, which adds `route.ts` only when `ROUTER_CONFIG` is D or E), so A's and B's start command is the same in both versions (`git diff --stat`, 12 Dec).
 - For hermes-webui and ytmusicapi, B's counted held-out runs are the overnight ones (paced at 30 requests/min, before the change to 15); the 12 Dec re-runs of those two tasks also failed, so B's count is the same either way.
 
+## Traces and /route
+- `traces/` was exported on 12 Dec, after the runs, by `scripts/export_traces.py`: each counted graded run's router log with the task outcome added (the outcome is only known after Harbor's verifier runs). The original logs stay unchanged in `runs/…/agent/router/decisions.jsonl`.
+- `/route` is an interactive Pi command and cannot be typed in a headless Harbor run, so no run contains its live output. `traces/<config>/<set>/<task>.route.txt` applies the `/route` wording from `router/route.ts` to every recorded decision. `receipt.json` in each routed run is written by the plugin itself.
+
 ## Not built or not measured
 - **Sub-task routing with a fresh context** (requirement on levels of routing): not built. Only call-level routing exists.
 - Thought-signature bypass: Google warns it may degrade Gemini's performance; not measured separately (no D run without it can reach the strong tier).

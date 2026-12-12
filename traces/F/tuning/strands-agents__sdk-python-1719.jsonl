@@ -1,0 +1,1 @@
+{"kind": "task_outcome", "config": "F", "set": "tuning", "task": "strands-agents__sdk-python-1719", "run": "runs/F/2026-12-12__15-15-42/strands-agents__sdk-python-1719__itrpdog", "router_trace": false, "reward": 0.0, "passed": false, "calls": 0, "reference_cost_usd": 0.08337430000000001, "switches": 0}

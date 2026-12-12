@@ -1,0 +1,62 @@
+/route explanation for D heldout sigma67__ytmusicapi-909_interface (runs/D/2026-12-12__15-15-31/sigma67__ytmusicapi-909_interfac__kxYk6eB); generated from the trace with the wording of router/route.ts
+outcome: reward 0.0, 59 calls, 5 switches
+
+turn 1: stayed on low because engine: no rule fired; next call: stay $0.00010 vs switch $0.00105
+turn 2: stayed on low because engine: no rule fired; next call: stay $0.00012 vs switch $0.00119
+turn 3: stayed on low because engine: no rule fired; next call: stay $0.00012 vs switch $0.00121
+turn 4: stayed on low because engine: no rule fired; next call: stay $0.00012 vs switch $0.00123
+turn 5: stayed on low because engine: no rule fired; next call: stay $0.00019 vs switch $0.00191
+turn 6: stayed on low because engine: no rule fired; next call: stay $0.00020 vs switch $0.00196
+turn 7: stayed on low because engine: no rule fired; next call: stay $0.00032 vs switch $0.00320
+turn 8: switched low -> high because engine: 8 turns without progress; next call: stay $0.00033 vs switch $0.00327
+turn 9: stayed on high because engine: 9 turns without progress; next call: stay $0.00082 vs switch $0.00037
+turn 10: stayed on high because engine: 10 turns without progress; next call: stay $0.00084 vs switch $0.00039
+turn 11: stayed on high because engine: 11 turns without progress; next call: stay $0.00085 vs switch $0.00040
+turn 12: stayed on high because engine: 12 turns without progress; next call: stay $0.00086 vs switch $0.00041
+turn 13: stayed on high because engine: 13 turns without progress; next call: stay $0.00090 vs switch $0.00045
+turn 14: stayed on high because engine: 14 turns without progress; next call: stay $0.00090 vs switch $0.00045
+turn 15: stayed on high because engine: 15 turns without progress; next call: stay $0.00124 vs switch $0.00079
+turn 16: stayed on high because engine: 16 turns without progress; next call: stay $0.00159 vs switch $0.00114
+turn 17: stayed on high because engine: 17 turns without progress; next call: stay $0.00193 vs switch $0.00148
+turn 18: switched high -> low because engine: 18 clean turns on high; next call: stay $0.00227 vs switch $0.00182
+turn 19: stayed on low because engine: no rule fired; next call: stay $0.00186 vs switch $0.00271
+turn 20: stayed on low because engine: no rule fired; next call: stay $0.00188 vs switch $0.00285
+turn 21: stayed on low because engine: no rule fired; next call: stay $0.00190 vs switch $0.00308
+turn 22: stayed on low because engine: no rule fired; next call: stay $0.00191 vs switch $0.00315
+turn 23: stayed on low because engine: no rule fired; next call: stay $0.00191 vs switch $0.00320
+turn 24: stayed on low because engine: no rule fired; next call: stay $0.00192 vs switch $0.00328
+turn 25: stayed on low because engine: no rule fired; next call: stay $0.00193 vs switch $0.00341
+turn 26: switched low -> high because engine: 8 turns without progress; next call: stay $0.00194 vs switch $0.00352
+turn 27: stayed on high because engine: 9 turns without progress; next call: stay $0.00234 vs switch $0.00189
+turn 28: stayed on high because engine: 10 turns without progress; next call: stay $0.00281 vs switch $0.00236
+turn 29: stayed on high because engine: 11 turns without progress; next call: stay $0.00281 vs switch $0.00236
+turn 30: stayed on high because engine: no rule fired; next call: stay $0.00316 vs switch $0.00271
+turn 31: stayed on high because engine: no rule fired; next call: stay $0.00316 vs switch $0.00271
+turn 32: switched high -> low because engine: 6 clean turns on high; next call: stay $0.00317 vs switch $0.00272
+turn 33: stayed on low because engine: no rule fired; next call: stay $0.00285 vs switch $0.00447
+turn 34: stayed on low because engine: no rule fired; next call: stay $0.00286 vs switch $0.00461
+turn 35: stayed on low because engine: no rule fired; next call: stay $0.00288 vs switch $0.00479
+turn 36: stayed on low because engine: no rule fired; next call: stay $0.00290 vs switch $0.00498
+turn 37: stayed on low because engine: no rule fired; next call: stay $0.00293 vs switch $0.00527
+turn 38: stayed on low because engine: no rule fired; next call: stay $0.00295 vs switch $0.00548
+turn 39: stayed on low because engine: no rule fired; next call: stay $0.00297 vs switch $0.00568
+turn 40: stayed on low because engine: no rule fired; next call: stay $0.00299 vs switch $0.02987
+turn 41: switched low -> high because engine: 2 errors in last 3 tool results; next call: stay $0.00300 vs switch $0.02997
+turn 42: stayed on high because engine: 2 errors in last 3 tool results; next call: stay $0.02997 vs switch $0.00300
+turn 43: stayed on high because engine: 2 errors in last 3 tool results; next call: stay $0.00331 vs switch $0.00286
+turn 44: stayed on high because engine: no rule fired; next call: stay $0.00332 vs switch $0.00287
+turn 45: stayed on high because engine: no rule fired; next call: stay $0.00333 vs switch $0.00288
+turn 46: stayed on high because engine: no rule fired; next call: stay $0.00333 vs switch $0.00288
+turn 47: stayed on high because engine: 2 errors in last 3 tool results; next call: stay $0.00336 vs switch $0.00291
+turn 48: stayed on high because engine: same file edited 3 times; next call: stay $0.00341 vs switch $0.00296
+turn 49: stayed on high because engine: same file edited 3 times; next call: stay $0.00342 vs switch $0.00297
+turn 50: stayed on high because engine: same file edited 3 times; next call: stay $0.00345 vs switch $0.00300
+turn 51: stayed on high because engine: same file edited 3 times; next call: stay $0.00346 vs switch $0.00301
+turn 52: stayed on high because engine: same file edited 3 times; next call: stay $0.00346 vs switch $0.00301
+turn 53: stayed on high because engine: same file edited 3 times; next call: stay $0.00347 vs switch $0.00302
+turn 54: stayed on high because engine: same file edited 3 times; next call: stay $0.00348 vs switch $0.00303
+turn 55: stayed on high because engine: 2 errors in last 3 tool results; next call: stay $0.00352 vs switch $0.00307
+turn 56: stayed on high because engine: 2 errors in last 3 tool results; next call: stay $0.00354 vs switch $0.00309
+turn 57: stayed on high because engine: same file edited 5 times; next call: stay $0.00357 vs switch $0.00312
+turn 58: stayed on high because engine: same file edited 5 times; next call: stay $0.00358 vs switch $0.00313
+turn 59: stayed on high because engine: same file edited 5 times; next call: stay $0.00362 vs switch $0.00317

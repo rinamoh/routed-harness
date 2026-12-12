@@ -1,0 +1,1 @@
+{"kind": "task_outcome", "config": "F", "set": "tuning", "task": "con__nwb2bids-347_interface", "run": "runs/F/2026-12-12__15-15-42/con__nwb2bids-347_interface__m3WEGmk", "router_trace": false, "reward": 0.0, "passed": false, "calls": 0, "reference_cost_usd": 0.050852825000000004, "switches": 0}

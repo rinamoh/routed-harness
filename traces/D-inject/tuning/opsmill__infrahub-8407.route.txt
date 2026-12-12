@@ -1,0 +1,24 @@
+/route explanation for D-inject tuning opsmill__infrahub-8407 (runs/D-inject/2026-12-12__09-50-40/opsmill__infrahub-8407__ZJ3iwUH); generated from the trace with the wording of router/route.ts
+outcome: reward 0.0, 21 calls, 1 switches
+
+turn 1: stayed on low because engine: no rule fired; next call: stay $0.00015 vs switch $0.00152
+turn 2: stayed on low because engine: no rule fired; next call: stay $0.00028 vs switch $0.00277
+turn 3: stayed on low because engine: no rule fired; next call: stay $0.00028 vs switch $0.00277
+turn 4: stayed on low because engine: no rule fired; next call: stay $0.00030 vs switch $0.00302
+turn 5: stayed on low because engine: no rule fired; next call: stay $0.00032 vs switch $0.00316
+turn 6: stayed on low because engine: no rule fired; next call: stay $0.00033 vs switch $0.00334
+turn 7: stayed on low because engine: no rule fired; next call: stay $0.00034 vs switch $0.00345
+turn 8: stayed on low because engine: no rule fired; next call: stay $0.00034 vs switch $0.00345
+turn 9: stayed on low because engine: no rule fired; next call: stay $0.00035 vs switch $0.00355
+turn 10: stayed on low because engine: no rule fired; next call: stay $0.00036 vs switch $0.00358
+turn 11: stayed on low because engine: no rule fired; next call: stay $0.00036 vs switch $0.00363
+turn 12: stayed on low because engine: no rule fired; next call: stay $0.00037 vs switch $0.00365
+turn 13: stayed on low because engine: no rule fired; next call: stay $0.00037 vs switch $0.00365
+turn 14: switched low -> high because engine: 8 turns without progress; next call: stay $0.00037 vs switch $0.00365
+turn 15: stayed on high because engine: 9 turns without progress; next call: stay $0.00084 vs switch $0.00039
+turn 16: stayed on high because engine: 10 turns without progress; next call: stay $0.00087 vs switch $0.00042
+turn 17: stayed on high because engine: 11 turns without progress; next call: stay $0.00090 vs switch $0.00045
+turn 18: stayed on high because engine: 12 turns without progress; next call: stay $0.00090 vs switch $0.00045
+turn 19: stayed on high because engine: no rule fired; next call: stay $0.00091 vs switch $0.00046
+turn 20: stayed on high because engine: no rule fired; next call: stay $0.00093 vs switch $0.00048
+turn 21: stayed on high because engine: no rule fired; next call: stay $0.00093 vs switch $0.00048

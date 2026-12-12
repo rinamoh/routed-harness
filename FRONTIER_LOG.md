@@ -1,6 +1,6 @@
 # Frontier log
 
-Searched 11 Dec 2026 for routers, harnesses and models released since 5 Dec 2026 (the week's start). DRAFT: each line to be checked against its source before commit. Items released before 5 Dec are listed only where they shaped a decision and are marked as such.
+Searched 11 Dec 2026 for routers, harnesses and models released since 5 Dec 2026 (the week's start).  Items released before 5 Dec are listed only where they shaped a decision and are marked as such.
 
 ## Released since 5 Dec 2026
 

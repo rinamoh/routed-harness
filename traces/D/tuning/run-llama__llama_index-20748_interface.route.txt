@@ -1,0 +1,21 @@
+/route explanation for D tuning run-llama__llama_index-20748_interface (runs/D/2026-12-12__08-34-13/run-llama__llama_index-20748_int__FDr7SkS); generated from the trace with the wording of router/route.ts
+outcome: reward 0.0, 18 calls, 1 switches
+
+turn 1: stayed on low because engine: no rule fired; next call: stay $0.00010 vs switch $0.00096
+turn 2: stayed on low because engine: no rule fired; next call: stay $0.00018 vs switch $0.00179
+turn 3: stayed on low because engine: no rule fired; next call: stay $0.00020 vs switch $0.00203
+turn 4: stayed on low because engine: no rule fired; next call: stay $0.00020 vs switch $0.00203
+turn 5: stayed on low because engine: no rule fired; next call: stay $0.00021 vs switch $0.00208
+turn 6: stayed on low because engine: no rule fired; next call: stay $0.00027 vs switch $0.00269
+turn 7: stayed on low because engine: no rule fired; next call: stay $0.00027 vs switch $0.00269
+turn 8: switched low -> high because engine: 8 turns without progress; next call: stay $0.00030 vs switch $0.00299
+turn 9: stayed on high because no-switch: cooldown (1 < 3 turns since last switch); wanted low; next call: stay $0.00085 vs switch $0.00040
+turn 10: stayed on high because no-switch: cooldown (2 < 3 turns since last switch); wanted low; next call: stay $0.00089 vs switch $0.00044
+turn 11: stayed on high because engine: same file edited 3 times; next call: stay $0.00096 vs switch $0.00051
+turn 12: stayed on high because engine: same file edited 4 times; next call: stay $0.00097 vs switch $0.00052
+turn 13: stayed on high because engine: same file edited 4 times; next call: stay $0.00099 vs switch $0.00054
+turn 14: stayed on high because engine: same file edited 4 times; next call: stay $0.00100 vs switch $0.00055
+turn 15: stayed on high because engine: 2 errors in last 3 tool results; next call: stay $0.00102 vs switch $0.00057
+turn 16: stayed on high because engine: 2 errors in last 3 tool results; next call: stay $0.00104 vs switch $0.00059
+turn 17: stayed on high because engine: same file edited 4 times; next call: stay $0.00106 vs switch $0.00061
+turn 18: stayed on high because engine: same file edited 4 times; next call: stay $0.00106 vs switch $0.00061

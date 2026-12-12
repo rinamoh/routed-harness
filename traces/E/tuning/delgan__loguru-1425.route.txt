@@ -1,0 +1,37 @@
+/route explanation for E tuning delgan__loguru-1425 (runs/E/2026-12-12__10-19-21/delgan__loguru-1425__MSDfg4L); generated from the trace with the wording of router/route.ts
+outcome: reward 1.0, 34 calls, 0 switches
+
+turn 1: stayed on low because engine: score 0.02: stay; next call: stay $0.00009 vs switch $0.00091
+turn 2: stayed on low because engine: score 0.04: stay; next call: stay $0.00014 vs switch $0.00142
+turn 3: stayed on low because engine: score 0.06: stay; next call: stay $0.00017 vs switch $0.00173
+turn 4: stayed on low because engine: score 0.08: stay; next call: stay $0.00020 vs switch $0.00204
+turn 5: stayed on low because engine: score 0.1: stay; next call: stay $0.00023 vs switch $0.00225
+turn 6: stayed on low because engine: score 0.12: stay; next call: stay $0.00024 vs switch $0.00236
+turn 7: stayed on low because engine: score 0.14: stay; next call: stay $0.00024 vs switch $0.00240
+turn 8: stayed on low because engine: score 0.16: stay; next call: stay $0.00025 vs switch $0.00255
+turn 9: stayed on low because engine: score 0.18: stay; next call: stay $0.00026 vs switch $0.00261
+turn 10: stayed on low because engine: score 0.2: stay; next call: stay $0.00036 vs switch $0.00360
+turn 11: stayed on low because engine: score 0.2: stay; next call: stay $0.00038 vs switch $0.00384
+turn 12: stayed on low because engine: score 0.2: stay; next call: stay $0.00039 vs switch $0.00389
+turn 13: stayed on low because engine: score 0.2: stay; next call: stay $0.00039 vs switch $0.00392
+turn 14: stayed on low because engine: score 0.2: stay; next call: stay $0.00040 vs switch $0.00400
+turn 15: stayed on low because engine: score 0.2: stay; next call: stay $0.00041 vs switch $0.00409
+turn 16: stayed on low because engine: score 0.05: stay; next call: stay $0.00042 vs switch $0.00418
+turn 17: stayed on low because engine: score 0.07: stay; next call: stay $0.00042 vs switch $0.00423
+turn 18: stayed on low because engine: score 0.09: stay; next call: stay $0.00043 vs switch $0.00429
+turn 19: stayed on low because engine: score 0.11: stay; next call: stay $0.00043 vs switch $0.00434
+turn 20: stayed on low because engine: score 0.13: stay; next call: stay $0.00044 vs switch $0.00440
+turn 21: stayed on low because engine: score 0.15: stay; next call: stay $0.00045 vs switch $0.00445
+turn 22: stayed on low because engine: score 0.17: stay; next call: stay $0.00046 vs switch $0.00457
+turn 23: stayed on low because engine: score 0.19: stay; next call: stay $0.00047 vs switch $0.00474
+turn 24: stayed on low because engine: score 0.21: stay; next call: stay $0.00048 vs switch $0.00476
+turn 25: stayed on low because engine: score 0.23: stay; next call: stay $0.00048 vs switch $0.00483
+turn 26: stayed on low because engine: score 0.25: stay; next call: stay $0.00050 vs switch $0.00497
+turn 27: stayed on low because engine: score 0.25: stay; next call: stay $0.00050 vs switch $0.00502
+turn 28: stayed on low because engine: score 0.25: stay; next call: stay $0.00051 vs switch $0.00511
+turn 29: stayed on low because engine: score 0.25: stay; next call: stay $0.00053 vs switch $0.00534
+turn 30: stayed on low because engine: score 0.25: stay; next call: stay $0.00054 vs switch $0.00543
+turn 31: stayed on low because engine: score 0.25: stay; next call: stay $0.00055 vs switch $0.00551
+turn 32: stayed on low because engine: score 0.25: stay; next call: stay $0.00056 vs switch $0.00561
+turn 33: stayed on low because engine: score 0.25: stay; next call: stay $0.00057 vs switch $0.00565
+turn 34: stayed on low because engine: score 0.25: stay; next call: stay $0.00058 vs switch $0.00577

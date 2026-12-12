@@ -58,7 +58,21 @@ D's estimates run **28% low** in total; E's are within 4%. D's errors concentrat
 | v2 `runs/D-inject/2026-12-12__11-17-41` (tasks whose reference fix touches a floor path) | 5 | 95 | **5 of 5** | **0** | 3 |
 Neither engine reads the prompt, so the sentence cannot change advice; v2 shows the floor held live in every run where it applied (also unit-tested: `router/test/router.test.mts`).
 
-## 6. Other configurations and checks
+## 6. Latency per task (agent session wall-clock, seconds; `scripts/export_traces.py`)
+| Config | Set | Tasks | Median (s) | p90 (s) |
+|---|---|---|---|---|
+| A | tuning | 8 | 232 | 1228 |
+| B | tuning | 8 | 971 | 2117 |
+| D | tuning | 8 | 210 | 814 |
+| E | tuning | 8 | 1104 | 2000 |
+| A | held-out | 5 | 127 | 564 |
+| B | held-out | 5 | 624 | 1230 |
+| D | held-out | 5 | 310 | 1197 |
+| D-inject (20-call cap) | v1 tuning / v2 floor tasks | 5 / 5 | 128 / 95 | 588 / 154 |
+
+Includes pacing and provider retry waits (B and E spent long stretches waiting out NIM 429s). F has no Pi session log, so no per-task time is available for it.
+
+## 7. Other configurations and checks
 - **B0** (B on the stock Harbor adapter, no ceiling, 11 Dec): 3 of 7 counted tuning tasks; strands-agents used 506 calls, which led to the 150-call ceiling. Not used for comparisons.
 - **Provider errors over all runs:** 565 × 429, 7 network, 6 × 503, 2 × 502, 1 × 400 (thought signature, fixed), 6 other; **no 413**; largest prompt 154,947 tokens; **0 compactions**.
 - **Replay** of one policy change: REPLAY.md.

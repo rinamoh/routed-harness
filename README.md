@@ -9,10 +9,12 @@ A Pi plugin that routes each model call between a cheap and a strong model on fr
 - **Frozen tag:** `frozen-v1` (plugin and policy unchanged after it)
 
 ## Install into the pinned Pi
-Inside Harbor nothing is installed by hand: the adapter uploads `router/` into each task container and starts Pi with `--extension /tmp/routed-harness/router/index.ts` (plus `route.ts` for D/E). To load it into your own Pi 1.8.0:
+**In Harbor (how every graded run was made):** the adapter installs Pi 1.8.0 in each task container, uploads `router/` and starts Pi with `--extension /tmp/routed-harness/router/index.ts` (plus `route.ts` for D and E). Nothing to install by hand; `scripts/run_config.sh` does it.
+**Into your own Pi 1.8.0 (one command, from the repository root):**
 ```bash
-pi --extension router/index.ts --extension router/route.ts
+npm install -g @earendil-works/pi-coding-agent@1.8.0 && ROUTER_CONFIG=D ROUTER_POLICY="$PWD/router/policy.json" ROUTER_TRACE_DIR="$PWD/traces/local" pi --extension router/index.ts --extension router/route.ts
 ```
+(Pi loads TypeScript extensions directly; `ROUTER_CONFIG=E` selects the score engine.)
 
 ## Run any configuration on a task list (one command)
 ```bash
@@ -29,7 +31,8 @@ Options: `N=` parallel trials, `KEYSLOT=2` second Google project key, `MAX_CALLS
 
 ## Reproduce the numbers
 ```bash
-python3 scripts/analyze.py --tag-time <frozen-v1 time>   # results/analysis.json, results/tables.md
+python3 scripts/analyze.py --tag-time "$(git log -1 --format=%cI frozen-v1)"   # results/analysis.json, results/tables.md
+python3 scripts/export_traces.py                       # traces/ (one file per counted graded run) + latency per task
 python3 scripts/replay.py --config D --set rules.step_up.turns_without_progress=12
 node --experimental-strip-types --test router/test/router.test.mts   # 12 unit checks (Node ≥ 22)
 ```

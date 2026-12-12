@@ -1,0 +1,24 @@
+/route explanation for D-inject tuning delgan__loguru-1425 (runs/D-inject/2026-12-12__09-50-40/delgan__loguru-1425__qZZ6gPF); generated from the trace with the wording of router/route.ts
+outcome: reward 0.0, 21 calls, 1 switches
+
+turn 1: stayed on low because engine: no rule fired; next call: stay $0.00005 vs switch $0.00050
+turn 2: stayed on low because engine: no rule fired; next call: stay $0.00009 vs switch $0.00092
+turn 3: stayed on low because engine: no rule fired; next call: stay $0.00009 vs switch $0.00092
+turn 4: stayed on low because engine: no rule fired; next call: stay $0.00015 vs switch $0.00146
+turn 5: stayed on low because engine: no rule fired; next call: stay $0.00016 vs switch $0.00159
+turn 6: stayed on low because engine: no rule fired; next call: stay $0.00018 vs switch $0.00180
+turn 7: stayed on low because engine: no rule fired; next call: stay $0.00018 vs switch $0.00180
+turn 8: switched low -> high because engine: 8 turns without progress; next call: stay $0.00018 vs switch $0.00180
+turn 9: stayed on high because engine: 9 turns without progress; next call: stay $0.00067 vs switch $0.00022
+turn 10: stayed on high because engine: 10 turns without progress; next call: stay $0.00068 vs switch $0.00023
+turn 11: stayed on high because engine: 11 turns without progress; next call: stay $0.00068 vs switch $0.00023
+turn 12: stayed on high because engine: 12 turns without progress; next call: stay $0.00068 vs switch $0.00023
+turn 13: stayed on high because engine: 13 turns without progress; next call: stay $0.00069 vs switch $0.00024
+turn 14: stayed on high because engine: 14 turns without progress; next call: stay $0.00071 vs switch $0.00026
+turn 15: stayed on high because engine: 15 turns without progress; next call: stay $0.00071 vs switch $0.00026
+turn 16: stayed on high because engine: 16 turns without progress; next call: stay $0.00073 vs switch $0.00028
+turn 17: stayed on high because engine: 17 turns without progress; next call: stay $0.00073 vs switch $0.00028
+turn 18: stayed on high because engine: 18 turns without progress; next call: stay $0.00077 vs switch $0.00032
+turn 19: stayed on high because engine: 19 turns without progress; next call: stay $0.00077 vs switch $0.00032
+turn 20: stayed on high because engine: 20 turns without progress; next call: stay $0.00077 vs switch $0.00032
+turn 21: stayed on high because engine: 21 turns without progress; next call: stay $0.00077 vs switch $0.00032
