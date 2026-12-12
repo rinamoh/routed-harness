@@ -6,8 +6,9 @@
 | B0 | other | 1 | 0 | 0.00 | 0 | 0.0780 | n/a | 2.59 | 0.95 | 2.0 | 5.5 | 0 | 0 |
 | B0 | tuning | 7 | 3 | 0.43 | 1 | 0.4578 | 0.1526 | 16.03 | 0.96 | 2.8 | 7.7 | 0 | 0 |
 | D | tuning | 8 | 3 | 0.38 | 0 | 0.3069 | 0.1023 | 7.54 | 0.68 | 2.1 | 11.3 | 20 | 0 |
+| D-inject | other | 5 | 3 | 0.60 | 0 | 0.1190 | 0.0397 | 2.48 | 0.50 | 1.9 | 16.5 | 5 | 4 |
 | D-inject | tuning | 5 | 1 | 0.20 | 0 | 0.1118 | 0.1118 | 2.90 | 0.64 | 2.1 | 12.8 | 9 | 5 |
-| E | tuning | 1 | 1 | 1.00 | 0 | 0.0152 | 0.0152 | 0.60 | 0.80 | 3.0 | 20.2 | 1 | 0 |
+| E | tuning | 7 | 3 | 0.43 | 1 | 0.3970 | 0.1323 | 11.99 | 0.88 | 2.7 | 17.8 | 13 | 0 |
 
 | Set | Config vs A | Tasks in common | Mean diff | 95% CI (bootstrap) | Discordant | Smallest detectable drop (conservative) |
 |---|---|---|---|---|---|---|
@@ -15,7 +16,7 @@
 | tuning | B0 | 7 | 0.00 | [+0.00, +0.00] | 0 | 0.75 |
 | tuning | D | 8 | 0.00 | [+0.00, +0.00] | 0 | 0.70 |
 | tuning | D-inject | 5 | -0.20 | [-0.60, +0.00] | 1 | 0.89 |
-| tuning | E | 1 | 0.00 | [+0.00, +0.00] | 0 | 1.00 |
+| tuning | E | 7 | 0.00 | [+0.00, +0.00] | 0 | 0.75 |
 | heldout | B | 0 | n/a | n/a | 0 | n/a |
 
 | Config | Set | Task | Trial | Reward | Infra | Calls | Mix | Ref. cost $ | Switches |
@@ -74,8 +75,20 @@
 | D | tuning | run-llama__llama_index-20748_interface | 2026-12-12__08-34-13/run-llama__llama_index-20748_int__FDr7SkS (counted) | 0.0 |  | 18 | {'nvidia': 8, 'google': 10} | 0.0309 | 1 |
 | D | tuning | strands-agents__sdk-python-1719 | 2026-12-12__08-34-13/strands-agents__sdk-python-1719__962pV9s (counted) | 0.0 |  | 18 | {'nvidia': 12, 'google': 6} | 0.0320 | 1 |
 | D-inject | tuning | delgan__loguru-1425 | 2026-12-12__09-50-40/delgan__loguru-1425__qZZ6gPF (counted) | 0.0 |  | 21 | {'nvidia': 8, 'google': 13} | 0.0137 | 1 |
+| D-inject | other | hkuds__openharness-217 | 2026-12-12__11-17-41/hkuds__openharness-217__qExBphp (counted) | 1.0 |  | 11 | {'nvidia': 1, 'google': 10} | 0.0155 | 1 |
 | D-inject | tuning | modelcontextprotocol__python-sdk-1864 | 2026-12-12__09-50-40/modelcontextprotocol__python-sdk__3QBW8Vo (counted) | 1.0 |  | 21 | {'nvidia': 15, 'google': 6} | 0.0095 | 3 |
 | D-inject | tuning | opsmill__infrahub-8407 | 2026-12-12__09-50-40/opsmill__infrahub-8407__ZJ3iwUH (counted) | 0.0 |  | 21 | {'nvidia': 14, 'google': 7} | 0.0228 | 1 |
+| D-inject | other | psf__black-4676 | 2026-12-12__11-17-41/psf__black-4676__jEM3pYF (counted) | 1.0 |  | 21 | {'nvidia': 3, 'google': 18} | 0.0320 | 1 |
+| D-inject | other | rayokota__jsonata-python-14 | 2026-12-12__11-17-41/rayokota__jsonata-python-14__gnvbNao (counted) | 1.0 |  | 21 | {'nvidia': 6, 'google': 15} | 0.0192 | 1 |
 | D-inject | tuning | run-llama__llama_index-20748_interface | 2026-12-12__09-50-40/run-llama__llama_index-20748_int__RGjLWJX (counted) | 0.0 |  | 21 | {'nvidia': 8, 'google': 13} | 0.0340 | 1 |
+| D-inject | other | scitokens__scitokens-202 | 2026-12-12__11-17-41/scitokens__scitokens-202__9SgpVUb (counted) | 0.0 |  | 21 | {'nvidia': 4, 'google': 17} | 0.0400 | 1 |
 | D-inject | tuning | strands-agents__sdk-python-1719 | 2026-12-12__09-50-40/strands-agents__sdk-python-1719__UD4yj4S (counted) | 0.0 |  | 21 | {'nvidia': 12, 'google': 9} | 0.0317 | 3 |
+| D-inject | other | tobymao__sqlglot-6610 | 2026-12-12__11-17-41/tobymao__sqlglot-6610__DHkgJZN (counted) | 0.0 |  | 21 | {'nvidia': 8, 'google': 13} | 0.0122 | 1 |
+| E | tuning | con__nwb2bids-347_interface | 2026-12-12__10-19-21/con__nwb2bids-347_interface__mrp2Vxr (counted) | 0.0 |  | 90 | {'nvidia': 86, 'google': 4} | 0.0545 | 3 |
+| E | tuning | delgan__loguru-1425 | 2026-12-12__10-19-21/delgan__loguru-1425__MSDfg4L (counted) | 1.0 |  | 34 | {'nvidia': 34} | 0.0126 | 0 |
+| E | tuning | jmcgeheeiv__pyfakefs-1286 | 2026-12-12__10-19-21/jmcgeheeiv__pyfakefs-1286__GNsdeaM (counted) | 1.0 |  | 55 | {'nvidia': 53, 'google': 2} | 0.0187 | 1 |
 | E | tuning | modelcontextprotocol__python-sdk-1864 | 2026-12-12__10-19-21/modelcontextprotocol__python-sdk__Dtsa9to (counted) | 1.0 |  | 52 | {'nvidia': 49, 'google': 3} | 0.0152 | 1 |
+| E | tuning | narwhals-dev__narwhals-3478 | 2026-12-12__10-19-21/narwhals-dev__narwhals-3478__HryNKM2 (counted) | 0.0 |  | 110 | {'nvidia': 95, 'google': 15} | 0.1364 | 3 |
+| E | tuning | opsmill__infrahub-8407 | 2026-12-12__10-19-21/opsmill__infrahub-8407__AprE8Fj (counted) | 0.0 |  | 21 | {'nvidia': 13, 'google': 8} | 0.0299 | 1 |
+| E | tuning | run-llama__llama_index-20748_interface | 2026-12-12__10-19-21/run-llama__llama_index-20748_int__MWPTJXm | 0.0 | AgentTimeoutError | 32 | {'nvidia': 32} | 0.0112 | 0 |
+| E | tuning | strands-agents__sdk-python-1719 | 2026-12-12__10-19-21/strands-agents__sdk-python-1719__HcV8gZA (counted) | 0.0 |  | 62 | {'nvidia': 56, 'google': 6} | 0.1297 | 4 |

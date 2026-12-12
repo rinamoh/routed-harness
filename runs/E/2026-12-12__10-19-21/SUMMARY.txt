@@ -1,0 +1,10 @@
+JOB runs/E/2026-12-12__10-19-21  trials=8
+task | reward | exception | calls | errors | input(all) cached output | cost_usd(ref) | nvm | last error
+con__nwb2bids-347_interface | 0.0 | None | 90 | 24 | 1589633 1438105 14811 | 0.017028324999999997 | ? | 429 {"status":429,"title":"Too Many Requests"}
+delgan__loguru-1425 | 1.0 | None | 34 | 0 | 471344 420288 6460 | None | ? | 
+jmcgeheeiv__pyfakefs-1286 | 1.0 | None | 55 | 21 | 502304 432960 9351 | 0.00556325 | ? | fetch failed: Connect Timeout Error (attempted addresses: 172.217.117.4:443, timeout: 10000ms) (UND_
+modelcontextprotocol__python-sdk | 1.0 | None | 52 | 18 | 321310 256644 5812 | 0.0077573500000000005 | ? | 429 {"status":429,"title":"Too Many Requests"}
+narwhals-dev__narwhals-3478 | 0.0 | None | 110 | 22 | 3402547 3073694 22239 | 0.06896479999999999 | ? | 429 {"status":429,"title":"Too Many Requests"}
+opsmill__infrahub-8407 | 0.0 | None | 21 | 2 | 430819 313470 3866 | 0.02444635 | ? | 429 {"status":429,"title":"Too Many Requests"}
+run-llama__llama_index-20748_int | 0.0 | AgentTimeoutError | 32 | 10 | 404232 354816 8819 | None | ? | 429 {"status":429,"title":"Too Many Requests"}
+strands-agents__sdk-python-1719 | 0.0 | None | 62 | 3 | 2937372 2602877 22869 | 0.061776525 | ? | 429 {"status":429,"title":"Too Many Requests"}

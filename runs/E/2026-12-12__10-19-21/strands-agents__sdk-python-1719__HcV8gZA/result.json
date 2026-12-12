@@ -1,0 +1,153 @@
+{
+    "schema_version": 1,
+    "id": "60582b5b-d244-4fe6-b5c4-0eed8b564eca",
+    "task_name": "swe-rebench/strands-agents__sdk-python-1719",
+    "trial_name": "strands-agents__sdk-python-1719__HcV8gZA",
+    "trial_uri": "file:///home/lenovo/routed-harness/runs/E/2026-12-12__10-19-21/strands-agents__sdk-python-1719__HcV8gZA",
+    "task_id": {
+        "org": "swe-rebench",
+        "name": "strands-agents__sdk-python-1719",
+        "ref": "sha256:0874986adf28e8acaa95d155d02847cb033de3d523aeb5278de2897664b93248"
+    },
+    "source": "swe-rebench/swe-rebench-leaderboard",
+    "task_checksum": "56f0633e6605170df687bd59ca96526c2b3eea4021fbbd90bf44c1580b5a0500",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": null,
+            "git_url": null,
+            "git_commit_id": null,
+            "name": "swe-rebench/strands-agents__sdk-python-1719",
+            "ref": "sha256:0874986adf28e8acaa95d155d02847cb033de3d523aeb5278de2897664b93248",
+            "overwrite": false,
+            "download_dir": null,
+            "source": "swe-rebench/swe-rebench-leaderboard"
+        },
+        "trial_name": "strands-agents__sdk-python-1719__HcV8gZA",
+        "trials_dir": "runs/E/2026-12-12__10-19-21",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": 3.0,
+        "environment_build_timeout_multiplier": 3.0,
+        "agent": {
+            "name": "harness.routed_pi:RoutedPi",
+            "import_path": null,
+            "model_name": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+            "base_url": null,
+            "model_api_key_name": "NVIDIA_API_KEY",
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "version": "1.8.0"
+            },
+            "env": {
+                "METHOD": "script",
+                "ROUTER_CONFIG": "E",
+                "MAX_CALLS": "150",
+                "PACE_TPM": "230000",
+                "PACE_RPM": "13",
+                "GEMINI_API_KEY": "${GEMINI_API_KEY}"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "record": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "a3b926e1-5e4e-4726-a291-cf3ee849f4e4",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "pi",
+        "version": "1.8.0",
+        "model_info": {
+            "name": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+            "provider": null
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 2937372,
+        "n_cache_tokens": 2602877,
+        "n_output_tokens": 22869,
+        "cost_usd": 0.061776525,
+        "model_usage": {
+            "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b": {
+                "n_input_tokens": 2621013,
+                "n_cache_tokens": 2509056,
+                "n_output_tokens": 20338,
+                "cost_usd": null
+            },
+            "google/gemini-3.1-flash-lite": {
+                "n_input_tokens": 316359,
+                "n_cache_tokens": 93821,
+                "n_output_tokens": 2531,
+                "cost_usd": 0.061776525
+            }
+        },
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-12-12T10:07:54.324843Z",
+    "finished_at": "2026-12-12T10:40:22.685113Z",
+    "environment_setup": {
+        "started_at": "2026-12-12T10:07:54.328893Z",
+        "finished_at": "2026-12-12T10:07:59.351631Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-12T10:07:59.351712Z",
+        "finished_at": "2026-12-12T10:10:04.797008Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-12T10:10:04.797891Z",
+        "finished_at": "2026-12-12T10:40:14.753015Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-12T10:40:15.240796Z",
+        "finished_at": "2026-12-12T10:40:17.025899Z"
+    },
+    "step_results": null,
+    "reward_valid": true
+}

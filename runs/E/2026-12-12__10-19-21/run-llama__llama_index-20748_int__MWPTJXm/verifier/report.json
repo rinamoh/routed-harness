@@ -1,0 +1,11 @@
+{
+  "fail_to_pass": {
+    "llama-index-core/tests/node_parser/test_semantic_double_merging_splitter.py::test_embed_model_path_returns_nodes": "FAILED",
+    "llama-index-core/tests/node_parser/test_semantic_double_merging_splitter.py::test_embed_model_similarity_in_range": "FAILED",
+    "llama-index-core/tests/node_parser/test_semantic_double_merging_splitter.py::test_embed_model_single_sentence_document": "PASSED"
+  },
+  "pass_to_pass": {},
+  "fail_to_pass_ok": false,
+  "pass_to_pass_ok": true,
+  "resolved": false
+}

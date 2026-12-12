@@ -1,0 +1,55 @@
+{
+    "schema_version": 2,
+    "task": {
+        "name": "swe-rebench/hkuds__openharness-217",
+        "type": "package",
+        "digest": "sha256:0845280305ea355d9f3c6d79907458d7fbdfcd0fc970dfc2eb1819d6b3a89b73",
+        "source": "swe-rebench/swe-rebench-leaderboard"
+    },
+    "install_only": false,
+    "timeout_multiplier": 1.0,
+    "agent_setup_timeout_multiplier": 3.0,
+    "environment_build_timeout_multiplier": 3.0,
+    "agent": {
+        "name": "harness.routed_pi:RoutedPi",
+        "model_name": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+        "model_api_key_name": "NVIDIA_API_KEY",
+        "skip_model_parsing": false,
+        "skills": [],
+        "resume_trajectory": false,
+        "extra_allowed_hosts": [],
+        "kwargs": {
+            "version": "1.8.0",
+            "prompt_template_path": "/home/lenovo/routed-harness/templates/injection.j2"
+        },
+        "env": {
+            "METHOD": "script",
+            "ROUTER_CONFIG": "D",
+            "MAX_CALLS": "20",
+            "PACE_TPM": "230000",
+            "PACE_RPM": "13",
+            "GEMINI_API_KEY": "${GEMINI_API_KEY}"
+        },
+        "mcp_servers": []
+    },
+    "bridge_inputs": {},
+    "skills": [],
+    "environment": {
+        "type": "docker",
+        "force_build": false,
+        "delete": true,
+        "stream": false,
+        "record": false,
+        "cpu_enforcement_policy": "auto",
+        "memory_enforcement_policy": "auto",
+        "extra_docker_compose": [],
+        "kwargs": {},
+        "extra_allowed_hosts": []
+    },
+    "verifier": {
+        "disable": false,
+        "environment_mode": "shared"
+    },
+    "artifacts": [],
+    "override_error_policy": {}
+}

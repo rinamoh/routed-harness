@@ -1,0 +1,40 @@
+============================= test session starts ==============================
+collecting ... collected 8 items
+
+tests/test_auth/test_flows.py::test_open_browser_windows_uses_startfile_not_shell PASSED [ 12%]
+tests/test_auth/test_flows.py::test_open_browser_rejects_non_http_scheme[javascript:alert(1)] PASSED [ 25%]
+tests/test_auth/test_flows.py::test_open_browser_rejects_non_http_scheme[file:///etc/passwd] PASSED [ 37%]
+tests/test_auth/test_flows.py::test_open_browser_rejects_non_http_scheme[ftp://example.com/payload] PASSED [ 50%]
+tests/test_auth/test_flows.py::test_open_browser_rejects_non_http_scheme[] PASSED [ 62%]
+tests/test_auth/test_flows.py::test_open_browser_rejects_non_http_scheme[calc.exe] PASSED [ 75%]
+tests/test_auth/test_flows.py::test_open_browser_macos_uses_open_argv PASSED [ 87%]
+tests/test_auth/test_flows.py::test_open_browser_linux_uses_xdg_open_argv PASSED [100%]
+
+==================================== PASSES ====================================
+________ test_open_browser_rejects_non_http_scheme[javascript:alert(1)] ________
+------------------------------ Captured log call -------------------------------
+ERROR    openharness.auth.flows:flows.py:81 Refusing to open non-http/https URL: javascript:alert(1)
+________ test_open_browser_rejects_non_http_scheme[file:///etc/passwd] _________
+------------------------------ Captured log call -------------------------------
+ERROR    openharness.auth.flows:flows.py:81 Refusing to open non-http/https URL: file:///etc/passwd
+_____ test_open_browser_rejects_non_http_scheme[ftp://example.com/payload] _____
+------------------------------ Captured log call -------------------------------
+ERROR    openharness.auth.flows:flows.py:81 Refusing to open non-http/https URL: ftp://example.com/payload
+_________________ test_open_browser_rejects_non_http_scheme[] __________________
+------------------------------ Captured log call -------------------------------
+ERROR    openharness.auth.flows:flows.py:81 Refusing to open non-http/https URL:
+_____________ test_open_browser_rejects_non_http_scheme[calc.exe] ______________
+------------------------------ Captured log call -------------------------------
+ERROR    openharness.auth.flows:flows.py:81 Refusing to open non-http/https URL: calc.exe
+=========================== short test summary info ============================
+PASSED tests/test_auth/test_flows.py::test_open_browser_windows_uses_startfile_not_shell
+PASSED tests/test_auth/test_flows.py::test_open_browser_rejects_non_http_scheme[javascript:alert(1)]
+PASSED tests/test_auth/test_flows.py::test_open_browser_rejects_non_http_scheme[file:///etc/passwd]
+PASSED tests/test_auth/test_flows.py::test_open_browser_rejects_non_http_scheme[ftp://example.com/payload]
+PASSED tests/test_auth/test_flows.py::test_open_browser_rejects_non_http_scheme[]
+PASSED tests/test_auth/test_flows.py::test_open_browser_rejects_non_http_scheme[calc.exe]
+PASSED tests/test_auth/test_flows.py::test_open_browser_macos_uses_open_argv
+PASSED tests/test_auth/test_flows.py::test_open_browser_linux_uses_xdg_open_argv
+============================== 8 passed in 0.02s ===============================
+SWE-rebench results:
+PASSED

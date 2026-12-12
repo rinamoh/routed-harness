@@ -1,0 +1,404 @@
+Updated 1 path from 9966e3e1
+============================= test session starts ==============================
+collecting ... collected 29 items
+
+tests/dialects/test_duckdb.py::TestDuckDB::test_analyze PASSED           [  3%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_array PASSED             [  6%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_array_index 
+tests/dialects/test_duckdb.py::TestDuckDB::test_array_index PASSED       [ 10%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_at_sign_to_abs PASSED    [ 13%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_attach_detach PASSED     [ 17%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_bitwise_agg 
+tests/dialects/test_duckdb.py::TestDuckDB::test_bitwise_agg PASSED       [ 20%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_cast 
+tests/dialects/test_duckdb.py::TestDuckDB::test_cast PASSED              [ 24%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_create_sequence PASSED   [ 27%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_cte_using_key PASSED     [ 31%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb 
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb FAILED            [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_encode_decode 
+tests/dialects/test_duckdb.py::TestDuckDB::test_encode_decode PASSED     [ 37%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_extract_date_parts 
+tests/dialects/test_duckdb.py::TestDuckDB::test_extract_date_parts PASSED [ 41%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_from_first_with_parentheses PASSED [ 44%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_ignore_nulls PASSED      [ 48%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_install PASSED           [ 51%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_isinf 
+tests/dialects/test_duckdb.py::TestDuckDB::test_isinf PASSED             [ 55%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_isnan 
+tests/dialects/test_duckdb.py::TestDuckDB::test_isnan PASSED             [ 58%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_map_struct PASSED        [ 62%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_parameter_token 
+tests/dialects/test_duckdb.py::TestDuckDB::test_parameter_token PASSED   [ 65%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_prefix_aliases PASSED    [ 68%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_rename_table 
+tests/dialects/test_duckdb.py::TestDuckDB::test_rename_table PASSED      [ 72%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_reset PASSED             [ 75%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_sample 
+tests/dialects/test_duckdb.py::TestDuckDB::test_sample PASSED            [ 79%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_set_item 
+tests/dialects/test_duckdb.py::TestDuckDB::test_set_item PASSED          [ 82%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_show_tables PASSED       [ 86%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_simplified_pivot_unpivot PASSED [ 89%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_time 
+tests/dialects/test_duckdb.py::TestDuckDB::test_time PASSED              [ 93%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_timestamps_with_units 
+tests/dialects/test_duckdb.py::TestDuckDB::test_timestamps_with_units PASSED [ 96%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_udf 
+tests/dialects/test_duckdb.py::TestDuckDB::test_udf PASSED               [100%]
+
+=================================== FAILURES ===================================
+E   sqlglot.errors.ParseError: Invalid expression / Unexpected token. Line 1, Col: 21.
+      SELECT tbl.x*1e4+tbl[4m.[0my FROM tbl
+----------------------------- Captured stdout call -----------------------------
+SUBPASSED[databricks -> (c LIKE 'a' OR c LIKE 'b') AND other_cond] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[SELECT FIRST_VALUE(c IGNORE NULLS) OVER (PARTITION BY gb ORDER BY ob) FROM t -> duckdb] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[SELECT FIRST_VALUE(c IGNORE NULLS) OVER (PARTITION BY gb ORDER BY ob) FROM t -> sqlite] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[SELECT FIRST_VALUE(c IGNORE NULLS) OVER (PARTITION BY gb ORDER BY ob) FROM t -> mysql] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[SELECT FIRST_VALUE(c IGNORE NULLS) OVER (PARTITION BY gb ORDER BY ob) FROM t -> postgres] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[SELECT FIRST_VALUE(c RESPECT NULLS) OVER (PARTITION BY gb ORDER BY ob) FROM t -> duckdb] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[SELECT FIRST_VALUE(c RESPECT NULLS) OVER (PARTITION BY gb ORDER BY ob) FROM t -> sqlite] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[SELECT FIRST_VALUE(c RESPECT NULLS) OVER (PARTITION BY gb ORDER BY ob) FROM t -> mysql] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[SELECT FIRST_VALUE(c RESPECT NULLS) OVER (PARTITION BY gb ORDER BY ob) FROM t -> postgres] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[CAST(x AS UUID) -> bigquery] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[CAST(x AS UUID) -> duckdb] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[SELECT APPROX_TOP_K(category, 3) FROM t -> snowflake] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[SELECT APPROX_TOP_K(category, 3) FROM t -> duckdb] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[duckdb -> SELECT CASE WHEN JSON_VALID('{"x: 1}') THEN '{"x: 1}' ELSE NULL END] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[snowflake -> SELECT CASE WHEN JSON_VALID('{"x: 1}') THEN '{"x: 1}' ELSE NULL END] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[SELECT straight_join -> duckdb] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[SELECT straight_join -> mysql] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[STRUCT_PACK("a b" := 1) -> duckdb] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[STRUCT_PACK("a b" := 1) -> spark] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[STRUCT_PACK("a b" := 1) -> snowflake] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[bigquery -> ARRAY_TO_STRING(arr, delim)] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[postgres -> ARRAY_TO_STRING(arr, delim)] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[presto -> ARRAY_TO_STRING(arr, delim)] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[snowflake -> ARRAY_TO_STRING(arr, delim)] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[spark -> ARRAY_TO_STRING(arr, delim)] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[ARRAY_TO_STRING(arr, delim) -> bigquery] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[ARRAY_TO_STRING(arr, delim) -> duckdb] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[ARRAY_TO_STRING(arr, delim) -> postgres] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[ARRAY_TO_STRING(arr, delim) -> presto] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[ARRAY_TO_STRING(arr, delim) -> snowflake] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[ARRAY_TO_STRING(arr, delim) -> spark] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[ARRAY_TO_STRING(arr, delim) -> tsql] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[SELECT SUM(X) OVER (ORDER BY x) -> bigquery] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[SELECT SUM(X) OVER (ORDER BY x) -> duckdb] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[SELECT SUM(X) OVER (ORDER BY x) -> mysql] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[SELECT SUM(X) OVER (ORDER BY x RANGE BETWEEN 1 PRECEDING AND CURRENT ROW) -> bigquery] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[SELECT SUM(X) OVER (ORDER BY x RANGE BETWEEN 1 PRECEDING AND CURRENT ROW) -> duckdb] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[SELECT SUM(X) OVER (ORDER BY x RANGE BETWEEN 1 PRECEDING AND CURRENT ROW) -> mysql] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[SELECT * FROM x ORDER BY 1 NULLS LAST -> duckdb] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[SELECT * FROM x ORDER BY 1 NULLS LAST -> mysql] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[bigquery -> CREATE TEMPORARY FUNCTION f1(a, b) AS (a + b)] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[{'a': 1, 'b': '2'} -> presto] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[struct_pack(a := 1, b := 2) -> presto] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[struct_pack(a := 1, b := x) -> duckdb] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[struct_pack(a := 1, b := x) -> presto] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[SELECT * FROM t1 SEMI JOIN t2 ON t1.x = t2.x -> bigquery] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[SELECT * FROM t1 SEMI JOIN t2 ON t1.x = t2.x -> clickhouse] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[SELECT * FROM t1 SEMI JOIN t2 ON t1.x = t2.x -> databricks] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[SELECT * FROM t1 SEMI JOIN t2 ON t1.x = t2.x -> doris] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[SELECT * FROM t1 SEMI JOIN t2 ON t1.x = t2.x -> drill] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[SELECT * FROM t1 SEMI JOIN t2 ON t1.x = t2.x -> duckdb] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[SELECT * FROM t1 SEMI JOIN t2 ON t1.x = t2.x -> hive] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[SELECT * FROM t1 SEMI JOIN t2 ON t1.x = t2.x -> mysql] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[SELECT * FROM t1 SEMI JOIN t2 ON t1.x = t2.x -> oracle] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[SELECT * FROM t1 SEMI JOIN t2 ON t1.x = t2.x -> postgres] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[SELECT * FROM t1 SEMI JOIN t2 ON t1.x = t2.x -> presto] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[SELECT * FROM t1 SEMI JOIN t2 ON t1.x = t2.x -> redshift] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[SELECT * FROM t1 SEMI JOIN t2 ON t1.x = t2.x -> snowflake] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[SELECT * FROM t1 SEMI JOIN t2 ON t1.x = t2.x -> spark] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[SELECT * FROM t1 SEMI JOIN t2 ON t1.x = t2.x -> sqlite] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[SELECT * FROM t1 SEMI JOIN t2 ON t1.x = t2.x -> starrocks] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[SELECT * FROM t1 SEMI JOIN t2 ON t1.x = t2.x -> teradata] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[SELECT * FROM t1 SEMI JOIN t2 ON t1.x = t2.x -> trino] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[SELECT * FROM t1 SEMI JOIN t2 ON t1.x = t2.x -> tsql] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[duckdb -> SELECT * FROM t1 SEMI JOIN t2 ON t1.x = t2.x] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[spark -> SELECT * FROM t1 SEMI JOIN t2 ON t1.x = t2.x] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[SELECT * FROM t1 ANTI JOIN t2 ON t1.x = t2.x -> bigquery] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[SELECT * FROM t1 ANTI JOIN t2 ON t1.x = t2.x -> clickhouse] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[SELECT * FROM t1 ANTI JOIN t2 ON t1.x = t2.x -> databricks] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[SELECT * FROM t1 ANTI JOIN t2 ON t1.x = t2.x -> doris] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[SELECT * FROM t1 ANTI JOIN t2 ON t1.x = t2.x -> drill] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[SELECT * FROM t1 ANTI JOIN t2 ON t1.x = t2.x -> duckdb] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[SELECT * FROM t1 ANTI JOIN t2 ON t1.x = t2.x -> hive] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[SELECT * FROM t1 ANTI JOIN t2 ON t1.x = t2.x -> mysql] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[SELECT * FROM t1 ANTI JOIN t2 ON t1.x = t2.x -> oracle] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[SELECT * FROM t1 ANTI JOIN t2 ON t1.x = t2.x -> postgres] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[SELECT * FROM t1 ANTI JOIN t2 ON t1.x = t2.x -> presto] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[SELECT * FROM t1 ANTI JOIN t2 ON t1.x = t2.x -> redshift] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[SELECT * FROM t1 ANTI JOIN t2 ON t1.x = t2.x -> snowflake] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[SELECT * FROM t1 ANTI JOIN t2 ON t1.x = t2.x -> spark] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[SELECT * FROM t1 ANTI JOIN t2 ON t1.x = t2.x -> sqlite] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[SELECT * FROM t1 ANTI JOIN t2 ON t1.x = t2.x -> starrocks] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[SELECT * FROM t1 ANTI JOIN t2 ON t1.x = t2.x -> teradata] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[SELECT * FROM t1 ANTI JOIN t2 ON t1.x = t2.x -> trino] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[SELECT * FROM t1 ANTI JOIN t2 ON t1.x = t2.x -> tsql] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[duckdb -> SELECT * FROM t1 ANTI JOIN t2 ON t1.x = t2.x] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[spark -> SELECT * FROM t1 ANTI JOIN t2 ON t1.x = t2.x] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[SELECT RANGE(1, 5) -> duckdb] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[SELECT RANGE(1, 5) -> spark] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[SELECT RANGE(1, 5, 2) -> duckdb] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[SELECT RANGE(1, 5, 2) -> spark] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[SELECT RANGE(1, 1) -> duckdb] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[SELECT RANGE(1, 1) -> spark] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[SELECT RANGE(5, 1, -1) -> duckdb] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[SELECT RANGE(5, 1, -1) -> spark] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[SELECT RANGE(5, 1, 0) -> duckdb] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[SELECT RANGE(5, 1, 0) -> spark] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[WITH t AS (SELECT 5 AS c) SELECT RANGE(1, c) FROM t -> duckdb] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[WITH t AS (SELECT 5 AS c) SELECT RANGE(1, c) FROM t -> spark] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[SELECT JSON_EXTRACT('{"duck": [1, 2, 3]}', '/duck/0') -> ] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[SELECT JSON_EXTRACT('{"duck": [1, 2, 3]}', '/duck/0') -> duckdb] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[SELECT JSON('{"fruit":"banana"}') -> 'fruit' -> duckdb] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[SELECT JSON('{"fruit":"banana"}') -> 'fruit' -> snowflake] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[SELECT JSON('{"fruit": {"foo": "banana"}}') -> 'fruit' -> 'foo' -> duckdb] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[SELECT JSON('{"fruit": {"foo": "banana"}}') -> 'fruit' -> 'foo' -> snowflake] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[bigquery -> SELECT {'bla': column1, 'foo': column2, 'bar': column3} AS data FROM source_table] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[duckdb -> SELECT {'bla': column1, 'foo': column2, 'bar': column3} AS data FROM source_table] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[SELECT {'bla': column1, 'foo': column2, 'bar': column3} AS data FROM source_table -> bigquery] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[WITH cte(x) AS (SELECT 1 UNION ALL SELECT 2 UNION ALL SELECT 3) SELECT AVG(x) FILTER (WHERE x > 1) FROM cte -> duckdb] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[WITH cte(x) AS (SELECT 1 UNION ALL SELECT 2 UNION ALL SELECT 3) SELECT AVG(x) FILTER (WHERE x > 1) FROM cte -> snowflake] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[SELECT AVG(x) FILTER (WHERE TRUE) FROM t -> duckdb] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[SELECT AVG(x) FILTER (WHERE TRUE) FROM t -> snowflake] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[SELECT UNNEST(ARRAY[1, 2, 3]), UNNEST(ARRAY[4, 5]), UNNEST(ARRAY[6]) -> bigquery] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[SELECT UNNEST(ARRAY[1, 2, 3]), UNNEST(ARRAY[4, 5]), UNNEST(ARRAY[6]) -> presto] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[SELECT UNNEST(ARRAY[1, 2, 3]), UNNEST(ARRAY[4, 5]), UNNEST(ARRAY[6]) FROM x -> bigquery] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[SELECT UNNEST(ARRAY[1, 2, 3]), UNNEST(ARRAY[4, 5]), UNNEST(ARRAY[6]) FROM x -> presto] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[SELECT UNNEST(x) + 1 -> bigquery] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[SELECT UNNEST(x) + 1 AS y -> bigquery] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[snowflake -> SELECT DATE_DIFF('DAY', CAST('2020-01-01' AS DATE), CAST('2025-10-12' AS DATE))] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[duckdb -> SELECT DATE_DIFF('SECOND', CAST('2020-01-01' AS DATE), CAST('2025-10-12 00:56:42.345' AS TIMESTAMP))] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[snowflake -> SELECT DATE_DIFF('SECOND', CAST('2020-01-01' AS DATE), CAST('2025-10-12 00:56:42.345' AS TIMESTAMP))] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[duckdb -> SELECT DATE_DIFF('SECOND', CAST('2020-01-01' AS DATE), CAST('2025-10-12 00:56:42.345+07:00' AS TIMESTAMPTZ))] [ 34%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb SUBPASSED[snowflake -> SELECT DATE_DIFF('SECOND', CAST('2020-01-01' AS DATE), CAST('2025-10-12 00:56:42.345+07:00' AS TIMESTAMPTZ))] [ 34%]
+/testbed/sqlglot/parser.py:1778: sqlglot.errors.ParseError: Invalid expression / Unexpected token. Line 1, Col: 21.
+==================================== PASSES ====================================
+_________________________ TestDuckDB.test_array_index __________________________
+----------------------------- Captured stdout call -----------------------------
+SUBPASSED[bigquery -> SELECT some_arr[1] AS first FROM blah] [ 10%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_array_index SUBPASSED[SELECT some_arr[1] AS first FROM blah -> bigquery] [ 10%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_array_index SUBPASSED[SELECT some_arr[1] AS first FROM blah -> duckdb] [ 10%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_array_index SUBPASSED[SELECT some_arr[1] AS first FROM blah -> presto] [ 10%]
+_________________________ TestDuckDB.test_bitwise_agg __________________________
+----------------------------- Captured stdout call -----------------------------
+SUBPASSED[snowflake -> SELECT BIT_OR(int_value) FROM t] [ 20%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_bitwise_agg SUBPASSED[duckdb -> SELECT BIT_OR(int_value) FROM t] [ 20%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_bitwise_agg SUBPASSED[snowflake -> SELECT BIT_AND(int_value) FROM t] [ 20%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_bitwise_agg SUBPASSED[duckdb -> SELECT BIT_AND(int_value) FROM t] [ 20%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_bitwise_agg SUBPASSED[snowflake -> SELECT BIT_XOR(int_value) FROM t] [ 20%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_bitwise_agg SUBPASSED[duckdb -> SELECT BIT_XOR(int_value) FROM t] [ 20%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_bitwise_agg SUBPASSED[SELECT BIT_OR(CAST(val AS FLOAT)) FROM t -> duckdb] [ 20%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_bitwise_agg SUBPASSED[SELECT BIT_OR(CAST(val AS FLOAT)) FROM t -> snowflake] [ 20%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_bitwise_agg SUBPASSED[SELECT BIT_AND(CAST(val AS DOUBLE)) FROM t -> duckdb] [ 20%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_bitwise_agg SUBPASSED[SELECT BIT_AND(CAST(val AS DOUBLE)) FROM t -> snowflake] [ 20%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_bitwise_agg SUBPASSED[SELECT BIT_OR(CAST(val AS DECIMAL(10, 2))) FROM t -> duckdb] [ 20%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_bitwise_agg SUBPASSED[SELECT BIT_OR(CAST(val AS DECIMAL(10, 2))) FROM t -> snowflake] [ 20%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_bitwise_agg SUBPASSED[SELECT BIT_XOR(CAST(val AS DECIMAL)) FROM t -> duckdb] [ 20%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_bitwise_agg SUBPASSED[SELECT BIT_XOR(CAST(val AS DECIMAL)) FROM t -> snowflake] [ 20%]
+_____________________________ TestDuckDB.test_cast _____________________________
+----------------------------- Captured stdout call -----------------------------
+SUBPASSED[duckdb -> CAST(x AS TIME)] [ 24%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_cast SUBPASSED[presto -> CAST(x AS TIME)] [ 24%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_cast SUBPASSED[duckdb -> SELECT CAST('2020-01-01 12:05:01' AS TIMESTAMP)] [ 24%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_cast SUBPASSED[snowflake -> SELECT CAST('2020-01-01 12:05:01' AS TIMESTAMP)] [ 24%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_cast SUBPASSED[duckdb -> SELECT CAST('2020-01-01' AS DATE) + INTERVAL (day_offset) DAY FROM t] [ 24%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_cast SUBPASSED[mysql -> SELECT CAST('2020-01-01' AS DATE) + INTERVAL (day_offset) DAY FROM t] [ 24%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_cast SUBPASSED[snowflake -> SELECT CAST('09:05:03' AS TIME) + INTERVAL 2 HOUR] [ 24%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_cast SUBPASSED[SELECT CAST('09:05:03' AS TIME) + INTERVAL 2 HOUR -> duckdb] [ 24%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_cast SUBPASSED[SELECT CAST('09:05:03' AS TIME) + INTERVAL 2 HOUR -> snowflake] [ 24%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_cast SUBPASSED[CAST(x AS VARCHAR(5)) -> duckdb] [ 24%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_cast SUBPASSED[CAST(x AS VARCHAR(5)) -> postgres] [ 24%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_cast SUBPASSED[snowflake -> CAST(x AS DECIMAL(38, 0))] [ 24%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_cast SUBPASSED[duckdb -> CAST(x AS DECIMAL(38, 0))] [ 24%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_cast SUBPASSED[CAST(x AS DECIMAL(38, 0)) -> snowflake] [ 24%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_cast SUBPASSED[CAST(x AS NUMERIC) -> duckdb] [ 24%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_cast SUBPASSED[CAST(x AS NUMERIC) -> postgres] [ 24%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_cast SUBPASSED[CAST(x AS DECIMAL) -> duckdb] [ 24%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_cast SUBPASSED[CAST(x AS DECIMAL) -> postgres] [ 24%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_cast SUBPASSED[duckdb -> CAST(x AS BIT)] [ 24%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_cast SUBPASSED[CAST(x AS BIT) -> duckdb] [ 24%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_cast SUBPASSED[CAST(x AS BIT) -> tsql] [ 24%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_cast SUBPASSED[cast([[1]] as int[][]) -> duckdb] [ 24%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_cast SUBPASSED[cast([[1]] as int[][]) -> spark] [ 24%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_cast SUBPASSED[spark -> CAST(x AS DATE) + INTERVAL (7 * -1) DAY] [ 24%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_cast SUBPASSED[hive -> TRY_CAST(1 AS DOUBLE)] [ 24%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_cast SUBPASSED[spark -> TRY_CAST(1 AS DOUBLE)] [ 24%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_cast SUBPASSED[CAST(x AS DATE) -> duckdb] [ 24%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_cast SUBPASSED[CAST(x AS DATE) -> ] [ 24%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_cast SUBPASSED[COL::BIGINT[] -> duckdb] [ 24%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_cast SUBPASSED[COL::BIGINT[] -> presto] [ 24%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_cast SUBPASSED[COL::BIGINT[] -> hive] [ 24%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_cast SUBPASSED[COL::BIGINT[] -> spark] [ 24%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_cast SUBPASSED[COL::BIGINT[] -> postgres] [ 24%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_cast SUBPASSED[COL::BIGINT[] -> snowflake] [ 24%]
+________________________ TestDuckDB.test_encode_decode _________________________
+----------------------------- Captured stdout call -----------------------------
+SUBPASSED[spark -> ENCODE(x)] [ 37%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_encode_decode SUBPASSED[presto -> ENCODE(x)] [ 37%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_encode_decode SUBPASSED[ENCODE(x) -> duckdb] [ 37%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_encode_decode SUBPASSED[ENCODE(x) -> spark] [ 37%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_encode_decode SUBPASSED[ENCODE(x) -> presto] [ 37%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_encode_decode SUBPASSED[spark -> DECODE(x)] [ 37%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_encode_decode SUBPASSED[presto -> DECODE(x)] [ 37%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_encode_decode SUBPASSED[DECODE(x) -> duckdb] [ 37%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_encode_decode SUBPASSED[DECODE(x) -> spark] [ 37%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_encode_decode SUBPASSED[DECODE(x) -> presto] [ 37%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_encode_decode SUBPASSED[presto -> DECODE(x)] [ 37%]
+______________________ TestDuckDB.test_extract_date_parts ______________________
+----------------------------- Captured stdout call -----------------------------
+SUBPASSED[Testing DuckDB EXTRACT(WEEKDAY FROM foo)] [ 41%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_extract_date_parts SUBPASSED[Testing DuckDB EXTRACT(ISOYEAR FROM foo)] [ 41%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_extract_date_parts SUBPASSED[Testing DuckDB EXTRACT(ISODOW FROM foo)] [ 41%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_extract_date_parts SUBPASSED[Testing DuckDB EXTRACT(YEARWEEK FROM foo)] [ 41%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_extract_date_parts SUBPASSED[Testing DuckDB EXTRACT(TIMEZONE_HOUR FROM foo)] [ 41%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_extract_date_parts SUBPASSED[Testing DuckDB EXTRACT(TIMEZONE_MINUTE FROM foo)] [ 41%]
+____________________________ TestDuckDB.test_isinf _____________________________
+----------------------------- Captured stdout call -----------------------------
+SUBPASSED[bigquery -> ISINF(x)] [ 55%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_isinf SUBPASSED[ISINF(x) -> bigquery] [ 55%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_isinf SUBPASSED[ISINF(x) -> duckdb] [ 55%]
+____________________________ TestDuckDB.test_isnan _____________________________
+----------------------------- Captured stdout call -----------------------------
+SUBPASSED[bigquery -> ISNAN(x)] [ 58%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_isnan SUBPASSED[ISNAN(x) -> bigquery] [ 58%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_isnan SUBPASSED[ISNAN(x) -> duckdb] [ 58%]
+_______________________ TestDuckDB.test_parameter_token ________________________
+----------------------------- Captured stdout call -----------------------------
+SUBPASSED[bigquery -> SELECT $foo] [ 65%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_parameter_token SUBPASSED[SELECT $foo -> bigquery] [ 65%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_parameter_token SUBPASSED[SELECT $foo -> duckdb] [ 65%]
+_________________________ TestDuckDB.test_rename_table _________________________
+----------------------------- Captured stdout call -----------------------------
+SUBPASSED[ALTER TABLE db.t1 RENAME TO db.t2 -> snowflake] [ 72%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_rename_table SUBPASSED[ALTER TABLE db.t1 RENAME TO db.t2 -> duckdb] [ 72%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_rename_table SUBPASSED[ALTER TABLE db.t1 RENAME TO db.t2 -> tsql] [ 72%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_rename_table SUBPASSED[ALTER TABLE "db"."t1" RENAME TO "db"."t2" -> snowflake] [ 72%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_rename_table SUBPASSED[ALTER TABLE "db"."t1" RENAME TO "db"."t2" -> duckdb] [ 72%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_rename_table SUBPASSED[ALTER TABLE "db"."t1" RENAME TO "db"."t2" -> tsql] [ 72%]
+____________________________ TestDuckDB.test_sample ____________________________
+----------------------------- Captured stdout call -----------------------------
+SUBPASSED[duckdb -> SELECT * FROM example TABLESAMPLE RESERVOIR (3 ROWS) REPEATABLE (82)] [ 79%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_sample SUBPASSED[snowflake -> SELECT * FROM example TABLESAMPLE RESERVOIR (3 ROWS) REPEATABLE (82)] [ 79%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_sample SUBPASSED[SELECT * FROM example TABLESAMPLE RESERVOIR (3 ROWS) REPEATABLE (82) -> duckdb] [ 79%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_sample SUBPASSED[SELECT * FROM (SELECT * FROM t) AS t1 TABLESAMPLE (1 ROWS), (SELECT * FROM t) AS t2 TABLESAMPLE (2 ROWS) -> duckdb] [ 79%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_sample SUBPASSED[SELECT * FROM (SELECT * FROM t) AS t1 TABLESAMPLE (1 ROWS), (SELECT * FROM t) AS t2 TABLESAMPLE (2 ROWS) -> spark] [ 79%]
+___________________________ TestDuckDB.test_set_item ___________________________
+----------------------------- Captured stdout call -----------------------------
+SUBPASSED[SET VARIABLE a = 1 -> duckdb] [ 82%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_set_item SUBPASSED[SET VARIABLE a = 1 -> bigquery] [ 82%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_set_item SUBPASSED[SET VARIABLE a = 1 -> snowflake] [ 82%]
+_____________________________ TestDuckDB.test_time _____________________________
+----------------------------- Captured stdout call -----------------------------
+SUBPASSED[bigquery -> SELECT CAST(CURRENT_TIMESTAMP AT TIME ZONE 'UTC' AS DATE)] [ 93%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_time SUBPASSED[duckdb -> SELECT CAST(CURRENT_TIMESTAMP AT TIME ZONE 'UTC' AS DATE)] [ 93%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_time SUBPASSED[bigquery -> SELECT MAKE_DATE(2016, 12, 25)] [ 93%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_time SUBPASSED[SELECT MAKE_DATE(2016, 12, 25) -> bigquery] [ 93%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_time SUBPASSED[SELECT MAKE_DATE(2016, 12, 25) -> duckdb] [ 93%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_time SUBPASSED[bigquery -> SELECT CAST(CAST('2016-12-25 23:59:59' AS TIMESTAMP) AS DATE)] [ 93%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_time SUBPASSED[bigquery -> SELECT CAST(CAST(CAST('2016-12-25' AS TIMESTAMPTZ) AS TIMESTAMP) AT TIME ZONE 'UTC' AT TIME ZONE 'America/Los_Angeles' AS DATE)] [ 93%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_time SUBPASSED[bigquery -> SELECT CAST(CAST('2024-01-15 23:30:00' AS TIMESTAMP) AT TIME ZONE 'UTC' AT TIME ZONE 'Europe/Berlin' AS DATE)] [ 93%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_time SUBPASSED[bigquery -> SELECT CAST(CAST(STRPTIME('05/06/2020', '%m/%d/%Y') AS DATE) AS DATE)] [ 93%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_time SUBPASSED[mysql -> SELECT CAST('2020-01-01' AS DATE) + INTERVAL '-1' DAY] [ 93%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_time SUBPASSED[SELECT INTERVAL '1 quarter' -> duckdb] [ 93%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_time SUBPASSED[presto -> SELECT ((DATE_TRUNC('DAY', CAST(CAST(DATE_TRUNC('DAY', CURRENT_TIMESTAMP) AS DATE) AS TIMESTAMP) + INTERVAL (0 - ((ISODOW(CAST(CAST(DATE_TRUNC('DAY', CURRENT_TIMESTAMP) AS DATE) AS TIMESTAMP)) % 7) - 1 + 7) % 7) DAY) + INTERVAL (-5) WEEK)) AS t1] [ 93%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_time SUBPASSED[presto -> EPOCH(x)] [ 93%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_time SUBPASSED[EPOCH(x) -> bigquery] [ 93%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_time SUBPASSED[EPOCH(x) -> duckdb] [ 93%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_time SUBPASSED[EPOCH(x) -> presto] [ 93%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_time SUBPASSED[EPOCH(x) -> spark] [ 93%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_time SUBPASSED[EPOCH_MS(x) -> bigquery] [ 93%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_time SUBPASSED[EPOCH_MS(x) -> clickhouse] [ 93%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_time SUBPASSED[EPOCH_MS(x) -> duckdb] [ 93%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_time SUBPASSED[EPOCH_MS(x) -> mysql] [ 93%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_time SUBPASSED[EPOCH_MS(x) -> postgres] [ 93%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_time SUBPASSED[EPOCH_MS(x) -> presto] [ 93%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_time SUBPASSED[EPOCH_MS(x) -> spark] [ 93%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_time SUBPASSED[STRFTIME(x, '%y-%-m-%S') -> bigquery] [ 93%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_time SUBPASSED[STRFTIME(x, '%y-%-m-%S') -> duckdb] [ 93%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_time SUBPASSED[STRFTIME(x, '%y-%-m-%S') -> postgres] [ 93%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_time SUBPASSED[STRFTIME(x, '%y-%-m-%S') -> presto] [ 93%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_time SUBPASSED[STRFTIME(x, '%y-%-m-%S') -> spark] [ 93%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_time SUBPASSED[SHA1(x) -> duckdb] [ 93%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_time SUBPASSED[SHA1(x) -> ] [ 93%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_time SUBPASSED[STRFTIME(x, '%Y-%m-%d %H:%M:%S') -> bigquery] [ 93%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_time SUBPASSED[STRFTIME(x, '%Y-%m-%d %H:%M:%S') -> duckdb] [ 93%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_time SUBPASSED[STRFTIME(x, '%Y-%m-%d %H:%M:%S') -> presto] [ 93%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_time SUBPASSED[STRFTIME(x, '%Y-%m-%d %H:%M:%S') -> hive] [ 93%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_time SUBPASSED[STRPTIME(x, '%y-%-m') -> bigquery] [ 93%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_time SUBPASSED[STRPTIME(x, '%y-%-m') -> duckdb] [ 93%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_time SUBPASSED[STRPTIME(x, '%y-%-m') -> presto] [ 93%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_time SUBPASSED[STRPTIME(x, '%y-%-m') -> hive] [ 93%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_time SUBPASSED[STRPTIME(x, '%y-%-m') -> spark] [ 93%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_time SUBPASSED[TO_TIMESTAMP(x) -> bigquery] [ 93%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_time SUBPASSED[TO_TIMESTAMP(x) -> duckdb] [ 93%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_time SUBPASSED[TO_TIMESTAMP(x) -> presto] [ 93%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_time SUBPASSED[TO_TIMESTAMP(x) -> hive] [ 93%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_time SUBPASSED[STRPTIME(x, '%-m/%-d/%y %-I:%M %p') -> bigquery] [ 93%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_time SUBPASSED[STRPTIME(x, '%-m/%-d/%y %-I:%M %p') -> duckdb] [ 93%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_time SUBPASSED[STRPTIME(x, '%-m/%-d/%y %-I:%M %p') -> presto] [ 93%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_time SUBPASSED[STRPTIME(x, '%-m/%-d/%y %-I:%M %p') -> hive] [ 93%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_time SUBPASSED[STRPTIME(x, '%-m/%-d/%y %-I:%M %p') -> spark] [ 93%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_time SUBPASSED[snowflake -> CAST(start AS TIMESTAMPTZ) AT TIME ZONE 'America/New_York'] [ 93%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_time SUBPASSED[CAST(start AS TIMESTAMPTZ) AT TIME ZONE 'America/New_York' -> bigquery] [ 93%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_time SUBPASSED[CAST(start AS TIMESTAMPTZ) AT TIME ZONE 'America/New_York' -> duckdb] [ 93%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_time SUBPASSED[CAST(start AS TIMESTAMPTZ) AT TIME ZONE 'America/New_York' -> snowflake] [ 93%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_time SUBPASSED[SELECT TIMESTAMP 'foo' -> duckdb] [ 93%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_time SUBPASSED[SELECT TIMESTAMP 'foo' -> hive] [ 93%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_time SUBPASSED[SELECT TIMESTAMP 'foo' -> spark2] [ 93%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_time SUBPASSED[SELECT TIMESTAMP 'foo' -> spark] [ 93%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_time SUBPASSED[SELECT TIMESTAMP 'foo' -> postgres] [ 93%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_time SUBPASSED[SELECT TIMESTAMP 'foo' -> mysql] [ 93%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_time SUBPASSED[SELECT TIMESTAMP 'foo' -> clickhouse] [ 93%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_time SUBPASSED[SELECT TIMESTAMP 'foo' -> databricks] [ 93%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_time SUBPASSED[SELECT TIMESTAMP 'foo' -> snowflake] [ 93%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_time SUBPASSED[SELECT TIMESTAMP 'foo' -> redshift] [ 93%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_time SUBPASSED[SELECT TIMESTAMP 'foo' -> tsql] [ 93%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_time SUBPASSED[SELECT TIMESTAMP 'foo' -> presto] [ 93%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_time SUBPASSED[SELECT TIMESTAMP 'foo' -> trino] [ 93%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_time SUBPASSED[SELECT TIMESTAMP 'foo' -> oracle] [ 93%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_time SUBPASSED[SELECT TIMESTAMP 'foo' -> bigquery] [ 93%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_time SUBPASSED[SELECT TIMESTAMP 'foo' -> starrocks] [ 93%]
+____________________ TestDuckDB.test_timestamps_with_units _____________________
+----------------------------- Captured stdout call -----------------------------
+SUBPASSED[SELECT w::TIMESTAMP_S, x::TIMESTAMP_MS, y::TIMESTAMP_US, z::TIMESTAMP_NS -> duckdb] [ 96%]
+_____________________________ TestDuckDB.test_udf ______________________________
+----------------------------- Captured stdout call -----------------------------
+SUBPASSED[Testing DuckDB's UDF for keyword: FUNCTION] [100%]
+tests/dialects/test_duckdb.py::TestDuckDB::test_udf SUBPASSED[Testing DuckDB's UDF for keyword: MACRO] [100%]
+=========================== short test summary info ============================
+PASSED tests/dialects/test_duckdb.py::TestDuckDB::test_analyze
+PASSED tests/dialects/test_duckdb.py::TestDuckDB::test_array
+PASSED tests/dialects/test_duckdb.py::TestDuckDB::test_array_index
+PASSED tests/dialects/test_duckdb.py::TestDuckDB::test_at_sign_to_abs
+PASSED tests/dialects/test_duckdb.py::TestDuckDB::test_attach_detach
+PASSED tests/dialects/test_duckdb.py::TestDuckDB::test_bitwise_agg
+PASSED tests/dialects/test_duckdb.py::TestDuckDB::test_cast
+PASSED tests/dialects/test_duckdb.py::TestDuckDB::test_create_sequence
+PASSED tests/dialects/test_duckdb.py::TestDuckDB::test_cte_using_key
+PASSED tests/dialects/test_duckdb.py::TestDuckDB::test_encode_decode
+PASSED tests/dialects/test_duckdb.py::TestDuckDB::test_extract_date_parts
+PASSED tests/dialects/test_duckdb.py::TestDuckDB::test_from_first_with_parentheses
+PASSED tests/dialects/test_duckdb.py::TestDuckDB::test_ignore_nulls
+PASSED tests/dialects/test_duckdb.py::TestDuckDB::test_install
+PASSED tests/dialects/test_duckdb.py::TestDuckDB::test_isinf
+PASSED tests/dialects/test_duckdb.py::TestDuckDB::test_isnan
+PASSED tests/dialects/test_duckdb.py::TestDuckDB::test_map_struct
+PASSED tests/dialects/test_duckdb.py::TestDuckDB::test_parameter_token
+PASSED tests/dialects/test_duckdb.py::TestDuckDB::test_prefix_aliases
+PASSED tests/dialects/test_duckdb.py::TestDuckDB::test_rename_table
+PASSED tests/dialects/test_duckdb.py::TestDuckDB::test_reset
+PASSED tests/dialects/test_duckdb.py::TestDuckDB::test_sample
+PASSED tests/dialects/test_duckdb.py::TestDuckDB::test_set_item
+PASSED tests/dialects/test_duckdb.py::TestDuckDB::test_show_tables
+PASSED tests/dialects/test_duckdb.py::TestDuckDB::test_simplified_pivot_unpivot
+PASSED tests/dialects/test_duckdb.py::TestDuckDB::test_time
+PASSED tests/dialects/test_duckdb.py::TestDuckDB::test_timestamps_with_units
+PASSED tests/dialects/test_duckdb.py::TestDuckDB::test_udf
+FAILED tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb - sqlglot.error...
+============== 1 failed, 28 passed, 287 subtests passed in 0.57s ===============
+Updated 1 path from 9966e3e1
+SWE-rebench results:
+FAILED

@@ -1,0 +1,20 @@
+{
+  "fail_to_pass": {
+    "tests/test_scitokens.py::TestEnforcer::test_issuer": "FAILED"
+  },
+  "pass_to_pass": {
+    "tests/test_scitokens.py::TestValidation::test_valid": "PASSED",
+    "tests/test_scitokens.py::TestEnforcer::test_aud": "PASSED",
+    "tests/test_scitokens.py::TestEnforcer::test_enforce": "PASSED",
+    "tests/test_scitokens.py::TestEnforcer::test_enforce_scope": "PASSED",
+    "tests/test_scitokens.py::TestEnforcer::test_enforce_v2": "PASSED",
+    "tests/test_scitokens.py::TestEnforcer::test_gen_acls": "PASSED",
+    "tests/test_scitokens.py::TestEnforcer::test_getitem": "PASSED",
+    "tests/test_scitokens.py::TestEnforcer::test_multiple_aud": "PASSED",
+    "tests/test_scitokens.py::TestEnforcer::test_sub": "PASSED",
+    "tests/test_scitokens.py::TestEnforcer::test_v2": "PASSED"
+  },
+  "fail_to_pass_ok": false,
+  "pass_to_pass_ok": true,
+  "resolved": false
+}

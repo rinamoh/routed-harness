@@ -1,0 +1,20 @@
+{
+  "fail_to_pass": {
+    "tests/string_test.py::TestString::test_regex": "PASSED"
+  },
+  "pass_to_pass": {
+    "tests/string_test.py::TestString::test_string": "PASSED",
+    "tests/string_test.py::TestString::test_boolean": "PASSED",
+    "tests/string_test.py::TestString::test_number": "PASSED",
+    "tests/string_test.py::TestString::test_array": "PASSED",
+    "tests/string_test.py::TestString::test_map": "PASSED",
+    "tests/string_test.py::TestString::test_map2": "PASSED",
+    "tests/string_test.py::TestString::test_escape": "PASSED",
+    "tests/string_test.py::TestString::test_replace": "PASSED",
+    "tests/string_test.py::TestString::test_split": "PASSED",
+    "tests/string_test.py::TestString::test_trim": "PASSED"
+  },
+  "fail_to_pass_ok": true,
+  "pass_to_pass_ok": true,
+  "resolved": true
+}

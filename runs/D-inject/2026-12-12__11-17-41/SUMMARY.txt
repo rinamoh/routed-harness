@@ -1,0 +1,7 @@
+JOB runs/D-inject/2026-12-12__11-17-41  trials=5
+task | reward | exception | calls | errors | input(all) cached output | cost_usd(ref) | nvm | last error
+hkuds__openharness-217 | 1.0 | None | 11 | 0 | 84166 49487 4263 | 0.015446675 | ? | 
+psf__black-4676 | 1.0 | None | 21 | 1 | 140286 38608 4255 | 0.03186215 | ? | 429 {"status":429,"title":"Too Many Requests"}
+rayokota__jsonata-python-14 | 1.0 | None | 21 | 4 | 134479 81866 3525 | 0.019030349999999998 | ? | 429 {"status":429,"title":"Too Many Requests"}
+scitokens__scitokens-202 | 0.0 | None | 21 | 0 | 270704 138165 3795 | 0.039629275 | ? | 
+tobymao__sqlglot-6610 | 0.0 | None | 21 | 2 | 106669 58615 1989 | 0.011578175 | ? | 429 {"status":429,"title":"Too Many Requests"}

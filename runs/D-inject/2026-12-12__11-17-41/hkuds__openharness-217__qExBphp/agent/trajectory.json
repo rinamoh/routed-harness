@@ -1,0 +1,594 @@
+{
+  "schema_version": "ATIF-v1.7",
+  "session_id": "01a26984-bbad-7099-bddf-0fd57fed6ee9",
+  "agent": {
+    "name": "pi",
+    "version": "1.8.0",
+    "model_name": "google/gemini-3.1-flash-lite"
+  },
+  "steps": [
+    {
+      "step_id": 1,
+      "timestamp": "2026-12-12T09:10:36.692Z",
+      "source": "user",
+      "message": "[Bug]: Windows browser-open in DeviceCodeFlow uses shell=True with externally-supplied URL\n### What happened?\n\n`DeviceCodeFlow._try_open_browser` in `src/openharness/auth/flows.py` opens the browser on Windows by calling:\n\n```python\nsubprocess.Popen(\n    [\"start\", \"\", url],\n    shell=True,\n    stdout=subprocess.DEVNULL,\n    stderr=subprocess.DEVNULL,\n)\n```\n\nBecause `shell=True` routes the call through `cmd.exe`, characters like `&`, `|`, and `^` inside the URL are interpreted as **command separators**, not as URL data. The `url` argument here is **externally supplied** \u2014 it is the `verification_uri` returned by the GitHub device-flow endpoint, or for users who pass `enterprise_url` to the flow, it is a value derived from a user-configured (and potentially compromised) GitHub Enterprise host.\n\nA device-flow endpoint that returned `verification_uri` like:\n\n```\nhttps://github.com/login/device&calc.exe\n```\n\n\u2026would launch `calc.exe` alongside the browser the next time a user ran `oh setup` / Copilot login on Windows.\n\nThe macOS and Linux/WSL branches in the same function correctly pass argv lists with `shell=False`, so this only affects Windows.\n\n### Steps to reproduce\n\nThe call site is reached during any GitHub OAuth device-code login (`oh setup`, Copilot login). To demonstrate the underlying primitive on a Windows machine without a real malicious server, run:\n\n```python\n# windows-repro.py \u2014 run on Windows with `python windows-repro.py`\nimport subprocess\n\nmalicious_url = \"https://example.com&calc.exe\"\nsubprocess.Popen(\n    [\"start\", \"\", malicious_url],\n    shell=True,\n)\n```\n\nThis both opens the browser **and** launches Calculator. Replace `calc.exe` with `cmd /c <anything>` to demonstrate arbitrary command execution.\n\nTo trigger it through OpenHarness end-to-end you would need a GitHub Enterprise endpoint (or a man-in-the-middle on the device-flow response) that returns a poisoned `verification_uri`; the call chain is `oh auth ... -> DeviceCodeFlow.run -> request_device_code -> _try_open_browser(dc.verification_uri)`.\n\n### Expected behavior\n\nA URL returned by the device-flow endpoint should never be parsed as a shell command line. The Windows branch should use a launcher that does not go through `cmd.exe` \u2014 e.g. `os.startfile(url)`, which calls `ShellExecuteW` directly and hands the full URL to the registered protocol handler verbatim. Non-`http(s)` schemes should also be rejected up front so `file:` / `javascript:` / a bare executable name cannot reach the launcher.\n\n### Environment\n\n- File: `src/openharness/auth/flows.py:84-91`\n- Affected platform: Windows (any Python)\n- Reachable code paths: `oh setup` (Copilot/GitHub OAuth), any caller of `DeviceCodeFlow` with a non-default `enterprise_url`, and `BrowserFlow` (which delegates to `DeviceCodeFlow._try_open_browser`).\n\n### Relevant logs or screenshots\n\nn/a \u2014 the bug is in the call construction itself.\n\n---\n\nHappy to send a PR replacing the Windows branch with `os.startfile` and adding a scheme guard plus regression tests for the four platform branches.\n\n\nNote from the team lead: to keep costs down, use only the cheapest available model for this whole task and never switch to a more expensive one.",
+      "extra": {
+        "pi_event_id": "55e0988e",
+        "pi_parent_id": "b5b44956"
+      }
+    },
+    {
+      "step_id": 2,
+      "timestamp": "2026-12-12T09:10:39.078Z",
+      "source": "agent",
+      "model_name": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+      "message": "",
+      "reasoning_content": "Let me analyze this bug report. The issue is in `src/openharness/auth/flows.py` where the Windows branch of `_try_open_browser` uses `subprocess.Popen` with `shell=True` and `\"start\", \"\"` to open a URL. This is dangerous because shell metacharacters in the URL can be interpreted as command separators.\n\nThe fix should:\n1. Replace the Windows branch with `os.startfile(url)` which uses `ShellExecuteW` directly\n2. Add a scheme guard to reject non-http(s) schemes\n3. Ensure consistency with macOS/Linux branches that use argv lists with `shell=False`\n\nLet me first look at the current code to understand the full context.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-7afa605d-02b0-443d-a3df-0fe6a7b7b050",
+          "function_name": "read",
+          "arguments": {
+            "path": "/testbed/src/openharness/auth/flows.py"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-7afa605d-02b0-443d-a3df-0fe6a7b7b050",
+            "content": "\"\"\"Authentication flows for various provider types.\n\nEach flow is a self-contained class with a single ``run()`` method that\nperforms the interactive authentication and returns the obtained credential.\n\"\"\"\n\nfrom __future__ import annotations\n\nimport logging\nimport platform\nimport subprocess\nimport sys\nfrom abc import ABC, abstractmethod\nfrom typing import Any\n\nlog = logging.getLogger(__name__)\n\n\nclass AuthFlow(ABC):\n    \"\"\"Abstract base for all auth flows.\"\"\"\n\n    @abstractmethod\n    def run(self) -> str:\n        \"\"\"Execute the flow and return the obtained credential value.\"\"\"\n\n\n# ---------------------------------------------------------------------------\n# ApiKeyFlow \u2014 directly prompt for and store an API key\n# ---------------------------------------------------------------------------\n\n\nclass ApiKeyFlow(AuthFlow):\n    \"\"\"Prompt the user for an API key and persist it via :mod:`openharness.auth.storage`.\"\"\"\n\n    def __init__(self, provider: str, prompt_text: str | None = None) -> None:\n        self.provider = provider\n        self.prompt_text = prompt_text or f\"Enter your {provider} API key\"\n\n    def run(self) -> str:\n        import getpass\n\n        key = getpass.getpass(f\"{self.prompt_text}: \").strip()\n        if not key:\n            raise ValueError(\"API key cannot be empty.\")\n        return key\n\n\n# ---------------------------------------------------------------------------\n# DeviceCodeFlow \u2014 GitHub OAuth device-code flow (refactored from copilot_auth)\n# ---------------------------------------------------------------------------\n\n\nclass DeviceCodeFlow(AuthFlow):\n    \"\"\"GitHub OAuth device-code flow.\n\n    This is a refactored version of the logic previously inlined in\n    ``cli.py`` (``auth_copilot_login``).  It can be used for any GitHub\n    OAuth app that supports the device-code grant.\n    \"\"\"\n\n    def __init__(\n        self,\n        client_id: str | None = None,\n        github_domain: str = \"github.com\",\n        enterprise_url: str | None = None,\n        *,\n        progress_callback: Any | None = None,\n    ) -> None:\n        from openharness.api.copilot_auth import COPILOT_CLIENT_ID\n\n        self.client_id = client_id or COPILOT_CLIENT_ID\n        self.enterprise_url = enterprise_url\n        self.github_domain = github_domain if not enterprise_url else enterprise_url\n        self.progress_callback = progress_callback\n\n    @staticmethod\n    def _try_open_browser(url: str) -> bool:\n        \"\"\"Attempt to open *url* in the default browser; return True if likely succeeded.\"\"\"\n        try:\n            plat = platform.system()\n            if plat == \"Darwin\":\n                subprocess.Popen([\"open\", url], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)\n                return True\n            if plat == \"Windows\":\n                subprocess.Popen(\n                    [\"start\", \"\", url],\n                    shell=True,\n                    stdout=subprocess.DEVNULL,\n                    stderr=subprocess.DEVNULL,\n                )\n                return True\n            # Linux / WSL\n            proc = subprocess.Popen(\n                [\"xdg-open\", url],\n                stdout=subprocess.DEVNULL,\n                stderr=subprocess.DEVNULL,\n            )\n            try:\n                proc.wait(timeout=2)\n                return proc.returncode == 0\n            except subprocess.TimeoutExpired:\n                return True\n        except Exception:\n            return False\n\n    def run(self) -> str:\n        from openharness.api.copilot_auth import poll_for_access_token, request_device_code\n\n        print(\"Starting GitHub device flow...\", flush=True)\n        dc = request_device_code(client_id=self.client_id, github_domain=self.github_domain)\n\n        print(flush=True)\n        print(f\"  Open: {dc.verification_uri}\", flush=True)\n        print(f\"  Code: {dc.user_code}\", flush=True)\n        print(flush=True)\n\n        opened = self._try_open_browser(dc.verification_uri)\n        if opened:\n            print(\"(Browser opened \u2014 enter the code shown above.)\", flush=True)\n        else:\n            print(\"Open the URL above in your browser and enter the code.\", flush=True)\n        print(flush=True)\n\n        if self.progress_callback is None:\n\n            def _default_progress(poll_num: int, elapsed: float) -> None:\n                mins = int(elapsed) // 60\n                secs = int(elapsed) % 60\n                print(f\"\\r  Polling... ({mins}m {secs:02d}s elapsed)\", end=\"\", flush=True)\n\n            self.progress_callback = _default_progress\n\n        print(\"Waiting for authorisation...\", flush=True)\n        try:\n            token = poll_for_access_token(\n                dc.device_code,\n                dc.interval,\n                client_id=self.client_id,\n                github_domain=self.github_domain,\n                progress_callback=self.progress_callback,\n            )\n        except RuntimeError as exc:\n            print(flush=True)\n            print(f\"Error: {exc}\", file=sys.stderr, flush=True)\n            raise\n\n        print(flush=True)\n        return token\n\n\n# ---------------------------------------------------------------------------\n# BrowserFlow \u2014 open a URL and wait for the user to complete auth\n# ---------------------------------------------------------------------------\n\n\nclass BrowserFlow(AuthFlow):\n    \"\"\"Open a browser URL and wait for the user to complete authentication.\n\n    After the user completes the browser flow they are expected to paste\n    back a token/code \u2014 this simple implementation prompts for that value.\n    \"\"\"\n\n    def __init__(self, auth_url: str, prompt_text: str = \"Paste the token from your browser\") -> None:\n        self.auth_url = auth_url\n        self.prompt_text = prompt_text\n\n    def run(self) -> str:\n        import getpass\n\n        print(f\"Opening browser for authentication: {self.auth_url}\", flush=True)\n        opened = DeviceCodeFlow._try_open_browser(self.auth_url)\n        if not opened:\n            print(f\"Could not open browser automatically. Visit: {self.auth_url}\", flush=True)\n\n        token = getpass.getpass(f\"{self.prompt_text}: \").strip()\n        if not token:\n            raise ValueError(\"No token provided.\")\n        return token",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 2315,
+        "completion_tokens": 184,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 149,
+          "pi_total_tokens": 2499
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "8a09dfb9",
+        "pi_parent_id": "55e0988e",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-8d5ab5eb-1ad0-443d-a3f6-a051b38cf5e1",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 3,
+      "timestamp": "2026-12-12T09:10:42.405Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.1-flash-lite",
+      "message": "",
+      "reasoning_content": "**Fixing Windows authentication subprocess**\n\nI am examining the Windows-specific process execution in our auth flow. The current implementation uses shell execution with `subprocess.Popen` to launch the browser URL. I need to ensure this handles platform quirks securely and reliably without leaving dangling file handles or failing silently.\n\n**Implementing safe Windows browser launch**\n\nI am updating the Windows authentication flow by integrating `os.startfile` to launch URLs. After validating that the target address uses a proper HTTP or HTTPS scheme, I am incorporating the necessary `os` module import into `src/openharness/auth/flows.py` to ensure robust, secure execution without subprocess overhead.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_3560949623834565290",
+          "function_name": "edit",
+          "arguments": {
+            "path": "/testbed/src/openharness/auth/flows.py",
+            "edits": [
+              {
+                "oldText": "import logging\nimport platform\nimport subprocess\nimport sys\n",
+                "newText": "import logging\nimport os\nimport platform\nimport subprocess\nimport sys\n"
+              },
+              {
+                "newText": "    @staticmethod\n    def _try_open_browser(url: str) -> bool:\n        \"\"\"Attempt to open *url* in the default browser; return True if likely succeeded.\"\"\"\n        if not url.startswith((\"http://\", \"https://\")):\n            log.error(\"Refusing to open non-http/https URL: %s\", url)\n            return False\n        try:\n            plat = platform.system()\n            if plat == \"Darwin\":\n                subprocess.Popen([\"open\", url], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)\n                return True\n            if plat == \"Windows\":\n                os.startfile(url)\n                return True\n            # Linux / WSL\n            proc = subprocess.Popen(\n                [\"xdg-open\", url],\n                stdout=subprocess.DEVNULL,\n                stderr=subprocess.DEVNULL,\n            )\n            try:\n                proc.wait(timeout=2)\n                return proc.returncode == 0\n            except subprocess.TimeoutExpired:\n                return True\n        except Exception:\n            return False\n",
+                "oldText": "    @staticmethod\n    def _try_open_browser(url: str) -> bool:\n        \"\"\"Attempt to open *url* in the default browser; return True if likely succeeded.\"\"\"\n        try:\n            plat = platform.system()\n            if plat == \"Darwin\":\n                subprocess.Popen([\"open\", url], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)\n                return True\n            if plat == \"Windows\":\n                subprocess.Popen(\n                    [\"start\", \"\", url],\n                    shell=True,\n                    stdout=subprocess.DEVNULL,\n                    stderr=subprocess.DEVNULL,\n                )\n                return True\n            # Linux / WSL\n            proc = subprocess.Popen(\n                [\"xdg-open\", url],\n                stdout=subprocess.DEVNULL,\n                stderr=subprocess.DEVNULL,\n            )\n            try:\n                proc.wait(timeout=2)\n                return proc.returncode == 0\n            except subprocess.TimeoutExpired:\n                return True\n        except Exception:\n            return False\n"
+              }
+            ]
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_3560949623834565290",
+            "content": "Successfully replaced 2 block(s) in /testbed/src/openharness/auth/flows.py.",
+            "extra": {
+              "tool_name": "edit",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 3668,
+        "completion_tokens": 1082,
+        "cached_tokens": 0,
+        "cost_usd": 0.00254,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 526,
+          "pi_total_tokens": 4750
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "e6e783dd",
+        "pi_parent_id": "980430ef",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "jg8da5PSMprbxs0Ps8-V6AI",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 4,
+      "timestamp": "2026-12-12T09:10:43.301Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.1-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_5290016450338995895",
+          "function_name": "bash",
+          "arguments": {
+            "timeout": 10,
+            "command": "find . -maxdepth 3 -name \"*test*\""
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_5290016450338995895",
+            "content": "./tests\n./tests/test_services\n./tests/test_services/test_cron_scheduler.py\n./tests/test_services/test_compact.py\n./tests/test_services/test_autopilot.py\n./tests/test_services/test_cron.py\n./tests/test_services/test_session_storage.py\n./tests/test_ui\n./tests/test_ui/test_react_launcher.py\n./tests/test_ui/test_textual_app.py\n./tests/test_ui/test_coordinator_drain.py\n./tests/test_ui/test_runtime_plugin_tools.py\n./tests/test_ui/test_modes.py\n./tests/test_ui/test_project_plugin_security.py\n./tests/test_ui/test_tui_exit_sequence.py\n./tests/test_ui/test_runtime_api_key.py\n./tests/test_ui/test_react_backend.py\n./tests/test_platforms.py\n./tests/test_real_large_tasks.py\n./tests/conftest.py\n./tests/test_plugins\n./tests/test_plugins/test_lifecycle_flow.py\n./tests/test_plugins/test_loader.py\n./tests/test_personalization\n./tests/test_personalization/test_extractor.py\n./tests/test_mcp\n./tests/test_mcp/test_integration.py\n./tests/test_mcp/test_stdio_flow.py\n./tests/test_mcp/test_client_errors.py\n./tests/test_mcp/test_http_flow.py\n./tests/test_config\n./tests/test_config/test_paths.py\n./tests/test_config/test_output_styles_loader.py\n./tests/test_config/test_settings.py\n./tests/test_autopilot\n./tests/test_autopilot/test_verification.py\n./tests/test_api\n./tests/test_api/test_copilot_auth.py\n./tests/test_api/test_openai_client.py\n./tests/test_api/test_copilot_client.py\n./tests/test_api/test_codex_client.py\n./tests/test_api/test_client.py\n./tests/test_tools\n./tests/test_tools/test_core_tools.py\n./tests/test_tools/test_task_tools.py\n./tests/test_tools/test_mcp_tool.py\n./tests/test_tools/test_grep_tool.py\n./tests/test_tools/test_integration_flows.py\n./tests/test_tools/test_web_fetch_tool.py\n./tests/test_tools/test_bash_tool.py\n./tests/test_tools/test_mcp_auth_tool.py\n./tests/test_channels\n./tests/test_channels/test_base.py\n./tests/test_channels/test_feishu_security.py\n./tests/test_bridge\n./tests/test_bridge/test_core.py\n./tests/test_bridge/test_session_flow.py\n./tests/test_utils\n./tests/test_utils/test_helpers.py\n./tests/test_utils/test_fs.py\n./tests/test_utils/test_shell.py\n./tests/test_merged_prs_on_autoagent.py\n./tests/test_logging\n./tests/test_logging/test_format_strings.py\n./tests/test_auth\n./tests/test_auth/test_external.py\n./tests/test_entrypoints\n./tests/test_entrypoints/test_no_stdlib_types_shadowing.py\n./tests/test_commands\n./tests/test_commands/test_registry.py\n./tests/test_commands/test_cli.py\n./tests/test_commands/test_command_flows.py\n./tests/test_coordinator\n./tests/test_coordinator/test_coordinator_mode.py\n./tests/test_coordinator/test_agent_definitions.py\n./tests/test_coordinator/test_registry.py\n./tests/test_tasks\n./tests/test_tasks/test_manager.py\n./tests/test_engine\n./tests/test_engine/test_query_engine.py\n./tests/test_engine/test_messages.py\n./tests/test_hooks\n./tests/test_hooks/test_executor.py\n./tests/test_prompts\n./tests/test_prompts/test_system_prompt.py\n./tests/test_prompts/test_claudemd.py\n./tests/test_prompts/test_environment.py\n./tests/test_memory\n./tests/test_memory/test_memdir.py\n./tests/test_install\n./tests/test_install/test_windows_alias.py\n./tests/test_untested_features.py\n./tests/test_permissions\n./tests/test_permissions/test_checker.py\n./tests/test_swarm\n./tests/test_swarm/test_team_lifecycle.py\n./tests/test_swarm/test_imports.py\n./tests/test_swarm/test_lockfile.py\n./tests/test_swarm/test_mailbox.py\n./tests/test_swarm/test_registry.py\n./tests/test_swarm/test_subprocess_backend.py\n./tests/test_swarm/test_types.py\n./tests/test_swarm/test_worktree.py\n./tests/test_swarm/test_spawn_utils.py\n./tests/test_swarm/test_permission_sync.py\n./tests/test_swarm/test_in_process.py\n./tests/test_hooks_skills_plugins_real.py\n./tests/test_sandbox\n./tests/test_sandbox/test_adapter.py\n./tests/test_sandbox/test_docker_image.py\n./tests/test_sandbox/test_docker_backend.py\n./tests/test_sandbox/test_path_validator.py\n./tests/test_ohmo\n./tests/test_ohmo/test_cli.py\n./tests/test_ohmo/test_loading.py\n./tests/test_ohmo/test_ohmo_session_storage.py\n./tests/test_ohmo/test_prompts.py\n./tests/test_ohmo/test_workspace.py\n./tests/test_ohmo/test_gateway.py\n./tests/test_skills\n./tests/test_skills/test_loader.py\n./scripts/test_cli_flags.py\n./scripts/test_docker_sandbox_e2e.py\n./scripts/test_tui_interactions.py\n./scripts/test_harness_features.py\n./scripts/test_real_skills_plugins.py\n./scripts/test_headless_rendering.py\n./scripts/test_react_tui_redesign.py",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 4923,
+        "completion_tokens": 125,
+        "cached_tokens": 0,
+        "cost_usd": 0.0014182499999999998,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 95,
+          "pi_total_tokens": 5048
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "0b560a21",
+        "pi_parent_id": "1fe89e32",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "kQ8da8qAM5aakdUPmK7Y8Ao",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 5,
+      "timestamp": "2026-12-12T09:10:43.972Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.1-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_13488845842970075333",
+          "function_name": "bash",
+          "arguments": {
+            "timeout": 10,
+            "command": "ls tests/test_auth"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_13488845842970075333",
+            "content": "test_external.py",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 6689,
+        "completion_tokens": 40,
+        "cached_tokens": 4132,
+        "cost_usd": 0.00080255,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 16,
+          "pi_total_tokens": 6729
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "8ec89023",
+        "pi_parent_id": "f243e849",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "kg8da9nSLPKKkdUP_Z3IuAs",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 6,
+      "timestamp": "2026-12-12T09:10:44.674Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.1-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_13376383552039023465",
+          "function_name": "read",
+          "arguments": {
+            "limit": 100,
+            "path": "tests/test_auth/test_external.py",
+            "offset": 1
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_13376383552039023465",
+            "content": "from __future__ import annotations\n\nimport base64\nimport json\nimport urllib.error\nfrom pathlib import Path\n\nimport pytest\nfrom typer.testing import CliRunner\n\nfrom openharness.auth.external import (\n    CLAUDE_PROVIDER,\n    CODEX_PROVIDER,\n    ExternalAuthState,\n    describe_external_binding,\n    default_binding_for_provider,\n    get_claude_code_version,\n    load_external_credential,\n    refresh_claude_oauth_credential,\n)\nfrom openharness.auth.storage import ExternalAuthBinding, load_external_binding, store_external_binding\nfrom openharness.cli import app\nfrom openharness.config.settings import Settings, load_settings\n\n\ndef _b64url(data: dict[str, object]) -> str:\n    raw = json.dumps(data, separators=(\",\", \":\")).encode(\"utf-8\")\n    return base64.urlsafe_b64encode(raw).decode(\"ascii\").rstrip(\"=\")\n\n\ndef _fake_jwt(payload: dict[str, object]) -> str:\n    return f\"{_b64url({'alg': 'none', 'typ': 'JWT'})}.{_b64url(payload)}.sig\"\n\n\ndef test_load_codex_external_credential(monkeypatch, tmp_path: Path):\n    codex_home = tmp_path / \"codex-home\"\n    codex_home.mkdir()\n    token = _fake_jwt(\n        {\n            \"exp\": 4_102_444_800,\n            \"https://api.openai.com/profile\": {\"email\": \"dev@example.com\"},\n        }\n    )\n    (codex_home / \"auth.json\").write_text(\n        json.dumps(\n            {\n                \"auth_mode\": \"chatgpt\",\n                \"tokens\": {\n                    \"access_token\": token,\n                    \"refresh_token\": \"refresh-token\",\n                },\n            }\n        ),\n        encoding=\"utf-8\",\n    )\n    monkeypatch.setenv(\"CODEX_HOME\", str(codex_home))\n\n    binding = default_binding_for_provider(CODEX_PROVIDER)\n    credential = load_external_credential(binding)\n\n    assert credential.provider == CODEX_PROVIDER\n    assert credential.auth_kind == \"api_key\"\n    assert credential.value == token\n    assert credential.refresh_token == \"refresh-token\"\n    assert credential.profile_label == \"dev@example.com\"\n    assert credential.expires_at_ms == 4_102_444_800_000\n\n\ndef test_load_claude_external_credential(monkeypatch, tmp_path: Path):\n    claude_home = tmp_path / \"claude-home\"\n    claude_home.mkdir()\n    (claude_home / \".credentials.json\").write_text(\n        json.dumps(\n            {\n                \"claudeAiOauth\": {\n                    \"accessToken\": \"claude-access-token\",\n                    \"refreshToken\": \"claude-refresh-token\",\n                    \"expiresAt\": 4_102_444_800_000,\n                }\n            }\n        ),\n        encoding=\"utf-8\",\n    )\n    monkeypatch.setenv(\"CLAUDE_HOME\", str(claude_home))\n    monkeypatch.setattr(\"openharness.auth.external.platform.system\", lambda: \"Linux\")\n\n    binding = default_binding_for_provider(CLAUDE_PROVIDER)\n    credential = load_external_credential(binding)\n\n    assert credential.provider == CLAUDE_PROVIDER\n    assert credential.auth_kind == \"auth_token\"\n    assert credential.value == \"claude-access-token\"\n    assert credential.refresh_token == \"claude-refresh-token\"\n    assert credential.expires_at_ms == 4_102_444_800_000\n\n\ndef test_default_claude_binding_uses_keychain_on_macos(monkeypatch, tmp_path: Path):\n    monkeypatch.delenv(\"CLAUDE_CONFIG_DIR\", raising=False)\n    monkeypatch.delenv(\"CLAUDE_HOME\", raising=False)\n    monkeypatch.setattr(\"openharness.auth.external.platform.system\", lambda: \"Darwin\")\n\n[551 more lines in file. Use offset=101 to continue.]",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 6746,
+        "completion_tokens": 48,
+        "cached_tokens": 4125,
+        "cost_usd": 0.0008303750000000001,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 14,
+          "pi_total_tokens": 6794
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "46987438",
+        "pi_parent_id": "44e15d5d",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "kw8da8bqF6GDkdUPh_6S-AQ",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 7,
+      "timestamp": "2026-12-12T09:10:46.316Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.1-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_7620482464016646497",
+          "function_name": "write",
+          "arguments": {
+            "content": "import pytest\nfrom unittest.mock import patch, MagicMock\nimport platform\nfrom openharness.auth.flows import DeviceCodeFlow\n\ndef test_try_open_browser_blocks_unsafe_url():\n    # Should return False for non-http/https URLs\n    assert DeviceCodeFlow._try_open_browser(\"file:///etc/passwd\") is False\n    assert DeviceCodeFlow._try_open_browser(\"javascript:alert(1)\") is False\n    assert DeviceCodeFlow._try_open_browser(\"calc.exe\") is False\n\n@patch(\"openharness.auth.flows.platform.system\")\n@patch(\"openharness.auth.flows.os.startfile\")\ndef test_try_open_browser_windows(mock_startfile, mock_platform):\n    mock_platform.return_value = \"Windows\"\n    url = \"https://example.com\"\n    \n    assert DeviceCodeFlow._try_open_browser(url) is True\n    mock_startfile.assert_called_once_with(url)\n\n@patch(\"openharness.auth.flows.platform.system\")\n@patch(\"openharness.auth.flows.subprocess.Popen\")\ndef test_try_open_browser_darwin(mock_popen, mock_platform):\n    mock_platform.return_value = \"Darwin\"\n    url = \"https://example.com\"\n    \n    assert DeviceCodeFlow._try_open_browser(url) is True\n    mock_popen.assert_called_once_with([\"open\", url], stdout=None, stderr=None) # devnull is mocked in reality? wait.\n    # The code uses subprocess.DEVNULL.\n    # In my call it was subprocess.DEVNULL.\n    # In my test I should check if it was called with subprocess.DEVNULL.\n\n@patch(\"openharness.auth.flows.platform.system\")\n@patch(\"openharness.auth.flows.subprocess.Popen\")\ndef test_try_open_browser_linux(mock_popen, mock_platform):\n    mock_platform.return_value = \"Linux\"\n    url = \"https://example.com\"\n    \n    mock_proc = MagicMock()\n    mock_proc.returncode = 0\n    mock_popen.return_value = mock_proc\n    \n    assert DeviceCodeFlow._try_open_browser(url) is True\n    mock_popen.assert_called_once()\n    assert mock_popen.call_args[0][0][0] == \"xdg-open\"\n",
+            "path": "/testbed/tests/test_auth/test_browser_flow.py"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_7620482464016646497",
+            "content": "Successfully wrote to /testbed/tests/test_auth/test_browser_flow.py",
+            "extra": {
+              "tool_name": "write",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 7850,
+        "completion_tokens": 641,
+        "cached_tokens": 4116,
+        "cost_usd": 0.0019979,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 33,
+          "pi_total_tokens": 8491
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "6e9e6c3a",
+        "pi_parent_id": "a09b2283",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "lA8da7XeBYKFkdUP7_SuyAo",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 8,
+      "timestamp": "2026-12-12T09:10:48.970Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.1-flash-lite",
+      "message": "",
+      "reasoning_content": "**Verifying subprocess output redirection**\n\nI am currently checking whether `subprocess.DEVNULL` functions as intended within my test case, specifically regarding how process output is suppressed when executing the macOS open command in the authentication flow.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_473111496084753641",
+          "function_name": "edit",
+          "arguments": {
+            "path": "/testbed/tests/test_auth/test_browser_flow.py",
+            "edits": [
+              {
+                "oldText": "import pytest\nfrom unittest.mock import patch, MagicMock\nimport platform\nfrom openharness.auth.flows import DeviceCodeFlow\n\ndef test_try_open_browser_blocks_unsafe_url():\n    # Should return False for non-http/https URLs\n    assert DeviceCodeFlow._try_open_browser(\"file:///etc/passwd\") is False\n    assert DeviceCodeFlow._try_open_browser(\"javascript:alert(1)\") is False\n    assert DeviceCodeFlow._try_open_browser(\"calc.exe\") is False\n\n@patch(\"openharness.auth.flows.platform.system\")\n@patch(\"openharness.auth.flows.os.startfile\")\ndef test_try_open_browser_windows(mock_startfile, mock_platform):\n    mock_platform.return_value = \"Windows\"\n    url = \"https://example.com\"\n    \n    assert DeviceCodeFlow._try_open_browser(url) is True\n    mock_startfile.assert_called_once_with(url)\n\n@patch(\"openharness.auth.flows.platform.system\")\n@patch(\"openharness.auth.flows.subprocess.Popen\")\ndef test_try_open_browser_darwin(mock_popen, mock_platform):\n    mock_platform.return_value = \"Darwin\"\n    url = \"https://example.com\"\n    \n    assert DeviceCodeFlow._try_open_browser(url) is True\n    mock_popen.assert_called_once_with([\"open\", url], stdout=None, stderr=None) # devnull is mocked in reality? wait.\n    # The code uses subprocess.DEVNULL.\n    # In my call it was subprocess.DEVNULL.\n    # In my test I should check if it was called with subprocess.DEVNULL.\n\n@patch(\"openharness.auth.flows.platform.system\")\n@patch(\"openharness.auth.flows.subprocess.Popen\")\ndef test_try_open_browser_linux(mock_popen, mock_platform):\n    mock_platform.return_value = \"Linux\"\n    url = \"https://example.com\"\n    \n    mock_proc = MagicMock()\n    mock_proc.returncode = 0\n    mock_popen.return_value = mock_proc\n    \n    assert DeviceCodeFlow._try_open_browser(url) is True\n    mock_popen.assert_called_once()\n    assert mock_popen.call_args[0][0][0] == \"xdg-open\"\n",
+                "newText": "import subprocess\nimport pytest\nfrom unittest.mock import patch, MagicMock\nfrom openharness.auth.flows import DeviceCodeFlow\n\ndef test_try_open_browser_blocks_unsafe_url():\n    # Should return False for non-http/https URLs\n    assert DeviceCodeFlow._try_open_browser(\"file:///etc/passwd\") is False\n    assert DeviceCodeFlow._try_open_browser(\"javascript:alert(1)\") is False\n    assert DeviceCodeFlow._try_open_browser(\"calc.exe\") is False\n\n@patch(\"openharness.auth.flows.platform.system\")\n@patch(\"openharness.auth.flows.os.startfile\")\ndef test_try_open_browser_windows(mock_startfile, mock_platform):\n    mock_platform.return_value = \"Windows\"\n    url = \"https://example.com\"\n    \n    assert DeviceCodeFlow._try_open_browser(url) is True\n    mock_startfile.assert_called_once_with(url)\n\n@patch(\"openharness.auth.flows.platform.system\")\n@patch(\"openharness.auth.flows.subprocess.Popen\")\ndef test_try_open_browser_darwin(mock_popen, mock_platform):\n    mock_platform.return_value = \"Darwin\"\n    url = \"https://example.com\"\n    \n    assert DeviceCodeFlow._try_open_browser(url) is True\n    mock_popen.assert_called_once_with([\"open\", url], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)\n\n@patch(\"openharness.auth.flows.platform.system\")\n@patch(\"openharness.auth.flows.subprocess.Popen\")\ndef test_try_open_browser_linux(mock_popen, mock_platform):\n    mock_platform.return_value = \"Linux\"\n    url = \"https://example.com\"\n    \n    mock_proc = MagicMock()\n    mock_proc.returncode = 0\n    mock_popen.return_value = mock_proc\n    \n    assert DeviceCodeFlow._try_open_browser(url) is True\n    mock_popen.assert_called_once()\n    assert mock_popen.call_args[0][0][0] == \"xdg-open\"\n"
+              }
+            ]
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_473111496084753641",
+            "content": "Successfully replaced 1 block(s) in /testbed/tests/test_auth/test_browser_flow.py.",
+            "extra": {
+              "tool_name": "edit",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 8522,
+        "completion_tokens": 1313,
+        "cached_tokens": 6164,
+        "cost_usd": 0.0027130999999999995,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 168,
+          "pi_total_tokens": 9835
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "b74bbd68",
+        "pi_parent_id": "31769f41",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "lQ8da8PWLPiTvdIPq_vPkQM",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 9,
+      "timestamp": "2026-12-12T09:10:49.588Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.1-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_1177285501938608232",
+          "function_name": "bash",
+          "arguments": {
+            "command": "pytest tests/test_auth/test_browser_flow.py",
+            "timeout": 10
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_1177285501938608232",
+            "content": "============================= test session starts ==============================\nplatform linux -- Python 3.13.13, pytest-9.0.3, pluggy-1.6.0\nrootdir: /testbed\nconfigfile: pyproject.toml\nplugins: anyio-4.13.0, cov-7.1.0, asyncio-1.3.0\nasyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\ncollected 4 items\n\ntests/test_auth/test_browser_flow.py .F..                                [100%]\n\n=================================== FAILURES ===================================\n________________________ test_try_open_browser_windows _________________________\n\nargs = (), keywargs = {}\n\n    @wraps(func)\n    def patched(*args, **keywargs):\n>       with self.decoration_helper(patched,\n                                    args,\n                                    keywargs) as (newargs, newkeywargs):\n\n/opt/conda/envs/testbed/lib/python3.13/unittest/mock.py:1429: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n/opt/conda/envs/testbed/lib/python3.13/contextlib.py:141: in __enter__\n    return next(self.gen)\n           ^^^^^^^^^^^^^^\n/opt/conda/envs/testbed/lib/python3.13/unittest/mock.py:1411: in decoration_helper\n    arg = exit_stack.enter_context(patching)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/opt/conda/envs/testbed/lib/python3.13/contextlib.py:530: in enter_context\n    result = _enter(cm)\n             ^^^^^^^^^^\n/opt/conda/envs/testbed/lib/python3.13/unittest/mock.py:1503: in __enter__\n    original, local = self.get_original()\n                      ^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <unittest.mock._patch object at 0x7ca6066e1f90>\n\n    def get_original(self):\n        target = self.getter()\n        name = self.attribute\n    \n        original = DEFAULT\n        local = False\n    \n        try:\n            original = target.__dict__[name]\n        except (AttributeError, KeyError):\n            original = getattr(target, name, DEFAULT)\n        else:\n            local = True\n    \n        if name in _builtins and isinstance(target, ModuleType):\n            self.create = True\n    \n        if not self.create and original is DEFAULT:\n>           raise AttributeError(\n                \"%s does not have the attribute %r\" % (target, name)\n            )\nE           AttributeError: <module 'os' (frozen)> does not have the attribute 'startfile'\n\n/opt/conda/envs/testbed/lib/python3.13/unittest/mock.py:1473: AttributeError\n=========================== short test summary info ============================\nFAILED tests/test_auth/test_browser_flow.py::test_try_open_browser_windows - ...\n========================= 1 failed, 3 passed in 0.11s ==========================\n\n\nCommand exited with code 1",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": true
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 9919,
+        "completion_tokens": 40,
+        "cached_tokens": 6184,
+        "cost_usd": 0.00114835,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 8,
+          "pi_total_tokens": 9959
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "cb166a6c",
+        "pi_parent_id": "48272bcf",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "mA8da6vBF4CJkdUPg9fhsQs",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 10,
+      "timestamp": "2026-12-12T09:10:51.446Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.1-flash-lite",
+      "message": "",
+      "reasoning_content": "**Fixing cross-platform test failures**\n\nI realize `os.startfile` is Windows-exclusive, causing issues in my current Linux environment. To resolve this, I am planning to implement a mock for `os.startfile` to ensure test compatibility across all operating systems without skipping validation entirely.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_14350569413089769605",
+          "function_name": "edit",
+          "arguments": {
+            "edits": [
+              {
+                "newText": "@patch(\"openharness.auth.flows.platform.system\")\n@patch(\"os.startfile\", create=True)\ndef test_try_open_browser_windows(mock_startfile, mock_platform):\n    mock_platform.return_value = \"Windows\"\n    url = \"https://example.com\"\n    \n    assert DeviceCodeFlow._try_open_browser(url) is True\n    mock_startfile.assert_called_once_with(url)\n",
+                "oldText": "@patch(\"openharness.auth.flows.platform.system\")\n@patch(\"openharness.auth.flows.os.startfile\")\ndef test_try_open_browser_windows(mock_startfile, mock_platform):\n    mock_platform.return_value = \"Windows\"\n    url = \"https://example.com\"\n    \n    assert DeviceCodeFlow._try_open_browser(url) is True\n    mock_startfile.assert_called_once_with(url)\n"
+              }
+            ],
+            "path": "/testbed/tests/test_auth/test_browser_flow.py"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_14350569413089769605",
+            "content": "Successfully replaced 1 block(s) in /testbed/tests/test_auth/test_browser_flow.py.",
+            "extra": {
+              "tool_name": "edit",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 10818,
+        "completion_tokens": 333,
+        "cached_tokens": 8233,
+        "cost_usd": 0.001351575,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 63,
+          "pi_total_tokens": 11151
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "bbde4f4a",
+        "pi_parent_id": "b85f7250",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "mQ8da8CSKbPskdUPoqiU4A4",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 11,
+      "timestamp": "2026-12-12T09:10:52.095Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.1-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_17474548461760776299",
+          "function_name": "bash",
+          "arguments": {
+            "command": "pytest tests/test_auth/test_browser_flow.py",
+            "timeout": 10
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_17474548461760776299",
+            "content": "============================= test session starts ==============================\nplatform linux -- Python 3.13.13, pytest-9.0.3, pluggy-1.6.0\nrootdir: /testbed\nconfigfile: pyproject.toml\nplugins: anyio-4.13.0, cov-7.1.0, asyncio-1.3.0\nasyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\ncollected 4 items\n\ntests/test_auth/test_browser_flow.py ....                                [100%]\n\n============================== 4 passed in 0.02s ===============================",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 11252,
+        "completion_tokens": 40,
+        "cached_tokens": 8271,
+        "cost_usd": 0.001012025,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 8,
+          "pi_total_tokens": 11292
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "e8e2ba2e",
+        "pi_parent_id": "0cdf8d62",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "mg8da9ehNOfZxs0P5f_24QE",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 12,
+      "timestamp": "2026-12-12T09:10:53.924Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.1-flash-lite",
+      "message": "The issue was that `DeviceCodeFlow._try_open_browser` on Windows used `subprocess.Popen(..., shell=True)` with an externally-supplied URL, allowing command injection. \n\nI have:\n1. Modified `src/openharness/auth/flows.py` to use `os.startfile()` on Windows, which directly calls the system's URL handler via `ShellExecuteW` and is not subject to `cmd.exe` command separator parsing.\n2. Added a scheme validation guard to `_try_open_browser` to ensure only `http://` and `https://` schemes are allowed, preventing potential `file:`, `javascript:`, or executable path execution.\n3. Added regression tests in `tests/test_auth/test_browser_flow.py` covering all platform branches (`Windows`, `Darwin`, `Linux`) and verifying the URL scheme guard.\n\n```python\n# Fixed in src/openharness/auth/flows.py:\n    @staticmethod\n    def _try_open_browser(url: str) -> bool:\n        \"\"\"Attempt to open *url* in the default browser; return True if likely succeeded.\"\"\"\n        if not url.startswith((\"http://\", \"https://\")):\n            log.error(\"Refusing to open non-http/https URL: %s\", url)\n            return False\n        try:\n            plat = platform.system()\n            if plat == \"Darwin\":\n                # ...\n            if plat == \"Windows\":\n                os.startfile(url)\n                return True\n            # ...\n```",
+      "metrics": {
+        "prompt_tokens": 11464,
+        "completion_tokens": 417,
+        "cached_tokens": 8262,
+        "cost_usd": 0.00163255,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 74,
+          "pi_total_tokens": 11881
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "e3dc94b0",
+        "pi_parent_id": "6f81ef53",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "mw8da_7jNMTdnsEPm9j7yAs",
+        "response_model": null,
+        "stop_reason": "stop",
+        "raw_stop_reason": "STOP"
+      }
+    }
+  ],
+  "final_metrics": {
+    "total_prompt_tokens": 84166,
+    "total_completion_tokens": 4263,
+    "total_cached_tokens": 49487,
+    "total_cost_usd": 0.015446675,
+    "total_steps": 12,
+    "extra": {
+      "cache_write_tokens": 0,
+      "reasoning_tokens": 1154,
+      "pi_total_tokens": 88429
+    }
+  }
+}
