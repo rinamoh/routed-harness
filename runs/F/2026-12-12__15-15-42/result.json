@@ -1,0 +1,52 @@
+{
+    "schema_version": 1,
+    "id": "b14827db-32b8-4595-95c5-fb0640906445",
+    "started_at": "2026-12-12T15:15:48.815207",
+    "updated_at": "2026-12-12T17:27:31.818353",
+    "finished_at": "2026-12-12T17:27:31.818353",
+    "n_total_trials": 8,
+    "stats": {
+        "n_completed_trials": 8,
+        "n_errored_trials": 5,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "mini-swe-agent__gemini-3.1-flash-lite__swe-rebench/swe-rebench-leaderboard": {
+                "n_trials": 3,
+                "n_errors": 5,
+                "metrics": [
+                    {
+                        "mean": 0.0
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "reward": {
+                        "0.0": [
+                            "opsmill__infrahub-8407__5M95V7C",
+                            "con__nwb2bids-347_interface__m3WEGmk",
+                            "strands-agents__sdk-python-1719__itrpdog"
+                        ]
+                    }
+                },
+                "exception_stats": {
+                    "NonZeroAgentExitCodeError": [
+                        "modelcontextprotocol__python-sdk__kSmF7oh"
+                    ],
+                    "AgentSetupTimeoutError": [
+                        "narwhals-dev__narwhals-3478__j8Fypkm",
+                        "jmcgeheeiv__pyfakefs-1286__uWUGBJ5",
+                        "run-llama__llama_index-20748_int__sK676nQ",
+                        "delgan__loguru-1425__5YNTK8g"
+                    ]
+                }
+            }
+        },
+        "n_input_tokens": 1776890,
+        "n_cache_tokens": 1362217,
+        "n_output_tokens": 17841,
+        "cost_usd": 0.16448517500000004
+    }
+}

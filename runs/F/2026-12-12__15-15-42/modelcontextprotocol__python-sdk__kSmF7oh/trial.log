@@ -1,0 +1,30 @@
+Skipping image OS validation for hb__f9fdc3d60baa77eace2754c83c2f1e6a: docker inspect returned 1
+Running command: set -euo pipefail; if ! command -v uv >/dev/null 2>&1; then  curl -LsSf https://astral.sh/uv/install.sh | sh; fi && if ! grep -q 'export PATH="$HOME/.local/bin:$PATH"' "$HOME/.bashrc" 2>/dev/null; then  echo 'export PATH="$HOME/.local/bin:$PATH"' >> "$HOME/.bashrc"; fi && if [ -f "$HOME/.local/bin/env" ]; then source "$HOME/.local/bin/env"; fi && export PATH="$HOME/.local/bin:$PATH" && uv python install 3.12 && uv tool install --python 3.12 mini-swe-agent --with 'litellm[mcp]' --with orjson --with fastapi && mini-swe-agent --help
+Command failed
+Trial modelcontextprotocol__python-sdk__kSmF7oh failed: Command failed (exit 1): set -euo pipefail; if ! command -v uv >/dev/null 2>&1; then  curl -LsSf https://astral.sh/uv/install.sh | sh; fi && if ! grep -q 'export PATH="$HOME/.local/bin:$PATH"' "$HOME/.bashrc" 2>/dev/null; then  echo 'export PATH="$HOME/.local/bin:$PATH"' >> "$HOME/.bashrc"; fi && if [ -f "$HOME/.local/bin/env" ]; then source "$HOME/.local/bin/env"; fi && export PATH="$HOME/.local/bin:$PATH" && uv python install 3.12 && uv tool install --python 3.12 mini-swe-agent --with 'litellm[mcp]' --with orjson --with fastapi && mini-swe-agent --help
+stdout: Downloading cpython-3.12.11-linux-x86_64-gnu (download) (32.8MiB)
+ Downloading cpython-3.12.11-linux-x86_64-gnu (download)
+Installed Python 3.12.11 in 2m 19s
+ + cpython-3.12.11-linux-x86_64-gnu
+Resolved 95 packages in 51.65s
+Downloading aiohttp (1.8M ... [57 chars truncated] ... y (4.7MiB)
+Downloading pydantic-core (2.2MiB)
+Downloading pandas (11.5MiB)
+Downloading tokenizers (3.2MiB)
+Downloading numpy (15.0MiB)
+Downloading pygments (1.2MiB)
+Downloading hf-xet (4.2MiB)
+Downloading pyarrow (52.5MiB)
+Downloading openai (2.6MiB)
+Downloading litellm (53.9MiB)
+Downloading botocore (16.8MiB)
+  × Failed to download `frozenlist==1.8.0`
+  ├─▶ Failed to extract archive:
+  │   frozenlist-1.8.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl
+  ╰─▶ Failed to download distribution due to network timeout. Try increasing
+      UV_HTTP_TIMEOUT (current value: 30s).
+  help: `frozenlist` (v1.8.0) was included because `litellm` (v1.113.3)
+        depends on `aiohttp` (v3.14.5) which depends on `frozenlist`
+
+stderr: None
+Collecting main service artifacts

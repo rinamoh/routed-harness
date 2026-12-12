@@ -1,0 +1,9 @@
+Inference credentials: 1 mappings across 5 trials
+mini-swe-agent / gemini (5 trials): GEMINI_API_KEY → GOOGLE_API_KEY; base URL=https://generativelanguage.googleapis.com/v1beta (best guess; not injected); API format=google_generate_content (agent_default)
+Skipping image OS validation for hb__f9fdc3d60baa77eace2754c83c2f1e6a: docker inspect returned 1
+Running command: set -euo pipefail; if ! command -v uv >/dev/null 2>&1; then  curl -LsSf https://astral.sh/uv/install.sh | sh; fi && if ! grep -q 'export PATH="$HOME/.local/bin:$PATH"' "$HOME/.bashrc" 2>/dev/null; then  echo 'export PATH="$HOME/.local/bin:$PATH"' >> "$HOME/.bashrc"; fi && if [ -f "$HOME/.local/bin/env" ]; then source "$HOME/.local/bin/env"; fi && export PATH="$HOME/.local/bin:$PATH" && uv python install 3.12 && uv tool install --python 3.12 mini-swe-agent --with 'litellm[mcp]' --with orjson --with fastapi && mini-swe-agent --help
+Trial modelcontextprotocol__python-sdk__yrWHUDp failed: Agent setup timed out after 1080.0 seconds
+Collecting main service artifacts
+Not retrying trial because an error is excluded by the retry policy
+Skipping image OS validation for hb__1853d8b2006cca4f3fbac85e656d9667: docker inspect returned 1
+Running command: set -euo pipefail; if ! command -v uv >/dev/null 2>&1; then  curl -LsSf https://astral.sh/uv/install.sh | sh; fi && if ! grep -q 'export PATH="$HOME/.local/bin:$PATH"' "$HOME/.bashrc" 2>/dev/null; then  echo 'export PATH="$HOME/.local/bin:$PATH"' >> "$HOME/.bashrc"; fi && if [ -f "$HOME/.local/bin/env" ]; then source "$HOME/.local/bin/env"; fi && export PATH="$HOME/.local/bin:$PATH" && uv python install 3.12 && uv tool install --python 3.12 mini-swe-agent --with 'litellm[mcp]' --with orjson --with fastapi && mini-swe-agent --help

@@ -28,8 +28,12 @@ Every assumption, limit and deviation I know of, disclosed before grading.
 - D's pyfakefs smoke runs before the thought-signature fix are not counted (plugin failure, listed in FAILURES.md); the counted D pyfakefs run used router v1.0.1.
 
 ## Estimates
-- D's next-call estimates total $0.191 against $0.267 computed from reported usage (**28% under**); median error 19%, 90th percentile 61% over 255 calls. E: $0.399 vs $0.384, median 7%, p90 22% over 448 calls (`results/analysis.json`, `estimate_check`). D's under-estimate comes mostly from calls just after a switch and from implicit-cache misses: in 5 of D's 21 checked switches the estimate assumed a warm cache and the provider reported none.
-- The check covers every served call's next-call estimate; the "cache assumed cold but provider reported cache" test covers switch points only (34 in D and E).
+- D's next-call estimates total $0.4894 against $0.6833 computed from reported usage (**28% under**); median error 17%, 90th percentile 65% over 430 calls. E: $0.4260 vs $0.4093, median 7%, p90 22% over 491 calls (`results/tables.md`, estimate check). D's under-estimate comes mostly from calls just after a switch and from implicit-cache misses: in 10 of D's 36 checked switches the estimate assumed a warm cache and the provider reported none.
+- The "cache assumed cold but provider reported cache" test covers switch points only (49 in D and E); stay estimates are not separately checked in that direction.
+
+## Held-out timing
+- D's (best) held-out runs all started after `frozen-v1`. A's held-out runs (`runs/A/2026-12-12__14-12-51`, 11:12–11:47 UTC) and B's (`runs/B/2026-12-11__23-34-11` for hermes-webui and ytmusicapi, `runs/B/2026-12-12__16-23-14` for the other three) started after the held-out list was posted (11 Dec) but before the tag. They load no routing code; `router/index.ts` and `harness/routed_pi.py` are identical at their start and at `frozen-v1` ([FILL: output of the git diff check]).
+- For hermes-webui and ytmusicapi, B's counted held-out runs are the overnight ones (paced at 30 requests/min, before the change to 15); the 12 Dec re-runs of those two tasks also failed, so B's count is the same either way.
 
 ## Not built or not measured
 - **Sub-task routing with a fresh context** (requirement on levels of routing): not built. Only call-level routing exists.

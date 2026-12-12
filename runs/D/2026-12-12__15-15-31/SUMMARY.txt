@@ -1,0 +1,7 @@
+JOB runs/D/2026-12-12__15-15-31  trials=5
+task | reward | exception | calls | errors | input(all) cached output | cost_usd(ref) | nvm | last error
+copier-org__copier-2646 | 1.0 | None | 40 | 4 | 642426 472351 7976 | 0.045374675 | ? | 503
+nesquena__hermes-webui-330_inter | 0.0 | None | 28 | 0 | 1099597 963305 9192 | 0.037440275 | ? | 
+olofk__fusesoc-776_interface | 1.0 | None | 34 | 0 | 373421 275054 3107 | 0.02711965 | ? | 
+pyinfra-dev__pyinfra-1679_interf | 0.0 | None | 19 | 0 | 179015 125279 5945 | 0.017369524999999997 | ? | 
+sigma67__ytmusicapi-909_interfac | 0.0 | None | 59 | 1 | 4544760 3612285 14478 | 0.258598025 | ? | 503

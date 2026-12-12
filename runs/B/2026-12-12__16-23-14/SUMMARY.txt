@@ -1,0 +1,10 @@
+JOB runs/B/2026-12-12__16-23-14  trials=5
+task | reward | exception | calls | errors | input(all) cached output | cost_usd(ref) | nvm | last error
+copier-org__copier-2646 | 0.0 | None | 151 | 0 | 6251234 6050880 41179 | None | ? | 
+nesquena__hermes-webui-330_inter | 0.0 | None | 51 | 0 | 2693273 2580864 20396 | None | ? | 
+olofk__fusesoc-776_interface | 1.0 | None | 151 | 0 | 5809822 5624256 25687 | None | ? | 
+pyinfra-dev__pyinfra-1679_interf | 0.0 | None | 40 | 0 | 835004 770880 10800 | None | ? | 
+sigma67__ytmusicapi-909_interfac | 0.0 | None | 104 | 5 | 4396922 4232448 30172 | None | ? | 502 <html>
+<head><title>502 Bad Gateway</title></head>
+<body>
+<center><h1>502 Bad Gateway</h1></c

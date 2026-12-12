@@ -1,0 +1,53 @@
+Traceback (most recent call last):
+  File "/home/lenovo/.local/share/uv/tools/harbor/lib/python3.14/site-packages/harbor/trial/trial.py", line 614, in run
+    await self._prepare()
+  File "/home/lenovo/.local/share/uv/tools/harbor/lib/python3.14/site-packages/harbor/trial/trial.py", line 664, in _prepare
+    await self._setup_agent()
+  File "/home/lenovo/.local/share/uv/tools/harbor/lib/python3.14/site-packages/harbor/trial/trial.py", line 1931, in _setup_agent
+    await asyncio.wait_for(
+    ...<2 lines>...
+    )
+  File "/usr/lib/python3.14/asyncio/tasks.py", line 488, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "/home/lenovo/.local/share/uv/tools/harbor/lib/python3.14/site-packages/harbor/agents/installed/base.py", line 1196, in setup
+    await self.install(environment)
+  File "/home/lenovo/.local/share/uv/tools/harbor/lib/python3.14/site-packages/harbor/agents/installed/mini_swe_agent.py", line 749, in install
+    await self.exec_as_agent(
+    ...<25 lines>...
+    )
+  File "/home/lenovo/.local/share/uv/tools/harbor/lib/python3.14/site-packages/harbor/agents/installed/base.py", line 1126, in exec_as_agent
+    return await self._exec(
+           ^^^^^^^^^^^^^^^^^
+        environment, command, env=env, cwd=cwd, timeout_sec=timeout_sec
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/lenovo/.local/share/uv/tools/harbor/lib/python3.14/site-packages/harbor/agents/installed/base.py", line 1093, in _exec
+    raise self._classify_exec_error(command, result)
+harbor.agents.installed.base.NonZeroAgentExitCodeError: Command failed (exit 1): set -euo pipefail; if ! command -v uv >/dev/null 2>&1; then  curl -LsSf https://astral.sh/uv/install.sh | sh; fi && if ! grep -q 'export PATH="$HOME/.local/bin:$PATH"' "$HOME/.bashrc" 2>/dev/null; then  echo 'export PATH="$HOME/.local/bin:$PATH"' >> "$HOME/.bashrc"; fi && if [ -f "$HOME/.local/bin/env" ]; then source "$HOME/.local/bin/env"; fi && export PATH="$HOME/.local/bin:$PATH" && uv python install 3.12 && uv tool install --python 3.12 mini-swe-agent --with 'litellm[mcp]' --with orjson --with fastapi && mini-swe-agent --help
+stdout: Downloading cpython-3.12.11-linux-x86_64-gnu (download) (32.8MiB)
+ Downloading cpython-3.12.11-linux-x86_64-gnu (download)
+Installed Python 3.12.11 in 2m 19s
+ + cpython-3.12.11-linux-x86_64-gnu
+Resolved 95 packages in 51.65s
+Downloading aiohttp (1.8M ... [57 chars truncated] ... y (4.7MiB)
+Downloading pydantic-core (2.2MiB)
+Downloading pandas (11.5MiB)
+Downloading tokenizers (3.2MiB)
+Downloading numpy (15.0MiB)
+Downloading pygments (1.2MiB)
+Downloading hf-xet (4.2MiB)
+Downloading pyarrow (52.5MiB)
+Downloading openai (2.6MiB)
+Downloading litellm (53.9MiB)
+Downloading botocore (16.8MiB)
+  × Failed to download `frozenlist==1.8.0`
+  ├─▶ Failed to extract archive:
+  │   frozenlist-1.8.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl
+  ╰─▶ Failed to download distribution due to network timeout. Try increasing
+      UV_HTTP_TIMEOUT (current value: 30s).
+  help: `frozenlist` (v1.8.0) was included because `litellm` (v1.113.3)
+        depends on `aiohttp` (v3.14.5) which depends on `frozenlist`
+
+stderr: None

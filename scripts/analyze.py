@@ -119,6 +119,19 @@ def trial_record(config_dir, job_dir, trial_dir):
             if t:
                 prev_t = t
 
+    # Agents without Pi session files (configuration F, mini-swe-agent): use Harbor's own token counts,
+    # priced at the serving model's published price (F runs A's Google model).
+    if not sessions:
+        ag = r.get("agent_result") or {}
+        n_in, n_cache, n_out = (ag.get(k) or 0 for k in ("n_input_tokens", "n_cache_tokens", "n_output_tokens"))
+        if n_in or n_out:
+            p = PRICE_BY_PROVIDER.get("google")
+            fresh = max(n_in - n_cache, 0)
+            tok = {"input": fresh, "cacheRead": n_cache, "cacheWrite": 0, "output": n_out}
+            ref_cost = usd(fresh, p["input"]) + usd(n_cache, p["cache_read"]) + usd(n_out, p["output"])
+            opus = usd(fresh, REF["input"]) + usd(n_cache, REF["cache_read"]) + usd(n_out, REF["output"])
+            mix = {"google (Harbor token counts)": None}
+
     # pacing waits (seconds) to subtract from model latency, one per request record
     waits = [e.get("pace_wait_ms", 0) / 1000 for e in trace if e.get("kind") == "request"]
     lat_model = [max(l - w, 0) for l, w in zip(lat, waits)] if waits and len(waits) >= len(lat) else lat

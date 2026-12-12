@@ -1,0 +1,10 @@
+JOB runs/F/2026-12-12__15-15-42  trials=8
+task | reward | exception | calls | errors | input(all) cached output | cost_usd(ref) | nvm | last error
+con__nwb2bids-347_interface | 0.0 | None | 0 | 0 | 592472 471823 5930 | 0.05085282499999999 | ? | 
+delgan__loguru-1425 | None | AgentSetupTimeoutError | 0 | 0 | None None None | None | ? | 
+jmcgeheeiv__pyfakefs-1286 | None | AgentSetupTimeoutError | 0 | 0 | None None None | None | ? | 
+modelcontextprotocol__python-sdk | None | NonZeroAgentExitCodeError | 0 | 0 | None None None | None | ? | 
+narwhals-dev__narwhals-3478 | None | AgentSetupTimeoutError | 0 | 0 | None None None | None | ? | 
+opsmill__infrahub-8407 | 0.0 | None | 0 | 0 | 187760 99002 3729 | 0.03025805 | ? | 
+run-llama__llama_index-20748_int | None | AgentSetupTimeoutError | 0 | 0 | None None None | None | ? | 
+strands-agents__sdk-python-1719 | 0.0 | None | 0 | 0 | 996658 791392 8182 | 0.08337430000000003 | ? | 

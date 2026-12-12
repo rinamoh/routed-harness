@@ -1,3 +1,22 @@
-# CLAIMS
+# Claims
 
-To be written.
+Each claim, how confident I am, and where the evidence is. "Tables" = `results/tables.md` and `results/analysis.json` produced by `scripts/analyze.py` from `runs/`.
+
+| # | Claim | Confidence | Evidence |
+|---|---|---|---|
+| 1 | The plugin loads and routes inside Harbor's container on SWE-rebench tasks | High | first line of every D/E trace `agent/router/decisions.jsonl` (`router_loaded`); `runs/D/2026-12-12__08-14-09` (3 switches) |
+| 2 | A model change made with `pi.setModel()` at the end of a turn takes effect on the next call | High | `runs/D/2026-12-12__08-03-50`: decision after call 8 low→high, call 9 served by Google; every D/E `served` record compares decided and served tier |
+| 3 | Floors cannot be lowered by an engine or by text in the task | High (code), medium (live: 5 runs) | `router/decide.ts` applies floors after the engine; engines never receive the prompt (`router/engines.ts`); unit check "floor wins over engine advice"; injection v2: floor triggered 5/5, 0 decisions below it |
+| 4 | A renamed or missing policy key, no floors, a <3× price gap or a single company stops the router from starting | High | `router/policy.ts`; unit checks "renamed key refuses", "no floors refuses", "price gap under 3x refuses" |
+| 5 | On the tuning set, D solved the same tasks as A at **25% lower reference cost** ($0.3069 vs $0.4119; $0.1023 vs $0.1373 per passed task) | Medium on the number, **low** on generalising it (8 tasks, one run each) | Tables, tuning rows A and D |
+| 6 | On the tuning set, D was **not** cheaper than always using the cheap model B in any meaningful way ($0.1023 vs $0.1051 per passed task) | Medium | Tables, tuning rows B and D |
+| 7 | On held-out, D passed 2 of 5 against 1 of 5 for A and B; this difference is **not** distinguishable from chance | High (that it is not distinguishable) | Tables, held-out rows; paired CI [0.00, +0.60]; smallest detectable drop 89 points |
+| 8 | On held-out, D cost **more** in total than A (+23%), and less per passed task only because of the extra pass | High | Tables, held-out rows; ytmusicapi-909 D run $0.26 |
+| 9 | D's saving against A comes from running the opening turns on the cheap model, not from detecting hard moments | Medium | REPLAY.md: first step-up at exactly turn 8 by "no progress" in 8 of 9 D traces |
+| 10 | The stay/switch estimates are close for E (median error 7%) and biased low for D (28% under in total) | High | Tables, estimate check; KNOWN_GAPS.md "Estimates" |
+| 11 | Gemini's free tier counts cached tokens toward its 250K input-tokens/minute limit | Medium (inferred from one run's numbers, not documented) | `runs/2026-12-11__11-53-42`: 429 `GenerateContentInputTokensPerModelPerMinute` while uncached input over the whole run was 136,657 |
+| 12 | Switching from an NVIDIA model to Gemini 3.x breaks the request (HTTP 400) unless earlier function calls get a thought signature; Google's documented bypass fixes it | High | `runs/D/2026-12-12__08-03-50` call 9; `runs/D/2026-12-12__08-14-09` (29 calls with the bypass, task passed) |
+| 13 | Without a call ceiling, one free-tier run can consume tens of millions of tokens | High | `runs/B/2026-12-11__14-57-02`, strands-agents: 506 calls, 42.9M input tokens |
+| 14 | Configuration F (mini-swe-agent) gives no conclusion about leaving Pi | High | [FILL after F re-run: runs/F/…] |
+
+**Weakest claim:** 5 (the 25% saving). It rests on 8 tasks, one run each, and the held-out set reverses the sign on total cost.

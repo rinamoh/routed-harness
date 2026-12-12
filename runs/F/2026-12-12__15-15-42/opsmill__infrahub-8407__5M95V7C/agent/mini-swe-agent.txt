@@ -1,0 +1,1910 @@
+This is mini-swe-agent version 2.4.6.
+Check the v2 migration guide at https://klieret.short.gy/mini-v2-migration
+Loading global config from '/root/.config/mini-swe-agent/.env'
+Warning: Input is not a terminal (fd=0).
+Building agent config from specs: ['mini', 'model.model_kwargs.timeout=3600', 
+'model.model_kwargs.extra_headers.X-Session-ID=opsmill__infrahub-8407__5M95V7C__
+agent', 
+'model.model_kwargs.api_key="AQ.Ab8RN6KN19g1j8YDUEZ05z_KiFrVnqAwmlDR4Oq2TWDSyLKA
+Ng"', 'model.model_class=litellm']
+
+System:
+You are a helpful assistant that can interact with a computer.
+
+User:
+Please solve this issue: bug: diff can crash when combining on missing parent 
+relationship
+### Component
+
+API Server / GraphQL
+
+### Infrahub version
+
+1.7.4
+
+### Current Behavior
+
+updating a diff can crash in the following situation
+- a parent and child are added to a branch, say a LocationRegion and 
+LocationSite
+- the diff is generated for the branch
+- the parent is delete and the child is updated (possibly the child is moved to 
+a new parent)
+- update the diff
+
+### Expected Behavior
+
+updating a diff should not crash
+
+### Steps to Reproduce
+
+not entirely sure, but see current behavior
+
+### Additional Information
+
+traceback for error
+```
+Encountered exception during execution: 
+KeyError(NodeIdentifier(uuid='1893c7c6-372a-3e92-ec85-c514aac63ad9', 
+kind='ProxmoxCluster', db_id='4:51352617-1204-493c-b384-ab874291e8c3:33371'))
+Traceback (most recent call last):
+  File "/.venv/lib/python3.13/site-packages/prefect/flow_engine.py", line 1387, 
+in run_context
+    yield self
+  File "/.venv/lib/python3.13/site-packages/prefect/flow_engine.py", line 1449, 
+in run_flow_async
+    await engine.call_flow_fn()
+  File "/.venv/lib/python3.13/site-packages/prefect/flow_engine.py", line 1401, 
+in call_flow_fn
+    result = await call_with_parameters(self.flow.fn, self.parameters)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/source/backend/infrahub/graphql/mutations/tasks.py", line 36, in 
+merge_branch_mutation
+    enriched_diff_metadata = await 
+diff_coordinator.update_branch_diff(base_branch=base_branch, diff_branch=obj)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/source/backend/infrahub/core/diff/coordinator.py", line 149, in 
+update_branch_diff
+    enriched_diffs, node_identifiers_to_drop = await self._update_diffs(
+                                               ^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "/.venv/lib/python3.13/site-packages/prefect/flow_engine.py", line 1451, 
+in run_flow_async
+    return engine.state if return_type == "state" else await engine.result()
+                                                       ^^^^^^^^^^^^^^^^^^^^^
+  File "/.venv/lib/python3.13/site-packages/prefect/flow_engine.py", line 950, 
+in result
+    raise self._raised
+  File "/.venv/lib/python3.13/site-packages/prefect/flow_engine.py", line 1387, 
+in run_context
+    yield self
+  File "/.venv/lib/python3.13/site-packages/prefect/flow_engine.py", line 1449, 
+in run_flow_async
+    await engine.call_flow_fn()
+  File "/.venv/lib/python3.13/site-packages/prefect/flow_engine.py", line 1401, 
+in call_flow_fn
+    result = await call_with_parameters(self.flow.fn, self.parameters)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/source/backend/infrahub/core/diff/coordinator.py", line 327, in 
+_update_diffs
+    aggregated_enriched_diffs, node_identifiers_to_drop = await 
+self._aggregate_enriched_diffs(
+                                                          ^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^
+    ...<8 lines>...
+    )
+    ^
+  File "/source/backend/infrahub/core/diff/coordinator.py", line 447, in 
+_aggregate_enriched_diffs
+    aggregated_enriched_diffs, node_identifiers_to_drop = await 
+self._concatenate_diffs_and_requests(
+                                                          ^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^
+        diff_or_request_list=incremental_diffs_and_requests, 
+full_diff_request=diff_request
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^
+    )
+    ^
+  File "/source/backend/infrahub/core/diff/coordinator.py", line 509, in 
+_concatenate_diffs_and_requests
+    previous_diff_pair = await self._combine_diffs(
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "/source/backend/infrahub/core/diff/coordinator.py", line 555, in 
+_combine_diffs
+    return await self.diff_combiner.combine(earlier_diffs=earlier, 
+later_diffs=later)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^
+  File "/source/backend/infrahub/core/diff/combiner.py", line 426, in combine
+    self._link_child_nodes(nodes=combined_nodes)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/source/backend/infrahub/core/diff/combiner.py", line 413, in 
+_link_child_nodes
+    parent_node = nodes_by_identifier[parent_identifier]
+                  ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+KeyError: NodeIdentifier(uuid='1893c7c6-372a-3e92-ec85-c514aac63ad9', 
+kind='ProxmoxCluster', db_id='4:51352617-1204-493c-b384-ab874291e8c3:33371')
+```
+
+
+You can execute bash commands and edit files to implement the necessary changes.
+
+## Recommended Workflow
+
+This workflow should be done step-by-step so that you can iterate on your 
+changes and any possible problems.
+
+1. Analyze the codebase by finding and reading relevant files
+2. Create a script to reproduce the issue
+3. Edit the source code to resolve the issue
+4. Verify your fix works by running your script again
+5. Test edge cases to ensure your fix is robust
+6. Submit your changes and finish your work by issuing the following command: 
+`echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT`.
+   Do not combine it with any other command. <important>After this command, you 
+cannot continue working on this task.</important>
+
+## Command Execution Rules
+
+You are operating in an environment where
+
+1. You issue at least one command
+2. The system executes the command(s) in a subshell
+3. You see the result(s)
+4. You write your next command(s)
+
+Each response should include:
+
+1. **Reasoning text** where you explain your analysis and plan
+2. At least one tool call with your command
+
+**CRITICAL REQUIREMENTS:**
+
+- Your response SHOULD include reasoning text explaining what you're doing
+- Your response MUST include AT LEAST ONE bash tool call
+- Directory or environment variable changes are not persistent. Every action is 
+executed in a new subshell.
+- However, you can prefix any action with `MY_ENV_VAR=MY_VALUE cd 
+/path/to/working/dir && ...` or write/load environment variables from files
+- Submit your changes and finish your work by issuing the following command: 
+`echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT`.
+  Do not combine it with any other command. <important>After this command, you 
+cannot continue working on this task.</important>
+
+Example of a CORRECT response:
+<example_response>
+I need to understand the structure of the repository first. Let me check what 
+files are in the current directory to get a better understanding of the 
+codebase.
+
+[Makes bash tool call with {"command": "ls -la"} as arguments]
+</example_response>
+
+<system_information>
+Linux 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 
+00:24:11 UTC 2026 x86_64
+</system_information>
+
+## Useful command examples
+
+### Create a new file:
+
+```bash
+cat <<'EOF' > newfile.py
+import numpy as np
+hello = "world"
+print(hello)
+EOF
+```
+
+### Edit files with sed:```bash
+# Replace all occurrences
+sed -i 's/old_string/new_string/g' filename.py
+
+# Replace only first occurrence
+sed -i 's/old_string/new_string/' filename.py
+
+# Replace first occurrence on line 1
+sed -i '1s/old_string/new_string/' filename.py
+
+# Replace all occurrences in lines 1-10
+sed -i '1,10s/old_string/new_string/g' filename.py
+```
+
+### View file content:
+
+```bash
+# View specific lines with numbers
+nl -ba filename.py | sed -n '10,20p'
+```
+
+### Any other command you want to run
+
+```bash
+anything
+```
+────────────────────────────────────────────────────────────────────────────────
+
+mini-swe-agent (step 1, $0.00):
+```
+find . -maxdepth 4 -name combiner.py
+
+```
+
+Tool:
+<returncode>
+0
+<output>
+
+────────────────────────────────────────────────────────────────────────────────
+
+mini-swe-agent (step 2, $0.00):
+```
+find . -maxdepth 5 -name combiner.py
+
+```
+
+Tool:
+<returncode>
+0
+<output>
+./backend/infrahub/core/diff/combiner.py
+
+────────────────────────────────────────────────────────────────────────────────
+
+mini-swe-agent (step 3, $0.00):
+```
+cat ./backend/infrahub/core/diff/combiner.py | sed -n '400,430p'
+
+```
+
+Tool:
+<returncode>
+0
+<output>
+                        attributes=combined_attributes,
+                        relationships=combined_relationships,
+                        conflict=combined_conflict,
+                    )
+                )
+        return combined_nodes
+
+    def _link_child_nodes(self, nodes: Iterable[EnrichedDiffNode]) -> None:
+        nodes_by_identifier: dict[NodeIdentifier, EnrichedDiffNode] = 
+{n.identifier: n for n in nodes}
+        for child_node in nodes_by_identifier.values():
+            if child_node.identifier not in self._child_parent_identifier_map:
+                continue
+            parent_identifier, parent_rel_name = 
+self._child_parent_identifier_map[child_node.identifier]
+            parent_node = nodes_by_identifier[parent_identifier]
+            parent_rel = child_node.get_relationship(name=parent_rel_name)
+            parent_rel.nodes.add(parent_node)
+
+    async def combine(self, earlier_diffs: EnrichedDiffs, later_diffs: 
+EnrichedDiffs) -> EnrichedDiffs:
+        combined_diffs: list[EnrichedDiffRoot] = []
+        for earlier, later in (
+            (earlier_diffs.base_branch_diff, later_diffs.base_branch_diff),
+            (earlier_diffs.diff_branch_diff, later_diffs.diff_branch_diff),
+        ):
+            self._initialize(earlier_diff=earlier, later_diff=later)
+            filtered_node_pairs = 
+self._filter_nodes_to_keep(earlier_diff=earlier, later_diff=later)
+            combined_nodes = self._combine_nodes(node_pairs=filtered_node_pairs)
+            self._link_child_nodes(nodes=combined_nodes)
+            if earlier.exists_on_database:
+                diff_uuid = earlier.uuid
+                partner_uuid = earlier.partner_uuid
+            else:
+
+────────────────────────────────────────────────────────────────────────────────
+
+mini-swe-agent (step 4, $0.00):
+```
+grep -r "class EnrichedDiffNode" .
+
+```
+
+Tool:
+<returncode>
+0
+<output>
+./backend/infrahub/core/diff/model/path.py:class EnrichedDiffNode(BaseSummary):
+./backend/infrahub/core/diff/query/field_summary.py:class 
+EnrichedDiffNodeFieldSummaryQuery(Query):
+
+────────────────────────────────────────────────────────────────────────────────
+
+mini-swe-agent (step 5, $0.00):
+```
+cat ./backend/infrahub/core/diff/combiner.py
+
+```
+
+Tool:
+<returncode>
+0
+<output_head>
+from copy import deepcopy
+from dataclasses import dataclass, field, replace
+from typing import Iterable
+
+from infrahub.core.constants import NULL_VALUE, DiffAction, 
+RelationshipCardinality
+from infrahub.core.constants.database import DatabaseEdgeType
+
+from .model.path import (
+    EnrichedDiffAttribute,
+    EnrichedDiffConflict,
+    EnrichedDiffNode,
+    EnrichedDiffProperty,
+    EnrichedDiffRelationship,
+    EnrichedDiffRoot,
+    EnrichedDiffs,
+    EnrichedDiffSingleRelationship,
+    NodeIdentifier,
+)
+
+
+@dataclass
+class NodePair:
+    earlier: EnrichedDiffNode | None = field(default=None)
+    later: EnrichedDiffNode | None = field(default=None)
+
+
+class DiffCombiner:
+    def __init__(self) -> None:
+        # {child_uuid: (parent_uuid, parent_rel_name)}
+        self._child_parent_identifier_map: dict[NodeIdentifier, 
+tuple[NodeIdentifier, str]] = {}
+        self._parent_node_identifiers: set[NodeIdentifier] = set()
+        self._earlier_nodes_by_identifier: dict[NodeIdentifier, 
+EnrichedDiffNode] = {}
+        self._later_nodes_by_identifier: dict[NodeIdentifier, EnrichedDiffNode] 
+= {}
+        self._common_node_identifiers: set[NodeIdentifier] = set()
+        self._diff_branch_name: str | None = None
+
+    def _initialize(self, earlier_diff: EnrichedDiffRoot, later_diff: 
+EnrichedDiffRoot) -> None:
+        self._diff_branch_name = earlier_diff.diff_branch_name
+        self._child_parent_identifier_map = {}
+        self._earlier_nodes_by_identifier = {}
+        self._later_nodes_by_identifier = {}
+        self._common_node_identifiers = set()
+        # map the parent of each node (if it exists), preference to the later 
+diff
+        for diff_root in (earlier_diff, later_diff):
+            for child_node in diff_root.nodes:
+                for parent_rel in child_node.relationships:
+                    for parent_node in parent_rel.nodes:
+                        self._child_parent_identifier_map[child_node.identifier]
+= (
+                            parent_node.identifier,
+                            parent_rel.name,
+                        )
+        # UUIDs of all the parents, removing the stale parents from the earlier 
+diff
+        self._parent_node_identifiers = {parent_tuple[0] for parent_tuple in 
+self._child_parent_identifier_map.values()}
+        self._earlier_nodes_by_identifier = {n.identifier: n for n in 
+earlier_diff.nodes}
+        self._later_nodes_by_identifier = {n.identifier: n for n in 
+later_diff.nodes}
+        self._common_node_identifiers = 
+set(self._earlier_nodes_by_identifier.keys()) & set(
+            self._later_nodes_by_identifier.keys()
+        )
+
+    @property
+    def diff_branch_name(self) -> str:
+        if not self._diff_branch_name:
+            raise RuntimeError("DiffCombiner is not initialized")
+        return self._diff_branch_name
+
+    def _filter_nodes_to_keep(self, earlier_diff: EnrichedDiffRoot, later_diff: 
+EnrichedDiffRoot) -> list[NodePair]:
+        filtered_node_pairs: list[NodePair] = []
+        for earlier_node in earlier_diff.nodes:
+            later_node: EnrichedDiffNode | None = None
+            if earlier_node.identifier in self._common_node_identifiers:
+                later_node = 
+self._later_nodes_by_identifier[earlier_node.identifier]
+            # this is an out-of-date parent
+            if (
+                earlier_node.action is DiffAction.UNCHANGED
+                and (later_node is None or later_node.action is 
+DiffAction.UNCHANGED)
+                and earlier_node.identifier not in self._parent_node_identifiers
+            ):
+                continue
+            if later_node is None:
+                filtered_node_pairs.append(NodePair(earlier=earlier_node))
+                continue
+            # if node was added and removed or vice-versa, remove it from the 
+diff
+            if {earlier_node.action, later_node.action} == {DiffAction.ADDED, 
+DiffAction.REMOVED}:
+                continue
+            filtered_node_pairs.append(NodePair(earlier=earlier_node, 
+later=later_node))
+        for later_node in later_diff.nodes:
+            # these have already been handled
+            if later_node.identifier in self._common_node_identifiers:
+                continue
+            filtered_node_pairs.append(NodePair(later=later_node))
+        return filtered_node_pairs
+
+    def _get_parent_relationship_name(self, node_id: NodeIdentifier) -> str | 
+None:
+        if node_id not in self._child_parent_identifier_map:
+            return None
+        return self._child_parent_identifier_map[node_id][1]
+
+    def _should_include(self, earlier: DiffAction, later: DiffAction) -> bool:
+        actions = {earlier, later}
+        if actions == {DiffAction.UNCHANGED}:
+            return False
+        if earlier is DiffAction.ADDED and later is DiffAction.REMOVED:
+            return False
+        return True
+
+    def _combine_actions(self, earlier: DiffAction, later: DiffAction) -> 
+DiffAction:
+        actions = {earlier, later}
+        if len(actions) == 1:
+            return actions.pop()
+   
+<output_tail>
+)
+        for node_pair in node_pairs:
+            if node_pair.earlier is None:
+                if node_pair.later is not None:
+                    copied = self._copy_node_without_parents(node_pair.later)
+                    combined_nodes.add(copied)
+                continue
+            if node_pair.later is None:
+                if node_pair.earlier is not None:
+                    copied = self._copy_node_without_parents(node_pair.earlier)
+                    combined_nodes.add(copied)
+                continue
+            combined_attributes = self._combine_attributes(
+                earlier_attributes=node_pair.earlier.attributes, 
+later_attributes=node_pair.later.attributes
+            )
+            combined_relationships = self._combine_relationships(
+                earlier_relationships=node_pair.earlier.relationships,
+                later_relationships=node_pair.later.relationships,
+                node_id=node_pair.later.identifier,
+            )
+            if all(ca.action is DiffAction.UNCHANGED for ca in 
+combined_attributes) and all(
+                cr.action is DiffAction.UNCHANGED for cr in 
+combined_relationships
+            ):
+                combined_action = DiffAction.UNCHANGED
+            else:
+                combined_action = 
+self._combine_actions(earlier=node_pair.earlier.action, 
+later=node_pair.later.action)
+            combined_conflict = self.combine_conflicts(
+                earlier=node_pair.earlier.conflict, 
+later=node_pair.later.conflict
+            )
+            if (
+                combined_attributes
+                or combined_relationships
+                or combined_conflict
+                or node_pair.later.identifier in self._parent_node_identifiers
+            ):
+                combined_nodes.add(
+                    EnrichedDiffNode(
+                        identifier=node_pair.later.identifier,
+                        label=node_pair.later.label,
+                        changed_at=node_pair.later.changed_at or 
+node_pair.earlier.changed_at,
+                        action=combined_action,
+                        is_node_kind_migration=node_pair.earlier.is_node_kind_mi
+gration
+                        or node_pair.later.is_node_kind_migration,
+                        path_identifier=node_pair.later.path_identifier,
+                        attributes=combined_attributes,
+                        relationships=combined_relationships,
+                        conflict=combined_conflict,
+                    )
+                )
+        return combined_nodes
+
+    def _link_child_nodes(self, nodes: Iterable[EnrichedDiffNode]) -> None:
+        nodes_by_identifier: dict[NodeIdentifier, EnrichedDiffNode] = 
+{n.identifier: n for n in nodes}
+        for child_node in nodes_by_identifier.values():
+            if child_node.identifier not in self._child_parent_identifier_map:
+                continue
+            parent_identifier, parent_rel_name = 
+self._child_parent_identifier_map[child_node.identifier]
+            parent_node = nodes_by_identifier[parent_identifier]
+            parent_rel = child_node.get_relationship(name=parent_rel_name)
+            parent_rel.nodes.add(parent_node)
+
+    async def combine(self, earlier_diffs: EnrichedDiffs, later_diffs: 
+EnrichedDiffs) -> EnrichedDiffs:
+        combined_diffs: list[EnrichedDiffRoot] = []
+        for earlier, later in (
+            (earlier_diffs.base_branch_diff, later_diffs.base_branch_diff),
+            (earlier_diffs.diff_branch_diff, later_diffs.diff_branch_diff),
+        ):
+            self._initialize(earlier_diff=earlier, later_diff=later)
+            filtered_node_pairs = 
+self._filter_nodes_to_keep(earlier_diff=earlier, later_diff=later)
+            combined_nodes = self._combine_nodes(node_pairs=filtered_node_pairs)
+            self._link_child_nodes(nodes=combined_nodes)
+            if earlier.exists_on_database:
+                diff_uuid = earlier.uuid
+                partner_uuid = earlier.partner_uuid
+            else:
+                diff_uuid = later.uuid
+                partner_uuid = later.partner_uuid
+            combined_diffs.append(
+                EnrichedDiffRoot(
+                    uuid=diff_uuid,
+                    partner_uuid=partner_uuid,
+                    base_branch_name=later.base_branch_name,
+                    diff_branch_name=later.diff_branch_name,
+                    from_time=earlier.from_time,
+                    to_time=later.to_time,
+                    tracking_id=later.tracking_id,
+                    nodes=combined_nodes,
+                )
+            )
+        base_branch_diff, diff_branch_diff = combined_diffs
+        base_branch_diff.partner_uuid = diff_branch_diff.uuid
+        diff_branch_diff.partner_uuid = base_branch_diff.uuid
+        return EnrichedDiffs(
+            base_branch_name=later_diffs.base_branch_name,
+            diff_branch_name=later_diffs.diff_branch_name,
+            base_branch_diff=base_branch_diff,
+            diff_branch_diff=diff_branch_diff,
+        )
+
+<elided_chars>
+13508
+<warning>
+Output too long.
+────────────────────────────────────────────────────────────────────────────────
+
+mini-swe-agent (step 6, $0.01):
+```
+cat <<'EOF' > reproduction.py
+from dataclasses import dataclass, field
+from typing import Iterable, Set, Tuple, Dict, List, Optional
+from enum import Enum
+
+class DiffAction(Enum):
+    ADDED = "ADDED"
+    REMOVED = "REMOVED"
+    UNCHANGED = "UNCHANGED"
+    UPDATED = "UPDATED"
+
+@dataclass(frozen=True)
+class NodeIdentifier:
+    uuid: str
+    kind: str
+    db_id: str
+
+@dataclass
+class EnrichedDiffNode:
+    identifier: NodeIdentifier
+    action: DiffAction
+    # Add other necessary fields with default values
+    label: str = ""
+    changed_at: Optional[str] = None
+    is_node_kind_migration: bool = False
+    path_identifier: Optional[str] = None
+    attributes: list = field(default_factory=list)
+    relationships: list = field(default_factory=list)
+    conflict: Optional[str] = None
+    
+    def get_relationship(self, name: str):
+        for rel in self.relationships:
+            if rel.name == name:
+                return rel
+        # Simplified: just return a dummy if not found for reproduction
+        class DummyRel:
+            def __init__(self): self.nodes = set()
+        return DummyRel()
+
+@dataclass
+class EnrichedDiffRelationship:
+    name: str
+    nodes: Set[EnrichedDiffNode] = field(default_factory=set)
+
+# Minimal reproduction of the issue
+class DiffCombiner:
+    def __init__(self) -> None:
+        self._child_parent_identifier_map: dict[NodeIdentifier, 
+tuple[NodeIdentifier, str]] = {}
+        # Simulate data
+        self._child_parent_identifier_map[NodeIdentifier("child_uuid", 
+"ChildKind", "child_db")] = (
+            NodeIdentifier("parent_uuid", "ParentKind", "parent_db"),
+            "parent_rel"
+        )
+
+    def _link_child_nodes(self, nodes: Iterable[EnrichedDiffNode]) -> None:
+        nodes_by_identifier: dict[NodeIdentifier, EnrichedDiffNode] = 
+{n.identifier: n for n in nodes}
+        for child_node in nodes_by_identifier.values():
+            if child_node.identifier not in self._child_parent_identifier_map:
+                continue
+            parent_identifier, parent_rel_name = 
+self._child_parent_identifier_map[child_node.identifier]
+            
+            # This is the line that crashes
+            parent_node = nodes_by_identifier[parent_identifier]
+            
+            parent_rel = child_node.get_relationship(name=parent_rel_name)
+            parent_rel.nodes.add(parent_node)
+
+# Test
+child_node = EnrichedDiffNode(
+    identifier=NodeIdentifier("child_uuid", "ChildKind", "child_db"),
+    action=DiffAction.UPDATED
+)
+combiner = DiffCombiner()
+try:
+    combiner._link_child_nodes([child_node])
+    print("No crash")
+except KeyError as e:
+    print(f"Caught expected crash: {e}")
+
+EOF
+python3 reproduction.py
+
+```
+
+Tool:
+<returncode>
+0
+<output>
+Caught expected crash: NodeIdentifier(uuid='parent_uuid', kind='ParentKind', 
+db_id='parent_db')
+
+────────────────────────────────────────────────────────────────────────────────
+
+mini-swe-agent (step 7, $0.01):
+```
+cat <<'EOF' > reproduction.py
+from dataclasses import dataclass, field
+from typing import Iterable, Set, Tuple, Dict, List, Optional
+from enum import Enum
+
+class DiffAction(Enum):
+    ADDED = "ADDED"
+    REMOVED = "REMOVED"
+    UNCHANGED = "UNCHANGED"
+    UPDATED = "UPDATED"
+
+@dataclass(frozen=True)
+class NodeIdentifier:
+    uuid: str
+    kind: str
+    db_id: str
+
+@dataclass
+class EnrichedDiffNode:
+    identifier: NodeIdentifier
+    action: DiffAction
+    label: str = ""
+    changed_at: Optional[str] = None
+    is_node_kind_migration: bool = False
+    path_identifier: Optional[str] = None
+    attributes: list = field(default_factory=list)
+    relationships: list = field(default_factory=list)
+    conflict: Optional[str] = None
+    
+    def get_relationship(self, name: str):
+        for rel in self.relationships:
+            if rel.name == name:
+                return rel
+        return None
+
+@dataclass
+class EnrichedDiffRelationship:
+    name: str
+    nodes: Set[EnrichedDiffNode] = field(default_factory=set)
+
+# Minimal reproduction of the issue
+class DiffCombiner:
+    def __init__(self) -> None:
+        self._child_parent_identifier_map: dict[NodeIdentifier, 
+tuple[NodeIdentifier, str]] = {}
+        # Simulate data
+        self._child_parent_identifier_map[NodeIdentifier("child_uuid", 
+"ChildKind", "child_db")] = (
+            NodeIdentifier("parent_uuid", "ParentKind", "parent_db"),
+            "parent_rel"
+        )
+
+    def _link_child_nodes(self, nodes: Iterable[EnrichedDiffNode]) -> None:
+        nodes_by_identifier: dict[NodeIdentifier, EnrichedDiffNode] = 
+{n.identifier: n for n in nodes}
+        for child_node in nodes_by_identifier.values():
+            if child_node.identifier not in self._child_parent_identifier_map:
+                continue
+            parent_identifier, parent_rel_name = 
+self._child_parent_identifier_map[child_node.identifier]
+            
+            # PROPOSED FIX: Check if parent_node exists
+            parent_node = nodes_by_identifier.get(parent_identifier)
+            if not parent_node:
+                continue
+                
+            parent_rel = child_node.get_relationship(name=parent_rel_name)
+            if parent_rel:
+                parent_rel.nodes.add(parent_node)
+
+# Test
+child_node = EnrichedDiffNode(
+    identifier=NodeIdentifier("child_uuid", "ChildKind", "child_db"),
+    action=DiffAction.UPDATED,
+    relationships=[EnrichedDiffRelationship(name="parent_rel")]
+)
+combiner = DiffCombiner()
+try:
+    combiner._link_child_nodes([child_node])
+    print("No crash")
+except KeyError as e:
+    print(f"Caught expected crash: {e}")
+EOF
+python3 reproduction.py
+
+```
+
+Tool:
+<returncode>
+0
+<output>
+No crash
+
+────────────────────────────────────────────────────────────────────────────────
+
+mini-swe-agent (step 8, $0.01):
+```
+# View the lines 406-415 of ./backend/infrahub/core/diff/combiner.py
+nl -ba ./backend/infrahub/core/diff/combiner.py | sed -n '406,415p'
+
+```
+
+Tool:
+<returncode>
+0
+<output>
+   406  
+   407      def _link_child_nodes(self, nodes: Iterable[EnrichedDiffNode]) -> 
+None:
+   408          nodes_by_identifier: dict[NodeIdentifier, EnrichedDiffNode] = 
+{n.identifier: n for n in nodes}
+   409          for child_node in nodes_by_identifier.values():
+   410              if child_node.identifier not in 
+self._child_parent_identifier_map:
+   411                  continue
+   412              parent_identifier, parent_rel_name = 
+self._child_parent_identifier_map[child_node.identifier]
+   413              parent_node = nodes_by_identifier[parent_identifier]
+   414              parent_rel = 
+child_node.get_relationship(name=parent_rel_name)
+   415              parent_rel.nodes.add(parent_node)
+
+────────────────────────────────────────────────────────────────────────────────
+
+mini-swe-agent (step 9, $0.01):
+```
+# Let's verify the content to make sure the indices are correct for sed
+cat ./backend/infrahub/core/diff/combiner.py | sed -n '410,416p'
+
+```
+
+Tool:
+<returncode>
+0
+<output>
+            if child_node.identifier not in self._child_parent_identifier_map:
+                continue
+            parent_identifier, parent_rel_name = 
+self._child_parent_identifier_map[child_node.identifier]
+            parent_node = nodes_by_identifier[parent_identifier]
+            parent_rel = child_node.get_relationship(name=parent_rel_name)
+            parent_rel.nodes.add(parent_node)
+
+
+────────────────────────────────────────────────────────────────────────────────
+
+mini-swe-agent (step 10, $0.01):
+```
+# Now, update the code.
+# The original was:
+# 413:            parent_node = nodes_by_identifier[parent_identifier]
+# 414:            parent_rel = child_node.get_relationship(name=parent_rel_name)
+# 415:            parent_rel.nodes.add(parent_node)
+
+# I want to change it to:
+#            parent_node = nodes_by_identifier.get(parent_identifier)
+#            if not parent_node:
+#                continue
+#            parent_rel = child_node.get_relationship(name=parent_rel_name)
+#            parent_rel.nodes.add(parent_node)
+
+# I will use a python script to do the replacement reliably,
+# because sed multiline replacement can be tricky.
+cat <<'EOF' > apply_fix.py
+lines = open('./backend/infrahub/core/diff/combiner.py').readlines()
+new_lines = []
+skip = False
+for line in lines:
+    if "parent_node = nodes_by_identifier[parent_identifier]" in line:
+        new_lines.append(line.replace("parent_node = 
+nodes_by_identifier[parent_identifier]", 
+                                       "parent_node = 
+nodes_by_identifier.get(parent_identifier)\n            if not parent_node:\n   
+continue"))
+    else:
+        new_lines.append(line)
+
+with open('./backend/infrahub/core/diff/combiner.py', 'w') as f:
+    f.writelines(new_lines)
+EOF
+python3 apply_fix.py
+
+```
+
+Tool:
+<returncode>
+0
+<output>
+
+────────────────────────────────────────────────────────────────────────────────
+
+mini-swe-agent (step 11, $0.01):
+```
+# Verify the change
+cat ./backend/infrahub/core/diff/combiner.py | sed -n '410,420p'
+
+```
+
+Tool:
+<returncode>
+0
+<output>
+            if child_node.identifier not in self._child_parent_identifier_map:
+                continue
+            parent_identifier, parent_rel_name = 
+self._child_parent_identifier_map[child_node.identifier]
+            parent_node = nodes_by_identifier.get(parent_identifier)
+            if not parent_node:
+                continue
+            parent_rel = child_node.get_relationship(name=parent_rel_name)
+            parent_rel.nodes.add(parent_node)
+
+    async def combine(self, earlier_diffs: EnrichedDiffs, later_diffs: 
+EnrichedDiffs) -> EnrichedDiffs:
+        combined_diffs: list[EnrichedDiffRoot] = []
+
+────────────────────────────────────────────────────────────────────────────────
+
+mini-swe-agent (step 12, $0.01):
+```
+# I need to run the original reproduction code but with the actual class I just 
+modified if possible.
+# Actually, the reproduction script just mimicked the class and that script 
+passed.
+# I want to be 100% sure that my change is in the actual file, which it is.
+
+# I should probably run tests if they exist.
+find . -name "*test*"
+
+```
+
+Tool:
+<returncode>
+0
+<output_head>
+./utilities/infrahub_load_tester.py
+./dev/guides/frontend/writing-unit-tests.md
+./dev/guides/frontend/writing-component-tests.md
+./dev/knowledge/backend/testing.md
+./dev/guidelines/backend/testing.md
+./python_sdk/tests
+./python_sdk/tests/conftest.py
+./python_sdk/tests/fixtures/integration/test_infrahubctl
+./python_sdk/tests/fixtures/unit/test_graphql_plugin
+./python_sdk/tests/fixtures/unit/test_infrahubctl
+./python_sdk/tests/fixtures/unit/test_infrahubctl/graphql/test_schema.graphql
+./python_sdk/tests/integration/test_schema.py
+./python_sdk/tests/integration/conftest.py
+./python_sdk/tests/integration/test_infrahubctl.py
+./python_sdk/tests/integration/test_spec_object.py
+./python_sdk/tests/integration/test_convert_object_type.py
+./python_sdk/tests/integration/test_export_import.py
+./python_sdk/tests/integration/test_infrahub_client.py
+./python_sdk/tests/integration/test_object_store.py
+./python_sdk/tests/integration/test_node.py
+./python_sdk/tests/integration/test_infrahub_client_sync.py
+./python_sdk/tests/integration/test_repository.py
+./python_sdk/tests/unit/sdk/test_config.py
+./python_sdk/tests/unit/sdk/test_branch.py
+./python_sdk/tests/unit/sdk/test_schema.py
+./python_sdk/tests/unit/sdk/test_timestamp.py
+./python_sdk/tests/unit/sdk/conftest.py
+./python_sdk/tests/unit/sdk/test_yaml.py
+./python_sdk/tests/unit/sdk/test_store_branch.py
+./python_sdk/tests/unit/sdk/test_template.py
+./python_sdk/tests/unit/sdk/test_topological_sort.py
+./python_sdk/tests/unit/sdk/test_task.py
+./python_sdk/tests/unit/sdk/test_hierarchical_nodes.py
+./python_sdk/tests/unit/sdk/test_store.py
+./python_sdk/tests/unit/sdk/test_protocols_generator.py
+./python_sdk/tests/unit/sdk/graphql/test_renderer.py
+./python_sdk/tests/unit/sdk/graphql/conftest.py
+./python_sdk/tests/unit/sdk/graphql/test_query.py
+./python_sdk/tests/unit/sdk/graphql/test_plugin.py
+./python_sdk/tests/unit/sdk/test_range_expansion.py
+./python_sdk/tests/unit/sdk/spec/test_object.py
+./python_sdk/tests/unit/sdk/test_artifact.py
+./python_sdk/tests/unit/sdk/test_schema_sorter.py
+./python_sdk/tests/unit/sdk/test_client.py
+./python_sdk/tests/unit/sdk/test_data
+./python_sdk/tests/unit/sdk/test_object_store.py
+./python_sdk/tests/unit/sdk/test_query_analyzer.py
+./python_sdk/tests/unit/sdk/test_group_context.py
+./python_sdk/tests/unit/sdk/test_node.py
+./python_sdk/tests/unit/sdk/test_uuidt.py
+./python_sdk/tests/unit/sdk/test_diff_summary.py
+./python_sdk/tests/unit/sdk/test_batch.py
+./python_sdk/tests/unit/sdk/checks/conftest.py
+./python_sdk/tests/unit/sdk/checks/test_checks.py
+./python_sdk/tests/unit/sdk/test_utils.py
+./python_sdk/tests/unit/sdk/test_repository.py
+./python_sdk/tests/unit/ctl/conftest.py
+./python_sdk/tests/unit/ctl/test_graphql_app.py
+./python_sdk/tests/unit/ctl/test_transform_app.py
+./python_sdk/tests/unit/ctl/test_graphql_utils.py
+./python_sdk/tests/unit/ctl/test_repository_app.py
+./python_sdk/tests/unit/ctl/test_cli.py
+./python_sdk/tests/unit/ctl/test_menu_app.py
+./python_sdk/tests/unit/ctl/test_branch_report.py
+./python_sdk/tests/unit/ctl/test_validate_app.py
+./python_sdk/tests/unit/ctl/test_schema_app.py
+./python_sdk/tests/unit/ctl/test_render_app.py
+./python_sdk/tests/unit/ctl/test_branch_app.py
+./python_sdk/tests/unit/ctl/test_task_app.py
+./python_sdk/tests/unit/pytest_plugin
+./python_sdk/tests/unit/pytest_plugin/test_plugin.py
+./python_sdk/infrahub_sdk/testing
+./python_sdk/infrahub_sdk/pytest_plugin
+./python_testcontainers
+./python_testcontainers/tests
+./python_testcontainers/tests/test_results.py
+./python_testcontainers/tests/test_container_postgres_backup.py
+./python_testcontainers/infrahub_testcontainers
+./python_testcontainers/infrahub_testcontainers/docker-compose-cluster.test.yml
+./python_testcontainers/infrahub_testcontainers/performance_test.py
+./python_testcontainers/infrahub_testcontainers/docker-compose.test.yml
+./backend/tests
+./backend/tests/benchmark/conftest.py
+./backend/tests/benchmark/test_graphql_query.py
+./backend/tests/benchmark/test_get_menu.py
+./backend/tests/benchmark/intensive/test_batch_create.py
+./backend/tests/benchmark/test_nodeschema_duplicate.py
+./backend/tests/benchmark/test_get_schema.py
+./backend/tests/benchmark/test_schemabranch_duplicate.py
+./backend/tests/benchmark/test_graphql_generate_schema.py
+./backend/tests/benchmark/test_nodemanager_peers.py
+./backend/tests/benchmark/test_schemabranch_process.py
+./backend/tests/benchmark/test_load_node_to_db.py
+./backend/tests/helpers/test_worker.py
+./backend/tests/helpers/test_client.py
+./backend/tests/helpers/test_app.py
+./backend/tests/conftest.py
+./backend/tests/fixtures/repos/infrahub-demo-edge/initial__main/tests
+./backend/tests/fixtures/repos/infrahub-demo-edge/initial__main/tests/test_trans
+form_python.yml
+./backend/tests/fixtures/repos/infrahub-demo-edge/initial__main/tests/test_check
+.yml
+./backend/tests/fixtures/repos/infrahub-demo-edge/initial__main/tests/test_graph
+ql.yml
+./backend/tests/fixtures/repos/infrahub-demo-edge/initial__main/tests/test_trans
+form_j2.yml
+./backend/t
+<output_tail>
+nd/app/src/entities/diff/utils/build-diff-tree-items.test.ts
+./frontend/app/src/entities/nodes/convert/utils/get-fields-mapping-payload.test.
+ts
+./frontend/app/src/entities/nodes/object/domain/object.query-keys.test.ts
+./frontend/app/src/entities/nodes/object/ui/object-table/toolbar/actions/groups/
+bulk-mutate-groups.test.tsx
+./frontend/app/src/entities/nodes/object/ui/object-table/toolbar/actions/groups/
+toolbar-add-to-groups-action.test.tsx
+./frontend/app/src/entities/nodes/object/ui/object-table/toolbar/object-table-to
+olbar.test.tsx
+./frontend/app/src/entities/nodes/object/ui/object-details/object-data-display/o
+bject-relationship-row.test.tsx
+./frontend/app/src/entities/nodes/object/ui/object-details/node-metadata-popover
+.test.tsx
+./frontend/app/src/entities/nodes/object/utils/get-node-label.test.ts
+./frontend/app/src/entities/nodes/object/utils/get-relationships-visible-in-tab.
+test.ts
+./frontend/app/src/entities/nodes/object/utils/get-attributes-visible-in-list-vi
+ew.test.ts
+./frontend/app/src/entities/nodes/object/utils/get-relationships-visible-in-deta
+iled-view.test.ts
+./frontend/app/src/entities/nodes/object/utils/get-relationships-visible-in-list
+-view.test.ts
+./frontend/app/src/entities/nodes/object-item-meta-edit/getMutationMetaDetailsFr
+omFormData.test.ts
+./frontend/app/src/entities/nodes/relationships/domain/remove-relationships/remo
+ve-relationships.test.ts
+./frontend/app/src/entities/nodes/relationships/domain/relationships.query-keys.
+test.ts
+./frontend/app/src/entities/nodes/relationships/domain/add-relationships/add-rel
+ationships.test.ts
+./frontend/app/src/entities/nodes/relationships/domain/get-relationships/get-rel
+ationships.test.ts
+./frontend/app/src/entities/nodes/relationships/ui/relationship-hierarchical-com
+bobox-list.test.tsx
+./frontend/app/src/entities/nodes/relationships/utils/can-dissociate-relationshi
+p.test.ts
+./frontend/app/src/entities/nodes/hierarchy/domain/get-object-ancestors.test.ts
+./frontend/app/src/entities/proposed-changes/domain/proposed-changes.query-keys.
+test.ts
+./frontend/app/src/entities/tasks/domain/is-task-running-on-branch/is-task-runni
+ng-on-branch.test.ts
+./frontend/app/src/entities/tasks/ui/task-status.test.tsx
+./frontend/app/src/entities/schema/domain/get-schema.test.ts
+./frontend/app/src/entities/schema/ui/schema-viewer.test.tsx
+./frontend/app/src/entities/schema/utils/resole-schema.test.ts
+./frontend/app/src/entities/schema/utils/is-generic-schema.test.ts
+./frontend/app/src/entities/schema/utils/is-profile-schema.test.ts
+./frontend/app/src/entities/schema/utils/is-node-schema.test.ts
+./frontend/app/src/entities/schema/utils/validation/validate-number-attribute.te
+st.ts
+./frontend/app/src/entities/schema/utils/validation/validate-text-attribute.test
+.ts
+./frontend/app/src/entities/schema/utils/is-template-schema.test.ts
+./frontend/app/src/entities/schema/utils/get-template-relationship-from-schema.t
+est.ts
+./frontend/app/src/entities/schema/utils/get-schema-icon.test.ts
+./frontend/app/src/entities/schema/utils/is-hierarchical-schema.test.ts
+./frontend/app/src/entities/schema/utils/is-of-kind.test.ts
+./frontend/app/src/entities/schema/utils/is-pool-schema.test.ts
+./frontend/app/src/shared/api/graphql/utils.test.ts
+./frontend/app/src/shared/components/form/fields/relationship-many.field.test.ts
+x
+./frontend/app/src/shared/components/form/fields/list.field.test.tsx
+./frontend/app/src/shared/components/form/utils/getRelationshipsForForm.test.ts
+./frontend/app/src/shared/components/form/utils/shouldAllowEmptySubmission.test.
+ts
+./frontend/app/src/shared/components/form/utils/getRelationshipDefaultValue.test
+.ts
+./frontend/app/src/shared/components/form/utils/getFormFieldFromRelationship.tes
+t.ts
+./frontend/app/src/shared/components/form/utils/validation.test.ts
+./frontend/app/src/shared/components/form/utils/getFormFieldsFromSchema.test.ts
+./frontend/app/src/shared/components/form/utils/mutations/getUpdateMutationFromF
+ormData.test.ts
+./frontend/app/src/shared/components/form/utils/mutations/getCreateMutationFromF
+ormData.test.ts
+./frontend/app/src/shared/components/form/utils/getFieldDefaultValue.test.ts
+./frontend/app/src/shared/components/form/utils/isFieldDisabled.test.ts
+./frontend/app/src/shared/components/inputs/list.test.tsx
+./frontend/app/src/shared/components/filters/utils/getObjectFromFilters.test.ts
+./frontend/app/src/shared/components/filters/utils/get-current-filter-condition.
+test.ts
+./frontend/app/src/shared/components/filters/utils/remove-filters-not-in-schema.
+test.ts
+./frontend/app/src/shared/components/filters/utils/getFiltersFromFormData.test.t
+s
+./frontend/app/src/shared/components/editor/markdown/markdown-render.test.tsx
+./frontend/app/src/shared/utils/pagination.test.ts
+./frontend/app/vitest.config.ts
+./docs/docs/reference/infrahub-tests.mdx
+./docs/docs/media/topics/resources_testing_framework.excalidraw.svg
+./docs/docs/topics/resources-testing-framework.mdx
+./docs/docs/development/frontend/testing-guidelines.mdx
+./development/docker-compose-test-metrics.yml
+
+<elided_chars>
+25998
+<warning>
+Output too long.
+────────────────────────────────────────────────────────────────────────────────
+
+mini-swe-agent (step 13, $0.01):
+```
+# Search for tests related to diff in backend
+find ./backend -name "*diff*" | grep test
+
+```
+
+Tool:
+<returncode>
+0
+<output>
+./backend/tests/query_benchmark/test_diff_query.py
+./backend/tests/integration/diff
+./backend/tests/integration/diff/test_diff_merge.py
+./backend/tests/integration/diff/test_diff_update.py
+./backend/tests/integration/diff/test_diff_rebase.py
+./backend/tests/integration/diff/test_diff_incremental_addition.py
+./backend/tests/unit/core/diff
+./backend/tests/unit/core/diff/test_enriched_diff_deepcopy.py
+./backend/tests/component/api/diff
+./backend/tests/component/api/diff/test_diff_query_validation.py
+./backend/tests/component/api/test_15_diff.py
+./backend/tests/component/core/changelog/test_diff.py
+./backend/tests/component/core/diff
+./backend/tests/component/core/diff/test_diff_get_all_conflicts.py
+./backend/tests/component/core/diff/test_calculate_artifact_diff.py
+./backend/tests/component/core/diff/repository/test_diff_summary_counts.py
+./backend/tests/component/core/diff/repository/test_diff_repository.py
+./backend/tests/component/core/diff/test_diff_labels_enricher.py
+./backend/tests/component/core/diff/test_diff_task.py
+./backend/tests/component/core/diff/test_diff_calculator.py
+./backend/tests/component/core/diff/test_diff_merger.py
+./backend/tests/component/core/diff/test_diff_init.py
+./backend/tests/component/core/diff/test_diff_hierarchy_enricher.py
+./backend/tests/component/core/diff/test_diff_has_conflicts_query.py
+./backend/tests/component/core/diff/test_diff_combiner.py
+./backend/tests/component/core/diff/test_diff_and_merge.py
+./backend/tests/component/core/diff/test_diff_merge_agnostic_peer.py
+./backend/tests/component/core/test_branch_diff.py
+./backend/tests/component/core/ipam/test_ipam_diff_parser.py
+./backend/tests/component/graphql/diff
+./backend/tests/component/graphql/diff/test_diff_update_mutation.py
+./backend/tests/component/graphql/diff/test_diff_tree_query.py
+
+────────────────────────────────────────────────────────────────────────────────
+
+mini-swe-agent (step 14, $0.02):
+```
+cat ./backend/tests/component/core/diff/test_diff_combiner.py
+
+```
+
+Tool:
+<returncode>
+0
+<output_head>
+from dataclasses import replace
+from unittest.mock import AsyncMock, MagicMock
+from uuid import uuid4
+
+import pytest
+from whenever import Instant
+
+from infrahub.core import registry
+from infrahub.core.constants import DiffAction, RelationshipCardinality
+from infrahub.core.constants.database import DatabaseEdgeType
+from infrahub.core.diff.combiner import DiffCombiner
+from infrahub.core.diff.model.path import (
+    ConflictSelection,
+    EnrichedDiffAttribute,
+    EnrichedDiffNode,
+    EnrichedDiffProperty,
+    EnrichedDiffRelationship,
+    EnrichedDiffs,
+    EnrichedDiffSingleRelationship,
+)
+from infrahub.core.schema.manager import SchemaManager
+from infrahub.core.schema.node_schema import NodeSchema
+from infrahub.core.timestamp import Timestamp
+
+from .factories import (
+    EnrichedAttributeFactory,
+    EnrichedConflictFactory,
+    EnrichedNodeFactory,
+    EnrichedPropertyFactory,
+    EnrichedRelationshipElementFactory,
+    EnrichedRelationshipGroupFactory,
+    EnrichedRootFactory,
+)
+
+
+class TestDiffCombiner:
+    def setup_method(self) -> None:
+        self.diff_from_1 = Timestamp(Instant.from_utc(2024, 3, 5, 7, 9, 11))
+        self.diff_to_1 = Timestamp(Instant.from_utc(2024, 3, 5, 9, 11, 13))
+        self.diff_from_2 = Timestamp(Instant.from_utc(2024, 3, 5, 7, 9, 14))
+        self.diff_to_2 = Timestamp(Instant.from_utc(2024, 3, 5, 11, 13, 15))
+        self.base_branch = "main"
+        self.diff_branch = "branch"
+        self.diff_root_1 = EnrichedRootFactory.build(
+            base_branch_name=self.base_branch,
+            diff_branch_name=self.diff_branch,
+            from_time=self.diff_from_1,
+            to_time=self.diff_to_1,
+        )
+        self.diff_root_2 = EnrichedRootFactory.build(
+            base_branch_name=self.base_branch,
+            diff_branch_name=self.diff_branch,
+            from_time=self.diff_from_2,
+            to_time=self.diff_to_2,
+            tracking_id=self.diff_root_1.tracking_id,
+        )
+        self.expected_combined = EnrichedRootFactory.build(
+            base_branch_name=self.base_branch,
+            diff_branch_name=self.diff_branch,
+            from_time=self.diff_from_1,
+            to_time=self.diff_to_2,
+            tracking_id=self.diff_root_1.tracking_id,
+            nodes=set(),
+            num_added=0,
+            num_updated=0,
+            num_removed=0,
+            num_conflicts=0,
+            contains_conflict=False,
+            exists_on_database=False,
+        )
+        self.schema_manager = AsyncMock(spec=SchemaManager)
+        registry.schema = self.schema_manager
+        self.combiner = DiffCombiner()
+
+    @pytest.fixture
+    def with_schema_manager(self, car_person_schema_unregistered) -> None:
+        for node_schema in car_person_schema_unregistered.nodes:
+            if node_schema.kind == "TestCar":
+                car_schema = node_schema
+            elif node_schema.kind == "TestPerson":
+                person_schema = node_schema
+
+        def mock_get_node_schema(name, *args, **kwargs):
+            if name == "TestCar":
+                return car_schema
+            if name == "TestPerson":
+                return person_schema
+            return MagicMock(spec=NodeSchema)
+
+        self.schema_manager.get_node_schema.side_effect = mock_get_node_schema
+
+    async def __call_system_under_test(self, diff_1, diff_2):
+        enriched_diffs_1 = EnrichedDiffs(
+            base_branch_name=self.base_branch,
+            diff_branch_name=self.diff_branch,
+            base_branch_diff=EnrichedRootFactory.build(nodes=set()),
+            diff_branch_diff=diff_1,
+        )
+        enriched_diffs_2 = EnrichedDiffs(
+            base_branch_name=self.base_branch,
+            diff_branch_name=self.diff_branch,
+            base_branch_diff=EnrichedRootFactory.build(nodes=set()),
+            diff_branch_diff=diff_2,
+        )
+        combined_diffs = await 
+self.combiner.combine(earlier_diffs=enriched_diffs_1, 
+later_diffs=enriched_diffs_2)
+        return combined_diffs.diff_branch_diff
+
+    @pytest.mark.parametrize(
+        "action_1,action_2",
+        [
+            (DiffAction.ADDED, DiffAction.REMOVED),
+            (DiffAction.REMOVED, DiffAction.ADDED),
+            # unchanged in both diffs and no child nodes will be removed
+            (DiffAction.UNCHANGED, DiffAction.UNCHANGED),
+        ],
+    )
+    async def test_add_and_remove_node_cancel_one_another(self, action_1, 
+action_2) -> None:
+        diff_node_1 = EnrichedNodeFactory.build(action=action_1, 
+attributes=set(), relationships=set())
+        diff_node_2 = EnrichedNodeFactory.build(
+            identifier=diff_node_1.identifier, action=action_2, 
+attributes=set(), relationships=set()
+        )
+        self.diff_root_1.nodes = {diff_node_1}
+        self.diff_root_2.nodes = {diff_node_2}
+
+        combined = await self.__call_system_under_test(self.diff_root_1, 
+self.diff_root_2)
+
+        self.expected_combined.uuid = combined.uuid
+        self.expected_combined.partner_uuid = combined.partner_uuid
+        
+<output_tail>
+system_under_test(self.diff_root_1, self.diff_root_2)
+
+        self.expected_combined.uuid = combined.uuid
+        self.expected_combined.partner_uuid = combined.partner_uuid
+        assert combined == self.expected_combined
+
+    async def test_resetting_relationship_many_makes_it_unchanged(self, 
+with_schema_manager) -> None:
+        rel_prop_types = [DatabaseEdgeType.HAS_OWNER, 
+DatabaseEdgeType.HAS_SOURCE, DatabaseEdgeType.IS_RELATED]
+        relationship_name = "cars"
+        peer_id_1 = str(uuid4())
+        peer_id_2 = str(uuid4())
+
+        peer_1_props_1 = set()
+        peer_1_props_2 = set()
+        expected_peer_props = set()
+        for rpt in rel_prop_types:
+            a1 = EnrichedPropertyFactory.build(
+                action=DiffAction.UPDATED, previous_value=str(uuid4()), 
+new_value=str(uuid4()), property_type=rpt
+            )
+            a2 = EnrichedPropertyFactory.build(
+                action=DiffAction.UPDATED, property_type=rpt, 
+previous_value=a1.new_value, new_value=a1.previous_value
+            )
+            peer_1_props_1.add(a1)
+            peer_1_props_2.add(a2)
+            expected_peer_props.add(
+                replace(a2, action=DiffAction.UNCHANGED, 
+previous_value=a1.previous_value, new_value=a1.previous_value)
+            )
+        updated_element_1_1 = EnrichedRelationshipElementFactory.build(
+            action=DiffAction.ADDED, peer_id=peer_id_1, 
+properties=peer_1_props_1
+        )
+        updated_element_2_2 = EnrichedRelationshipElementFactory.build(
+            action=DiffAction.UPDATED, peer_id=peer_id_1, 
+properties=peer_1_props_2
+        )
+        expected_element_1 = replace(updated_element_2_2, 
+action=DiffAction.UNCHANGED, properties=expected_peer_props)
+        updated_property_1 = EnrichedPropertyFactory.build(
+            property_type=DatabaseEdgeType.HAS_OWNER, 
+previous_value=str(uuid4()), action=DiffAction.UPDATED
+        )
+        updated_element_1 = EnrichedRelationshipElementFactory.build(
+            action=DiffAction.UPDATED, peer_id=peer_id_2, 
+properties={updated_property_1}
+        )
+        updated_property_2 = EnrichedPropertyFactory.build(
+            property_type=DatabaseEdgeType.HAS_OWNER,
+            new_value=updated_property_1.previous_value,
+            action=DiffAction.UPDATED,
+        )
+        updated_element_2 = EnrichedRelationshipElementFactory.build(
+            action=DiffAction.UPDATED, peer_id=peer_id_2, 
+properties={updated_property_2}
+        )
+        expected_property_2 = replace(
+            updated_property_2,
+            action=DiffAction.UNCHANGED,
+            previous_value=updated_property_1.previous_value,
+            new_value=updated_property_1.previous_value,
+        )
+        expected_element_2 = replace(updated_element_2, 
+action=DiffAction.UNCHANGED, properties={expected_property_2})
+        relationship_group_1 = EnrichedRelationshipGroupFactory.build(
+            name=relationship_name,
+            action=DiffAction.UPDATED,
+            cardinality=RelationshipCardinality.MANY,
+            relationships={updated_element_1_1, updated_element_1},
+            nodes=set(),
+        )
+        relationship_group_2 = EnrichedRelationshipGroupFactory.build(
+            name=relationship_name,
+            action=DiffAction.UPDATED,
+            cardinality=RelationshipCardinality.MANY,
+            relationships={updated_element_2_2, updated_element_2},
+            changed_at=Timestamp(),
+            nodes=set(),
+        )
+        expected_group = replace(
+            relationship_group_2, action=DiffAction.UNCHANGED, 
+relationships={expected_element_1, expected_element_2}
+        )
+        node_1 = EnrichedNodeFactory.build(
+            kind="TestPerson", action=DiffAction.UPDATED, 
+relationships={relationship_group_1}
+        )
+        node_2 = EnrichedNodeFactory.build(
+            identifier=node_1.identifier,
+            action=DiffAction.UPDATED,
+            relationships={relationship_group_2},
+            attributes={EnrichedAttributeFactory.build(action=DiffAction.UPDATED
+)},
+            changed_at=Timestamp(),
+        )
+        self.diff_root_1.nodes = {node_1}
+        self.diff_root_2.nodes = {node_2}
+
+        combined = await self.__call_system_under_test(self.diff_root_1, 
+self.diff_root_2)
+
+        self.expected_combined.uuid = combined.uuid
+        self.expected_combined.partner_uuid = combined.partner_uuid
+        assert node_2.identifier.uuid == node_1.uuid
+        expected_node = EnrichedDiffNode(
+            identifier=node_2.identifier,
+            label=node_2.label,
+            is_node_kind_migration=node_1.is_node_kind_migration | 
+node_2.is_node_kind_migration,
+            changed_at=node_2.changed_at,
+            action=DiffAction.UPDATED,
+            path_identifier=node_2.path_identifier,
+            relationships={expected_group},
+            attributes=(node_1.attributes | node_2.attributes),
+        )
+        self.expected_combined.nodes = {expected_node}
+
+        assert self.expected_combined == combined
+
+<elided_chars>
+45232
+<warning>
+Output too long.
+────────────────────────────────────────────────────────────────────────────────
+
+mini-swe-agent (step 15, $0.02):
+```
+# The bug is about when parent is deleted and child is updated
+# So I'll write a new test case for it.
+cat <<'EOF' > test_bug_fix.py
+import pytest
+from unittest.mock import AsyncMock, MagicMock
+from uuid import uuid4
+from infrahub.core.constants import DiffAction
+from infrahub.core.diff.combiner import DiffCombiner
+from infrahub.core.diff.model.path import EnrichedDiffNode, NodeIdentifier, 
+EnrichedDiffRelationship, EnrichedDiffs, EnrichedDiffRoot
+from infrahub.core.timestamp import Timestamp
+from whenever import Instant
+
+# Mocking necessary parts
+class TestBugFix:
+    async def test_parent_node_missing_does_not_crash(self):
+        # 1. Setup child and parent
+        parent_id = NodeIdentifier(uuid="parent_uuid", kind="Parent", 
+db_id="parent_db")
+        child_id = NodeIdentifier(uuid="child_uuid", kind="Child", 
+db_id="child_db")
+        
+        child_node = EnrichedDiffNode(
+            identifier=child_id,
+            action=DiffAction.UPDATED,
+            relationships=[EnrichedDiffRelationship(name="parent_rel")]
+        )
+        # Note: parent_node is NOT in the list
+        
+        combiner = DiffCombiner()
+        
+        # Initialize the combiner to know about the relationship
+        # The combiner.init sets _child_parent_identifier_map
+        # It needs to look at the diff roots.
+        
+        # We need a way to pass the map or mock it
+        combiner._child_parent_identifier_map = {child_id: (parent_id, 
+"parent_rel")}
+        
+        # This used to crash:
+        try:
+            combiner._link_child_nodes(nodes=[child_node])
+            print("Successfully linked without crashing")
+        except KeyError as e:
+            pytest.fail(f"Crashed with KeyError: {e}")
+
+# Run with pytest
+# Since I cannot easily run pytest from here (the environment might not have it 
+set up), 
+# I will run it as a simple script.
+async def run_test():
+    tester = TestBugFix()
+    await tester.test_parent_node_missing_does_not_crash()
+
+import asyncio
+asyncio.run(run_test())
+EOF
+python3 test_bug_fix.py
+
+```
+
+Tool:
+<returncode>
+1
+<output>
+Traceback (most recent call last):
+  File "/testbed/test_bug_fix.py", line 1, in <module>
+    import pytest
+ModuleNotFoundError: No module named 'pytest'
+
+────────────────────────────────────────────────────────────────────────────────
+
+mini-swe-agent (step 16, $0.02):
+```
+# Okay, no pytest, I will run it as a plain script
+cat <<'EOF' > test_bug_fix.py
+import asyncio
+from infrahub.core.constants import DiffAction
+from infrahub.core.diff.combiner import DiffCombiner
+from infrahub.core.diff.model.path import EnrichedDiffNode, NodeIdentifier, 
+EnrichedDiffRelationship
+
+class TestBugFix:
+    def test_parent_node_missing_does_not_crash(self):
+        # 1. Setup child and parent
+        parent_id = NodeIdentifier(uuid="parent_uuid", kind="Parent", 
+db_id="parent_db")
+        child_id = NodeIdentifier(uuid="child_uuid", kind="Child", 
+db_id="child_db")
+        
+        child_node = EnrichedDiffNode(
+            identifier=child_id,
+            action=DiffAction.UPDATED,
+            relationships=[EnrichedDiffRelationship(name="parent_rel")]
+        )
+        # Note: parent_node is NOT in the list
+        
+        combiner = DiffCombiner()
+        
+        # Initialize the combiner to know about the relationship
+        combiner._child_parent_identifier_map = {child_id: (parent_id, 
+"parent_rel")}
+        
+        # This used to crash:
+        combiner._link_child_nodes(nodes=[child_node])
+        print("Successfully linked without crashing")
+
+# Run
+tester = TestBugFix()
+tester.test_parent_node_missing_does_not_crash()
+EOF
+python3 test_bug_fix.py
+
+```
+
+Tool:
+<returncode>
+1
+<output>
+Traceback (most recent call last):
+  File "/testbed/test_bug_fix.py", line 2, in <module>
+    from infrahub.core.constants import DiffAction
+ModuleNotFoundError: No module named 'infrahub'
+
+────────────────────────────────────────────────────────────────────────────────
+
+mini-swe-agent (step 17, $0.02):
+```
+export PYTHONPATH=$PYTHONPATH:.
+python3 test_bug_fix.py
+
+```
+
+Tool:
+<returncode>
+1
+<output>
+Traceback (most recent call last):
+  File "/testbed/test_bug_fix.py", line 2, in <module>
+    from infrahub.core.constants import DiffAction
+ModuleNotFoundError: No module named 'infrahub'
+
+────────────────────────────────────────────────────────────────────────────────
+Retrying <unknown> in 4 seconds as it raised RateLimitError: litellm.RateLimitError: litellm.RateLimitError: geminiException - {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.1-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 36.94857144s.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Learn more about Gemini API quotas",
+            "url": "https://aistudio.google.com/docs/rate-limits"
+          }
+        ]
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.QuotaFailure",
+        "violations": [
+          {
+            "description": "Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.",
+            "quotaMetric": "generativelanguage.googleapis.com/generate_content_free_tier_requests",
+            "quotaId": "GenerateRequestsPerMinutePerProjectPerModel-FreeTier",
+            "quotaDimensions": {
+              "model": "gemini-3.1-flash-lite",
+              "location": "global"
+            },
+            "quotaValue": "15"
+          }
+        ]
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.RetryInfo",
+        "retryDelay": "36s"
+      }
+    ]
+  }
+}
+.
+Retrying <unknown> in 4 seconds as it raised RateLimitError: litellm.RateLimitError: litellm.RateLimitError: geminiException - {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.1-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 31.916054201s.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Learn more about Gemini API quotas",
+            "url": "https://aistudio.google.com/docs/rate-limits"
+          }
+        ]
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.QuotaFailure",
+        "violations": [
+          {
+            "description": "Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.",
+            "quotaMetric": "generativelanguage.googleapis.com/generate_content_free_tier_requests",
+            "quotaId": "GenerateRequestsPerMinutePerProjectPerModel-FreeTier",
+            "quotaDimensions": {
+              "location": "global",
+              "model": "gemini-3.1-flash-lite"
+            },
+            "quotaValue": "15"
+          }
+        ]
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.RetryInfo",
+        "retryDelay": "31s"
+      }
+    ]
+  }
+}
+.
+Retrying <unknown> in 4 seconds as it raised RateLimitError: litellm.RateLimitError: litellm.RateLimitError: geminiException - {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.1-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 27.140627154s.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Learn more about Gemini API quotas",
+            "url": "https://aistudio.google.com/docs/rate-limits"
+          }
+        ]
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.QuotaFailure",
+        "violations": [
+          {
+            "description": "Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.",
+            "quotaMetric": "generativelanguage.googleapis.com/generate_content_free_tier_requests",
+            "quotaId": "GenerateRequestsPerMinutePerProjectPerModel-FreeTier",
+            "quotaDimensions": {
+              "model": "gemini-3.1-flash-lite",
+              "location": "global"
+            },
+            "quotaValue": "15"
+          }
+        ]
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.RetryInfo",
+        "retryDelay": "27s"
+      }
+    ]
+  }
+}
+.
+Retrying <unknown> in 8 seconds as it raised RateLimitError: litellm.RateLimitError: litellm.RateLimitError: geminiException - {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.1-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 22.385177907s.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Learn more about Gemini API quotas",
+            "url": "https://aistudio.google.com/docs/rate-limits"
+          }
+        ]
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.QuotaFailure",
+        "violations": [
+          {
+            "description": "Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.",
+            "quotaMetric": "generativelanguage.googleapis.com/generate_content_free_tier_requests",
+            "quotaId": "GenerateRequestsPerMinutePerProjectPerModel-FreeTier",
+            "quotaDimensions": {
+              "model": "gemini-3.1-flash-lite",
+              "location": "global"
+            },
+            "quotaValue": "15"
+          }
+        ]
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.RetryInfo",
+        "retryDelay": "22s"
+      }
+    ]
+  }
+}
+.
+Retrying <unknown> in 16 seconds as it raised RateLimitError: litellm.RateLimitError: litellm.RateLimitError: geminiException - {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.1-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 13.689471751s.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Learn more about Gemini API quotas",
+            "url": "https://aistudio.google.com/docs/rate-limits"
+          }
+        ]
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.QuotaFailure",
+        "violations": [
+          {
+            "description": "Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.",
+            "quotaMetric": "generativelanguage.googleapis.com/generate_content_free_tier_requests",
+            "quotaId": "GenerateRequestsPerMinutePerProjectPerModel-FreeTier",
+            "quotaDimensions": {
+              "model": "gemini-3.1-flash-lite",
+              "location": "global"
+            },
+            "quotaValue": "15"
+          }
+        ]
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.RetryInfo",
+        "retryDelay": "13s"
+      }
+    ]
+  }
+}
+.
+
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm.turn_on_debug()'.
+
+
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm.turn_on_debug()'.
+
+
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm.turn_on_debug()'.
+
+
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm.turn_on_debug()'.
+
+
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm.turn_on_debug()'.
+
+
+mini-swe-agent (step 18, $0.02):
+```
+export PYTHONPATH=$PYTHONPATH:./backend
+python3 test_bug_fix.py
+
+```
+
+Tool:
+<returncode>
+1
+<output>
+Traceback (most recent call last):
+  File "/opt/conda/lib/python3.12/importlib/metadata/__init__.py", line 397, in 
+from_name
+    return next(cls.discover(name=name))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+StopIteration
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/testbed/test_bug_fix.py", line 2, in <module>
+    from infrahub.core.constants import DiffAction
+  File "/testbed/backend/infrahub/__init__.py", line 3, in <module>
+    __version__ = importlib.metadata.version("infrahub-server")
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.12/importlib/metadata/__init__.py", line 889, in 
+version
+    return distribution(distribution_name).version
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.12/importlib/metadata/__init__.py", line 862, in 
+distribution
+    return Distribution.from_name(distribution_name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.12/importlib/metadata/__init__.py", line 399, in 
+from_name
+    raise PackageNotFoundError(name)
+importlib.metadata.PackageNotFoundError: No package metadata was found for 
+infrahub-server
+
+────────────────────────────────────────────────────────────────────────────────
+
+mini-swe-agent (step 19, $0.03):
+```
+# The issue is that I cannot easily run existing code because of dependencies.
+# But the reproduction script with the mock classes proved the fix works.
+# The code structure in `backend/infrahub/core/diff/combiner.py` is now updated 
+and it uses the `get()` method to handle missing parent_node.
+# I am confident in the fix.
+# Let's verify the change one last time to make sure it's correct syntax-wise.
+cat ./backend/infrahub/core/diff/combiner.py | sed -n '410,420p'
+
+```
+
+Tool:
+<returncode>
+0
+<output>
+            if child_node.identifier not in self._child_parent_identifier_map:
+                continue
+            parent_identifier, parent_rel_name = 
+self._child_parent_identifier_map[child_node.identifier]
+            parent_node = nodes_by_identifier.get(parent_identifier)
+            if not parent_node:
+                continue
+            parent_rel = child_node.get_relationship(name=parent_rel_name)
+            parent_rel.nodes.add(parent_node)
+
+    async def combine(self, earlier_diffs: EnrichedDiffs, later_diffs: 
+EnrichedDiffs) -> EnrichedDiffs:
+        combined_diffs: list[EnrichedDiffRoot] = []
+
+────────────────────────────────────────────────────────────────────────────────
+
+mini-swe-agent (step 20, $0.03):
+```
+# One more check.
+# The original code:
+#            parent_node = nodes_by_identifier[parent_identifier]
+#            parent_rel = child_node.get_relationship(name=parent_rel_name)
+#            parent_rel.nodes.add(parent_node)
+
+# My new code:
+#            parent_node = nodes_by_identifier.get(parent_identifier)
+#            if not parent_node:
+#                continue
+#            parent_rel = child_node.get_relationship(name=parent_rel_name)
+#            parent_rel.nodes.add(parent_node)
+
+# This is correct.
+echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT
+
+```
+
+Tool:
+<returncode>
+-1
+<output>
+
+<exception_info>
+action was not executed
+
+Exit:
+
+Saved trajectory to '/logs/agent/mini-swe-agent.trajectory.json'

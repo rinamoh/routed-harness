@@ -1,0 +1,15 @@
+Updated 1 path from 85b129c
+It is highly recommended to configure Git before using DataLad. Set both 'user.name' and 'user.email' configuration variables.
+ImportError while loading conftest '/testbed/tests/conftest.py'.
+tests/conftest.py:17: in <module>
+    import nwb2bids
+src/nwb2bids/__init__.py:8: in <module>
+    from ._core._convert_nwb_dataset import convert_nwb_dataset
+src/nwb2bids/_core/_convert_nwb_dataset.py:7: in <module>
+    from .._converters._dataset_converter import DatasetConverter
+E     File "/testbed/src/nwb2bids/_converters/_dataset_converter.py", line 313
+E       field
+E   IndentationError: unexpected indent
+Updated 1 path from 85b129c
+SWE-rebench results:
+FAILED
