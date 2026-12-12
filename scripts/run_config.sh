@@ -21,7 +21,7 @@ case "$CONFIG" in
       PACE=(--ae PACE_TPM=230000 --ae PACE_RPM=13)
       if [ "${KEYSLOT:-1}" = "2" ]; then export GEMINI_API_KEY="${GEMINI_API_KEY_2:?GEMINI_API_KEY_2 not set}"; fi ;;
   B)  MODEL="nvidia/nvidia/nemotron-3.5-lightning-30b-a3b"; KEY="NVIDIA_API_KEY"
-      PACE=(--ae PACE_TPM=0 --ae PACE_RPM=30) ;;
+      PACE=(--ae PACE_TPM=0 --ae PACE_RPM=15) ;;
   D|E) MODEL="nvidia/nvidia/nemotron-3.5-lightning-30b-a3b"; KEY="NVIDIA_API_KEY"   # starts on the low tier
       if [ "${KEYSLOT:-1}" = "2" ]; then export GEMINI_API_KEY="${GEMINI_API_KEY_2:?GEMINI_API_KEY_2 not set}"; fi
       # the high tier needs the Google key inside the container too; Pace to the stricter (Gemini) limits
@@ -52,7 +52,7 @@ mkdir -p "$OUT"
 harbor run -d "swe-rebench/swe-rebench-leaderboard" "${INC[@]}" \
   "${AGENT[@]}" -m "$MODEL" --api-key-name "$KEY" --ak version=1.8.0 \
   --ae METHOD=script --ae ROUTER_CONFIG="$CONFIG" --ae MAX_CALLS="${MAX_CALLS:-150}" "${PACE[@]}" \
-  -r 2 --retry-include NonZeroAgentExitCodeError --retry-include RuntimeError \
+  -r 2 --agent-setup-timeout-multiplier 3 --environment-build-timeout-multiplier 3 --retry-include NonZeroAgentExitCodeError --retry-include RuntimeError \
   -n "${N:-1}" -o "$OUT" || true
 
 JOB="$(ls -td "$OUT"/*/ | head -1)"   # newest job; if two jobs of one config run at once, re-run summarize_run.py on each folder

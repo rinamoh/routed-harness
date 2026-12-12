@@ -1,0 +1,3 @@
+JOB runs/D/2026-12-12__08-03-50  trials=1
+task | reward | exception | calls | errors | input(all) cached output | cost_usd(ref) | nvm | last error
+jmcgeheeiv__pyfakefs-1286 | 0.0 | None | 9 | 3 | 17962 10560 667 | None | ? | 400

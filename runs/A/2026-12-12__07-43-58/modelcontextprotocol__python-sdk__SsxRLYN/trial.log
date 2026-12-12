@@ -1,0 +1,4 @@
+Skipping image OS validation for hb__f9fdc3d60baa77eace2754c83c2f1e6a: docker inspect returned 1
+Running command: set -euo pipefail; curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.2/install.sh | env -u NODE_VERSION bash && export NVM_DIR="$HOME/.nvm" && \. "$NVM_DIR/nvm.sh" || true && command -v nvm &>/dev/null || { echo 'Error: NVM failed to load' >&2; exit 1; } && nvm install 22 && nvm alias default 22 && npm -v && npm install -g --ignore-scripts @earendil-works/pi-coding-agent@1.8.0 && pi --version
+Trial modelcontextprotocol__python-sdk__SsxRLYN failed: Agent setup timed out after 360.0 seconds
+Collecting main service artifacts

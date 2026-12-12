@@ -1,0 +1,3 @@
+JOB runs/D/2026-12-12__08-14-09  trials=1
+task | reward | exception | calls | errors | input(all) cached output | cost_usd(ref) | nvm | last error
+jmcgeheeiv__pyfakefs-1286 | 1.0 | None | 48 | 6 | 606382 403711 7177 | 0.057764525 | ? | 429 {"status":429,"title":"Too Many Requests"}

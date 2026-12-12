@@ -19,6 +19,25 @@ const OUT_DIR = process.env.ROUTER_TRACE_DIR ?? "/logs/agent/router";
 const TRACE = `${OUT_DIR}/decisions.jsonl`;
 const FAIL_RE = /\b(\d+ failed|FAILED|AssertionError|Traceback \(most recent call last\)|ERROR collecting)\b/;
 const EDIT_TOOLS = new Set(["edit", "write"]);
+// Google's documented last-resort value for function calls Gemini did not generate (history from
+// another model). Without it, Gemini 3.x answers 400 "Function call is missing a thought_signature"
+// on the first call after a low (NVIDIA) -> high (Google) switch (runs/D/2026-12-12__08-03-50, call 9).
+// Google warns it degrades model performance; every use is logged.
+export const SKIP_SIGNATURE = "skip_thought_signature_validator";
+
+// Adds the bypass to the first functionCall part of every model turn that has no signature.
+// Deterministic (same history -> same bytes), so it does not break Gemini's cache between calls.
+export function addMissingThoughtSignatures(payload: any): number {
+  const contents = payload?.contents ?? payload?.request?.contents;
+  if (!Array.isArray(contents)) return 0;
+  let added = 0;
+  for (const c of contents) {
+    if (c?.role !== "model" || !Array.isArray(c.parts)) continue;
+    const first = c.parts.find((p: any) => p && p.functionCall);
+    if (first && !first.thoughtSignature && !first.thought_signature) { first.thoughtSignature = SKIP_SIGNATURE; added += 1; }
+  }
+  return added;
+}
 const PATH_TOOLS = new Set(["read", "edit", "write"]);
 
 function log(rec: Record<string, unknown>): void {
@@ -60,6 +79,18 @@ export default function (pi: any) {
     const servingHigh = ctx?.model?.provider === pol.models.high.provider;
     const current: Tier = servingHigh ? "high" : "low";
     if (current !== tier) await applyTier(tier, ctx, "start tier from policy");
+  });
+
+  let signatureBypassCalls = 0;
+  pi.on("before_provider_request", async (event: any, ctx: any) => {
+    if (ctx?.model?.provider !== pol.models.high.provider || pol.models.high.provider !== "google") return;
+    const added = addMissingThoughtSignatures(event?.payload);
+    if (added > 0) {
+      signatureBypassCalls += 1;
+      log({ kind: "thought_signature_bypass", call: calls + 1, function_calls_marked: added,
+            note: "tool calls written by the other provider carry no Gemini thought signature; marked with Google's documented bypass value" });
+      return event.payload;
+    }
   });
 
   pi.on("tool_call", async (event: any) => {
@@ -156,7 +187,7 @@ export default function (pi: any) {
   pi.on("agent_end", async () => {
     const receipt = {
       config: CONFIG, engine: engine.name, policy_version: pol.version,
-      calls, model_mix: mix, switches, floor_triggered: floorHit ?? null, routing_off: routingOff,
+      calls, model_mix: mix, switches, thought_signature_bypass_calls: signatureBypassCalls, floor_triggered: floorHit ?? null, routing_off: routingOff,
       tokens: tok,
       cache_hit_rate: tok.input + tok.cacheRead + tok.cacheWrite > 0 ? tok.cacheRead / (tok.input + tok.cacheRead + tok.cacheWrite) : 0,
       actual_spend_usd: 0,

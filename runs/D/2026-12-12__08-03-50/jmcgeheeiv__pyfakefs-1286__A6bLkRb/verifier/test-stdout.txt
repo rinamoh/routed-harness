@@ -1,0 +1,255 @@
+Updated 1 path from 4e6eeda
+============================= test session starts ==============================
+collecting ... collected 28 items
+
+pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_absolute_sym_link_to_folder FAILED [  3%]
+pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_absolute_sym_link_to_folder ERROR [  3%]
+pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_bad_relative_path FAILED [  7%]
+pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_bad_relative_path ERROR [  7%]
+pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_broken_relative_path FAILED [ 10%]
+pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_broken_relative_path ERROR [ 10%]
+pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_broken_sym_link FAILED [ 14%]
+pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_broken_sym_link ERROR [ 14%]
+pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_broken_sym_link_to_sibling_directory FAILED [ 17%]
+pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_broken_sym_link_to_sibling_directory ERROR [ 17%]
+pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_builtin_open_modes FAILED [ 21%]
+pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_builtin_open_modes ERROR [ 21%]
+pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_directory_permissions FAILED [ 25%]
+pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_directory_permissions ERROR [ 25%]
+pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_empty_file FAILED [ 28%]
+pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_empty_file ERROR [ 28%]
+pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_empty_path FAILED [ 32%]
+pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_file_in_a_folder FAILED [ 35%]
+pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_file_in_a_folder ERROR [ 35%]
+pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_file_with_binary_contents FAILED [ 39%]
+pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_file_with_contents FAILED [ 42%]
+pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_file_with_contents ERROR [ 42%]
+pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_getmtime_nonexistent_path FAILED [ 46%]
+pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_hard_link_to_empty_file FAILED [ 50%]
+pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_hard_link_to_empty_file ERROR [ 50%]
+pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_hard_link_to_real_file FAILED [ 53%]
+pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_hard_link_to_real_file ERROR [ 53%]
+pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_isabs FAILED [ 57%]
+pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_link_to_folder_after_chdir FAILED [ 60%]
+pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_link_to_folder_after_chdir ERROR [ 60%]
+pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_non_existent_file FAILED [ 64%]
+pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_none_path FAILED [ 67%]
+pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_path_through_sym_link_to_parent FAILED [ 71%]
+pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_path_through_sym_link_to_parent ERROR [ 71%]
+pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_relative_path FAILED [ 75%]
+pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_relative_path ERROR [ 75%]
+pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_relative_sym_link_to_folder FAILED [ 78%]
+pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_relative_sym_link_to_folder ERROR [ 78%]
+pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_root_path FAILED [ 82%]
+pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_sym_link_to_empty_file FAILED [ 85%]
+pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_sym_link_to_empty_file ERROR [ 85%]
+pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_sym_link_to_parent FAILED [ 89%]
+pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_sym_link_to_parent ERROR [ 89%]
+pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_sym_link_to_real_file FAILED [ 92%]
+pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_sym_link_to_real_file ERROR [ 92%]
+pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_sym_link_to_sibling_directory FAILED [ 96%]
+pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_sym_link_to_sibling_directory ERROR [ 96%]
+pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_sym_link_to_sibling_directory_non_existent_file FAILED [100%]
+pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_sym_link_to_sibling_directory_non_existent_file ERROR [100%]
+
+==================================== ERRORS ====================================
+_ ERROR at teardown of FakeFilesystemVsRealTest.test_absolute_sym_link_to_folder _
+E   AssertionError
+_____ ERROR at teardown of FakeFilesystemVsRealTest.test_bad_relative_path _____
+E   AssertionError
+___ ERROR at teardown of FakeFilesystemVsRealTest.test_broken_relative_path ____
+E   AssertionError
+______ ERROR at teardown of FakeFilesystemVsRealTest.test_broken_sym_link ______
+E   AssertionError
+_ ERROR at teardown of FakeFilesystemVsRealTest.test_broken_sym_link_to_sibling_directory _
+E   AssertionError
+____ ERROR at teardown of FakeFilesystemVsRealTest.test_builtin_open_modes _____
+E   AssertionError
+___ ERROR at teardown of FakeFilesystemVsRealTest.test_directory_permissions ___
+E   AssertionError
+________ ERROR at teardown of FakeFilesystemVsRealTest.test_empty_file _________
+E   AssertionError
+_____ ERROR at teardown of FakeFilesystemVsRealTest.test_file_in_a_folder ______
+E   AssertionError
+____ ERROR at teardown of FakeFilesystemVsRealTest.test_file_with_contents _____
+E   AssertionError
+__ ERROR at teardown of FakeFilesystemVsRealTest.test_hard_link_to_empty_file __
+E   AssertionError
+__ ERROR at teardown of FakeFilesystemVsRealTest.test_hard_link_to_real_file ___
+E   AssertionError
+_ ERROR at teardown of FakeFilesystemVsRealTest.test_link_to_folder_after_chdir _
+E   AssertionError
+_ ERROR at teardown of FakeFilesystemVsRealTest.test_path_through_sym_link_to_parent _
+E   AssertionError
+_______ ERROR at teardown of FakeFilesystemVsRealTest.test_relative_path _______
+E   AssertionError
+_ ERROR at teardown of FakeFilesystemVsRealTest.test_relative_sym_link_to_folder _
+E   AssertionError
+__ ERROR at teardown of FakeFilesystemVsRealTest.test_sym_link_to_empty_file ___
+E   AssertionError
+____ ERROR at teardown of FakeFilesystemVsRealTest.test_sym_link_to_parent _____
+E   AssertionError
+___ ERROR at teardown of FakeFilesystemVsRealTest.test_sym_link_to_real_file ___
+E   AssertionError
+_ ERROR at teardown of FakeFilesystemVsRealTest.test_sym_link_to_sibling_directory _
+E   AssertionError
+_ ERROR at teardown of FakeFilesystemVsRealTest.test_sym_link_to_sibling_directory_non_existent_file _
+E   AssertionError
+=================================== FAILURES ===================================
+E   AssertionError
+/testbed/pyfakefs/fake_os.py:170: AssertionError
+E   AssertionError
+/testbed/pyfakefs/fake_os.py:170: AssertionError
+E   AssertionError
+/testbed/pyfakefs/fake_os.py:170: AssertionError
+E   AssertionError
+/testbed/pyfakefs/fake_os.py:170: AssertionError
+E   AssertionError
+/testbed/pyfakefs/fake_os.py:170: AssertionError
+E   AssertionError
+/testbed/pyfakefs/fake_open.py:141: AssertionError
+E   AssertionError
+/testbed/pyfakefs/fake_os.py:170: AssertionError
+E   AssertionError
+/testbed/pyfakefs/fake_open.py:141: AssertionError
+E   AssertionError: Behaviors do not match for :
+        readlink({path}): real version raised FileNotFoundError(2), fake raised AssertionError
+        getcwd(): real version returned /tmp/fakefs.1797052016.7164538, fake raised AssertionError
+        isdir({path}): real version returned False, fake raised AssertionError
+        lexists({path}): real version returned False, fake raised AssertionError
+        isfile({path}): real version returned False, fake raised AssertionError
+        islink({path}): real version returned False, fake raised AssertionError
+        exists({path}): real version returned False, fake raised AssertionError
+        isabs({path}): real version returned False, fake raised AssertionError
+        access({path}): real version returned False, fake raised AssertionError
+        stat.size({path}): real version raised TypeError, fake raised AssertionError
+        stat.mode({path}): real version raised TypeError, fake raised AssertionError
+        lstat.size({path}): real version raised TypeError, fake raised AssertionError
+/opt/conda/envs/testbed/lib/python3.12/unittest/case.py:715: AssertionError: Behaviors do not match for :
+E   AssertionError
+/testbed/pyfakefs/fake_os.py:170: AssertionError
+E   AssertionError
+/testbed/pyfakefs/fake_open.py:141: AssertionError
+E   AssertionError
+/testbed/pyfakefs/fake_open.py:141: AssertionError
+E   AssertionError: getmtime({path}): real version raised FileNotFoundError(2), fake raised AssertionError
+/opt/conda/envs/testbed/lib/python3.12/unittest/case.py:715: AssertionError: getmtime({path}): real version raised FileNotFoundError(2), fake raised AssertionError
+E   AssertionError
+/testbed/pyfakefs/fake_open.py:141: AssertionError
+E   AssertionError
+/testbed/pyfakefs/fake_open.py:141: AssertionError
+E   AssertionError: isabs({path}): real version raised TypeError, fake raised AssertionError
+/opt/conda/envs/testbed/lib/python3.12/unittest/case.py:715: AssertionError: isabs({path}): real version raised TypeError, fake raised AssertionError
+E   AssertionError
+/testbed/pyfakefs/fake_os.py:170: AssertionError
+E   AssertionError: Behaviors do not match for foo:
+        readlink({path}): real version raised FileNotFoundError(2), fake raised AssertionError
+        getcwd(): real version returned /tmp/fakefs.1797052016.7363958, fake raised AssertionError
+        isdir({path}): real version returned False, fake raised AssertionError
+        lexists({path}): real version returned False, fake raised AssertionError
+        isfile({path}): real version returned False, fake raised AssertionError
+        islink({path}): real version returned False, fake raised AssertionError
+        exists({path}): real version returned False, fake raised AssertionError
+        isabs({path}): real version returned False, fake raised AssertionError
+        access({path}): real version returned False, fake raised AssertionError
+        stat.size({path}): real version raised FileNotFoundError(2), fake raised AssertionError
+        stat.mode({path}): real version raised FileNotFoundError(2), fake raised AssertionError
+        lstat.size({path}): real version raised FileNotFoundError(2), fake raised AssertionError
+/opt/conda/envs/testbed/lib/python3.12/unittest/case.py:715: AssertionError: Behaviors do not match for foo:
+E   AssertionError: Behaviors do not match for None:
+        readlink({path}): real version raised TypeError, fake raised AssertionError
+        getcwd(): real version returned /tmp/fakefs.1797052016.7381182, fake raised AssertionError
+        isdir({path}): real version raised TypeError, fake raised AssertionError
+        lexists({path}): real version raised TypeError, fake raised AssertionError
+        isfile({path}): real version raised TypeError, fake raised AssertionError
+        islink({path}): real version raised TypeError, fake raised AssertionError
+        exists({path}): real version raised TypeError, fake raised AssertionError
+        isabs({path}): real version raised TypeError, fake raised AssertionError
+        access({path}): real version raised TypeError, fake raised AssertionError
+        stat.size({path}): real version raised TypeError, fake raised AssertionError
+        stat.mode({path}): real version raised TypeError, fake raised AssertionError
+        lstat.size({path}): real version raised TypeError, fake raised AssertionError
+/opt/conda/envs/testbed/lib/python3.12/unittest/case.py:715: AssertionError: Behaviors do not match for None:
+E   AssertionError
+/testbed/pyfakefs/fake_os.py:170: AssertionError
+E   AssertionError
+/testbed/pyfakefs/fake_os.py:170: AssertionError
+E   AssertionError
+/testbed/pyfakefs/fake_os.py:170: AssertionError
+E   AssertionError: Behaviors do not match for /:
+        readlink({path}): real version raised OSError(22), fake raised AssertionError
+        getcwd(): real version returned /tmp/fakefs.1797052016.7468698, fake raised AssertionError
+        lexists({path}): real version returned True, fake raised AssertionError
+        islink({path}): real version returned False, fake raised AssertionError
+        exists({path}): real version returned True, fake raised AssertionError
+        isabs({path}): real version returned True, fake raised AssertionError
+        isfile({path}): real version returned False, fake raised AssertionError
+        isdir({path}): real version returned True, fake raised AssertionError
+        access({path}): real version returned True, fake raised AssertionError
+        stat.size({path}): real version returned None, fake raised AssertionError
+        lstat.size({path}): real version returned None, fake raised AssertionError
+/opt/conda/envs/testbed/lib/python3.12/unittest/case.py:715: AssertionError: Behaviors do not match for /:
+E   AssertionError
+/testbed/pyfakefs/fake_open.py:141: AssertionError
+E   AssertionError
+/testbed/pyfakefs/fake_os.py:170: AssertionError
+E   AssertionError
+/testbed/pyfakefs/fake_open.py:141: AssertionError
+E   AssertionError
+/testbed/pyfakefs/fake_os.py:170: AssertionError
+E   AssertionError
+/testbed/pyfakefs/fake_os.py:170: AssertionError
+=========================== short test summary info ============================
+ERROR pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_absolute_sym_link_to_folder
+ERROR pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_bad_relative_path
+ERROR pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_broken_relative_path
+ERROR pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_broken_sym_link
+ERROR pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_broken_sym_link_to_sibling_directory
+ERROR pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_builtin_open_modes
+ERROR pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_directory_permissions
+ERROR pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_empty_file
+ERROR pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_file_in_a_folder
+ERROR pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_file_with_contents
+ERROR pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_hard_link_to_empty_file
+ERROR pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_hard_link_to_real_file
+ERROR pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_link_to_folder_after_chdir
+ERROR pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_path_through_sym_link_to_parent
+ERROR pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_relative_path
+ERROR pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_relative_sym_link_to_folder
+ERROR pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_sym_link_to_empty_file
+ERROR pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_sym_link_to_parent
+ERROR pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_sym_link_to_real_file
+ERROR pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_sym_link_to_sibling_directory
+ERROR pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_sym_link_to_sibling_directory_non_existent_file
+FAILED pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_absolute_sym_link_to_folder
+FAILED pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_bad_relative_path
+FAILED pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_broken_relative_path
+FAILED pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_broken_sym_link
+FAILED pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_broken_sym_link_to_sibling_directory
+FAILED pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_builtin_open_modes
+FAILED pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_directory_permissions
+FAILED pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_empty_file
+FAILED pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_empty_path
+FAILED pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_file_in_a_folder
+FAILED pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_file_with_binary_contents
+FAILED pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_file_with_contents
+FAILED pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_getmtime_nonexistent_path
+FAILED pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_hard_link_to_empty_file
+FAILED pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_hard_link_to_real_file
+FAILED pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_isabs
+FAILED pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_link_to_folder_after_chdir
+FAILED pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_non_existent_file
+FAILED pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_none_path
+FAILED pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_path_through_sym_link_to_parent
+FAILED pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_relative_path
+FAILED pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_relative_sym_link_to_folder
+FAILED pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_root_path
+FAILED pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_sym_link_to_empty_file
+FAILED pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_sym_link_to_parent
+FAILED pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_sym_link_to_real_file
+FAILED pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_sym_link_to_sibling_directory
+FAILED pyfakefs/tests/fake_filesystem_vs_real_test.py::FakeFilesystemVsRealTest::test_sym_link_to_sibling_directory_non_existent_file
+======================== 28 failed, 21 errors in 0.11s =========================
+Updated 1 path from 4e6eeda
+SWE-rebench results:
+FAILED

@@ -1,0 +1,5 @@
+JOB runs/A/2026-12-12__07-43-58  trials=3
+task | reward | exception | calls | errors | input(all) cached output | cost_usd(ref) | nvm | last error
+jmcgeheeiv__pyfakefs-1286 | 1.0 | None | 23 | 0 | 644821 144256 4374 | 0.13530865 | ? | 
+modelcontextprotocol__python-sdk | None | AgentSetupTimeoutError | 0 | 0 | None None None | None | ? | 
+narwhals-dev__narwhals-3478 | 0.0 | None | 31 | 1 | 210584 89675 2734 | 0.036570125 | ? | fetch failed: Connect Timeout Error (attempted addresses: 172.217.114.4:443, timeout: 10000ms) (UND_

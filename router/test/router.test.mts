@@ -106,3 +106,18 @@ test("route.ts end to end with a fake Pi: errors -> switch to high via setModel;
   const receipt = JSON.parse(rf(join(dir, "receipt.json"), "utf8"));
   assert.equal(receipt.actual_spend_usd, 0); assert.equal(receipt.calls, 3);
 });
+
+test("thought-signature bypass marks only unsigned first function calls of model turns", async () => {
+  const { addMissingThoughtSignatures, SKIP_SIGNATURE } = await import("../route.ts?sig" + Date.now());
+  const payload = { contents: [
+    { role: "user", parts: [{ text: "fix the bug" }] },
+    { role: "model", parts: [{ functionCall: { name: "read", args: {} } }, { functionCall: { name: "read", args: {} } }] },
+    { role: "user", parts: [{ functionResponse: { name: "read", response: {} } }] },
+    { role: "model", parts: [{ functionCall: { name: "bash", args: {} }, thoughtSignature: "real-sig" }] },
+  ] };
+  assert.equal(addMissingThoughtSignatures(payload), 1);
+  assert.equal(payload.contents[1].parts[0].thoughtSignature, SKIP_SIGNATURE);
+  assert.equal((payload.contents[1].parts[1] as any).thoughtSignature, undefined);
+  assert.equal(payload.contents[3].parts[0].thoughtSignature, "real-sig");
+  assert.equal(addMissingThoughtSignatures(payload), 0); // idempotent
+});

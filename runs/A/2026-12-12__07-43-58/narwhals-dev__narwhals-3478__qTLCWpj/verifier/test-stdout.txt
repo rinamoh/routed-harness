@@ -1,0 +1,412 @@
+Updated 1 path from ce652b46
+============================= test session starts ==============================
+collecting ... collected 173 items
+
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[pandas-7m-expected4] PASSED [  0%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by_tz[duckdb-5y-2029-01-01T05:45+0545] XFAIL [  1%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[polars[eager]--2000ns-expected11] PASSED [  1%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[ibis-10s-expected3] SKIPPED [  2%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[sqlframe--2000ns-expected11] XFAIL [  2%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[pyarrow-2000ns-expected1] PASSED [  3%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by_dst[ibis-5mo-2021-03-25T02:00+0100] SKIPPED [  4%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[duckdb--2000ns-expected11] XFAIL [  4%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[duckdb-3mo-expected7] PASSED [  5%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[pandas[pyarrow]-2ms-expected2] PASSED [  5%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by_tz[polars[eager]-7q-2025-10-01T05:45+0545] PASSED [  6%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[pyarrow-2ms-expected2] PASSED [  6%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by_dst[pyarrow-2d-2020-10-27T02:00+0100] PASSED [  7%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by_tz[ibis-7q-2025-10-01T05:45+0545] SKIPPED [  8%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[sqlframe-2q-expected8] FAILED [  8%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by_tz[duckdb-5mo-2024-06-01T05:45+0545] XFAIL [  9%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by_dst[polars[eager]-5mo-2021-03-25T02:00+0100] PASSED [  9%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by_series[pandas] PASSED [ 10%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[pandas[pyarrow]--13d-expected13] PASSED [ 10%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[sqlframe-13d-expected6] FAILED [ 11%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[polars[eager]-13d-expected6] PASSED [ 12%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by_3471[pyarrow] PASSED [ 12%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[sqlframe-7h-expected5] FAILED [ 13%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by_tz[pandas-5y-2029-01-01T05:45+0545] PASSED [ 13%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[pandas[pyarrow]-10s-expected3] PASSED [ 14%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by_tz[sqlframe-7q-2025-10-01T05:45+0545] XFAIL [ 15%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by_dst[pyarrow-1q-2021-01-25T02:00+0100] XFAIL [ 15%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[ibis-2ms-expected2] SKIPPED [ 16%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[pyarrow-7m-expected4] PASSED [ 16%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[duckdb--13d-expected13] PASSED [ 17%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by_tz[pyarrow-5y-2029-01-01T05:45+0545] XFAIL [ 17%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[sqlframe-2000ns-expected1] XFAIL [ 18%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[ibis-3y-expected9] SKIPPED [ 19%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[pandas[pyarrow]-3y-expected9] XFAIL [ 19%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by_invalid_interval[pandas] PASSED [ 20%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[pyarrow--13d-expected13] PASSED [ 20%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[duckdb-2us-expected0] PASSED [ 21%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[pyarrow-10s-expected3] PASSED [ 21%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[sqlframe--7h-expected12] FAILED [ 22%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by_tz[ibis-2d-2024-01-03T05:45+0545] SKIPPED [ 23%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[pandas-10s-expected3] PASSED [ 23%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by_tz[polars[eager]-2d-2024-01-03T05:45+0545] PASSED [ 24%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by_series[polars[eager]] PASSED [ 24%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[pandas[pyarrow]-2000ns-expected1] PASSED [ 25%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by_3471[polars[eager]] PASSED [ 26%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by_dst[polars[eager]-2d-2020-10-27T02:00+0100] PASSED [ 26%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[ibis-7m-expected4] SKIPPED [ 27%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by_dst[sqlframe-2d-2020-10-27T02:00+0100] XFAIL [ 27%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[pandas[pyarrow]--3y-expected14] XFAIL [ 28%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[polars[eager]-7h-expected5] PASSED [ 28%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[pandas[pyarrow]-7m-expected4] PASSED [ 29%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[duckdb--7h-expected12] PASSED [ 30%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[polars[eager]-2us-expected0] PASSED [ 30%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[sqlframe-2us-expected0] FAILED [ 31%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[pyarrow-3y-expected9] XFAIL [ 31%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[pandas[pyarrow]--2us-expected10] PASSED [ 32%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by_invalid_interval[sqlframe] PASSED [ 32%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by_dst[pandas[pyarrow]-2d-2020-10-27T02:00+0100] PASSED [ 33%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by_tz[polars[eager]-5mo-2024-06-01T05:45+0545] PASSED [ 34%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[pandas--3y-expected14] PASSED [ 34%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[duckdb-2q-expected8] PASSED [ 35%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[sqlframe-3mo-expected7] FAILED [ 35%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by_tz[pyarrow-5mo-2024-06-01T05:45+0545] XFAIL [ 36%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[polars[eager]-3mo-expected7] PASSED [ 36%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[duckdb-7h-expected5] PASSED [ 37%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[sqlframe--3y-expected14] FAILED [ 38%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[duckdb--2us-expected10] PASSED [ 38%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[pandas[pyarrow]--7h-expected12] PASSED [ 39%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[pandas-2ms-expected2] PASSED [ 39%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[ibis-2000ns-expected1] SKIPPED [ 40%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by_invalid_interval[polars[eager]] PASSED [ 41%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by_dst[pandas[pyarrow]-1q-2021-01-25T02:00+0100] XFAIL [ 41%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by_tz[ibis-5mo-2024-06-01T05:45+0545] SKIPPED [ 42%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[pyarrow--2us-expected10] PASSED [ 42%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by_dst[sqlframe-1q-2021-01-25T02:00+0100] XFAIL [ 43%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[duckdb-13d-expected6] PASSED [ 43%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by_tz[sqlframe-2d-2024-01-03T05:45+0545] XFAIL [ 44%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by_3471[pandas] PASSED [ 45%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[duckdb--3y-expected14] PASSED [ 45%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by_dst[polars[eager]-1q-2021-01-25T02:00+0100] PASSED [ 46%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[polars[eager]-2q-expected8] PASSED [ 46%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by_tz[pandas[pyarrow]-5y-2029-01-01T05:45+0545] XFAIL [ 47%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by_invalid_interval[pandas[pyarrow]] PASSED [ 47%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[pandas-3y-expected9] PASSED [ 48%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[pandas--7h-expected12] PASSED [ 49%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by_dst[duckdb-5mo-2021-03-25T02:00+0100] XFAIL [ 49%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[pandas-7h-expected5] PASSED [ 50%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[pandas-3mo-expected7] PASSED [ 50%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by_dst[sqlframe-5mo-2021-03-25T02:00+0100] XFAIL [ 51%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[polars[eager]--7h-expected12] PASSED [ 52%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[pandas-2000ns-expected1] PASSED [ 52%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[ibis--13d-expected13] SKIPPED [ 53%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[pyarrow-13d-expected6] PASSED [ 53%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by_tz[duckdb-7q-2025-10-01T05:45+0545] XFAIL [ 54%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[polars[eager]-2ms-expected2] PASSED [ 54%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[sqlframe-2ms-expected2] FAILED [ 55%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[pyarrow--3y-expected14] XFAIL [ 56%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by_3471[duckdb] FAILED [ 56%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by_dst[ibis-1q-2021-01-25T02:00+0100] SKIPPED [ 57%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[pyarrow-2q-expected8] XFAIL [ 57%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by_tz[pandas-5mo-2024-06-01T05:45+0545] PASSED [ 58%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[polars[eager]--2us-expected10] PASSED [ 58%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by_invalid_interval[ibis] SKIPPED [ 59%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[duckdb-3y-expected9] PASSED [ 60%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by_tz[ibis-5y-2029-01-01T05:45+0545] SKIPPED [ 60%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[pandas[pyarrow]-13d-expected6] PASSED [ 61%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[ibis--3y-expected14] SKIPPED [ 61%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by_tz[polars[eager]-5y-2029-01-01T05:45+0545] PASSED [ 62%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[sqlframe-7m-expected4] FAILED [ 63%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by_tz[pyarrow-7q-2025-10-01T05:45+0545] XFAIL [ 63%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[polars[eager]--3y-expected14] PASSED [ 64%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[sqlframe-10s-expected3] FAILED [ 64%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[polars[eager]-10s-expected3] PASSED [ 65%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by_tz[pandas[pyarrow]-2d-2024-01-03T05:45+0545] PASSED [ 65%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by_3471[pandas[pyarrow]] PASSED [ 66%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[pyarrow--7h-expected12] PASSED [ 67%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[pyarrow-7h-expected5] PASSED [ 67%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by_dst[ibis-2d-2020-10-27T02:00+0100] SKIPPED [ 68%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by_tz[sqlframe-5y-2029-01-01T05:45+0545] XFAIL [ 68%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by_tz[pandas-7q-2025-10-01T05:45+0545] PASSED [ 69%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by_dst[pandas[pyarrow]-5mo-2021-03-25T02:00+0100] XFAIL [ 69%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by_series[pyarrow] PASSED [ 70%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[ibis--2000ns-expected11] SKIPPED [ 71%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[sqlframe--13d-expected13] FAILED [ 71%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by_tz[sqlframe-5mo-2024-06-01T05:45+0545] XFAIL [ 72%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[pandas[pyarrow]--2000ns-expected11] PASSED [ 72%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[pandas-2us-expected0] PASSED [ 73%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[polars[eager]-3y-expected9] PASSED [ 73%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[pandas--2us-expected10] PASSED [ 74%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[pandas-2q-expected8] PASSED [ 75%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by_series[pandas[pyarrow]] PASSED [ 75%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[ibis--7h-expected12] SKIPPED [ 76%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by_3471[ibis] SKIPPED [ 76%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[ibis-13d-expected6] SKIPPED [ 77%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by_date_pandas PASSED [ 78%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[ibis-3mo-expected7] SKIPPED [ 78%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[duckdb-2000ns-expected1] XFAIL [ 79%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by_tz[pandas[pyarrow]-5mo-2024-06-01T05:45+0545] XFAIL [ 79%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by_3471[sqlframe] FAILED [ 80%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by_invalid_interval[duckdb] PASSED [ 80%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[pyarrow-2us-expected0] PASSED [ 81%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[duckdb-10s-expected3] PASSED [ 82%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[ibis-7h-expected5] SKIPPED [ 82%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by_dst[pandas-1q-2021-01-25T02:00+0100] PASSED [ 83%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[ibis--2us-expected10] SKIPPED [ 83%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[pandas[pyarrow]-7h-expected5] PASSED [ 84%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[polars[eager]-7m-expected4] PASSED [ 84%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by_dst[duckdb-2d-2020-10-27T02:00+0100] XFAIL [ 85%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[pandas[pyarrow]-2us-expected0] PASSED [ 86%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[sqlframe-3y-expected9] FAILED [ 86%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by_dst[pyarrow-5mo-2021-03-25T02:00+0100] XFAIL [ 87%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[polars[eager]--13d-expected13] PASSED [ 87%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by_tz[duckdb-2d-2024-01-03T05:45+0545] XFAIL [ 88%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[duckdb-2ms-expected2] PASSED [ 89%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[pandas[pyarrow]-3mo-expected7] XFAIL [ 89%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[duckdb-7m-expected4] PASSED [ 90%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by_invalid_interval[pyarrow] PASSED [ 90%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by_dst[duckdb-1q-2021-01-25T02:00+0100] XFAIL [ 91%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[polars[eager]-2000ns-expected1] PASSED [ 91%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by_tz[pandas[pyarrow]-7q-2025-10-01T05:45+0545] XFAIL [ 92%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[pyarrow--2000ns-expected11] PASSED [ 93%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by_dst[pandas-5mo-2021-03-25T02:00+0100] PASSED [ 93%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by_tz[pyarrow-2d-2024-01-03T05:45+0545] PASSED [ 94%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[pandas--13d-expected13] PASSED [ 94%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[ibis-2q-expected8] SKIPPED [ 95%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[ibis-2us-expected0] SKIPPED [ 95%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[pandas[pyarrow]-2q-expected8] XFAIL [ 96%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by_dst[pandas-2d-2020-10-27T02:00+0100] PASSED [ 97%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[sqlframe--2us-expected10] FAILED [ 97%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by_tz[pandas-2d-2024-01-03T05:45+0545] PASSED [ 98%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[pandas-13d-expected6] PASSED [ 98%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[pandas--2000ns-expected11] PASSED [ 99%]
+tests/expr_and_series/dt/offset_by_test.py::test_offset_by[pyarrow-3mo-expected7] XFAIL [100%]
+
+=================================== FAILURES ===================================
+DeprecationWarning: fetch_arrow_table() is deprecated, use to_arrow_table() instead.
+
+The above exception was the direct cause of the following exception:
+E   SystemError: <built-in function __import__> returned a result with an exception set
+/opt/conda/envs/testbed/lib/python3.11/site-packages/sqlframe/duckdb/dataframe.py:65: SystemError: <built-in function __import__> returned a result with an exception set
+DeprecationWarning: fetch_arrow_table() is deprecated, use to_arrow_table() instead.
+
+The above exception was the direct cause of the following exception:
+E   SystemError: <built-in function __import__> returned a result with an exception set
+/opt/conda/envs/testbed/lib/python3.11/site-packages/sqlframe/duckdb/dataframe.py:65: SystemError: <built-in function __import__> returned a result with an exception set
+DeprecationWarning: fetch_arrow_table() is deprecated, use to_arrow_table() instead.
+
+The above exception was the direct cause of the following exception:
+E   SystemError: <built-in function __import__> returned a result with an exception set
+/opt/conda/envs/testbed/lib/python3.11/site-packages/sqlframe/duckdb/dataframe.py:65: SystemError: <built-in function __import__> returned a result with an exception set
+DeprecationWarning: fetch_arrow_table() is deprecated, use to_arrow_table() instead.
+
+The above exception was the direct cause of the following exception:
+E   SystemError: <built-in function __import__> returned a result with an exception set
+/opt/conda/envs/testbed/lib/python3.11/site-packages/sqlframe/duckdb/dataframe.py:65: SystemError: <built-in function __import__> returned a result with an exception set
+DeprecationWarning: fetch_arrow_table() is deprecated, use to_arrow_table() instead.
+
+The above exception was the direct cause of the following exception:
+E   SystemError: <built-in function __import__> returned a result with an exception set
+/opt/conda/envs/testbed/lib/python3.11/site-packages/sqlframe/duckdb/dataframe.py:65: SystemError: <built-in function __import__> returned a result with an exception set
+DeprecationWarning: fetch_arrow_table() is deprecated, use to_arrow_table() instead.
+
+The above exception was the direct cause of the following exception:
+E   SystemError: <built-in function __import__> returned a result with an exception set
+/opt/conda/envs/testbed/lib/python3.11/site-packages/sqlframe/duckdb/dataframe.py:65: SystemError: <built-in function __import__> returned a result with an exception set
+DeprecationWarning: fetch_arrow_table() is deprecated, use to_arrow_table() instead.
+
+The above exception was the direct cause of the following exception:
+E   SystemError: <built-in function __import__> returned a result with an exception set
+/opt/conda/envs/testbed/lib/python3.11/site-packages/sqlframe/duckdb/dataframe.py:65: SystemError: <built-in function __import__> returned a result with an exception set
+DeprecationWarning: fetch_arrow_table() is deprecated, use to_arrow_table() instead.
+
+The above exception was the direct cause of the following exception:
+E   SystemError: <built-in function __import__> returned a result with an exception set
+/opt/conda/envs/testbed/lib/python3.11/site-packages/sqlframe/duckdb/dataframe.py:65: SystemError: <built-in function __import__> returned a result with an exception set
+E   _duckdb.BinderException: Binder Error: Could not choose a best candidate function for the function call "+(STRING_LITERAL, DATE)". In order to select one, please add explicit type casts.
+    	Candidate functions:
+    	+(INTERVAL, DATE) -> TIMESTAMP
+    	+(TIME, DATE) -> TIMESTAMP
+    	+(TIME WITH TIME ZONE, DATE) -> TIMESTAMP WITH TIME ZONE
+    	+(INTEGER, DATE) -> DATE
+/testbed/narwhals/_duckdb/dataframe.py:222: _duckdb.BinderException: Binder Error: Could not choose a best candidate function for the function call "+(STRING_LITERAL, DATE)". In order to select one, please add explicit type casts.
+DeprecationWarning: fetch_arrow_table() is deprecated, use to_arrow_table() instead.
+
+The above exception was the direct cause of the following exception:
+E   SystemError: <built-in function __import__> returned a result with an exception set
+/opt/conda/envs/testbed/lib/python3.11/site-packages/sqlframe/duckdb/dataframe.py:65: SystemError: <built-in function __import__> returned a result with an exception set
+DeprecationWarning: fetch_arrow_table() is deprecated, use to_arrow_table() instead.
+
+The above exception was the direct cause of the following exception:
+E   SystemError: <built-in function __import__> returned a result with an exception set
+/opt/conda/envs/testbed/lib/python3.11/site-packages/sqlframe/duckdb/dataframe.py:65: SystemError: <built-in function __import__> returned a result with an exception set
+DeprecationWarning: fetch_arrow_table() is deprecated, use to_arrow_table() instead.
+
+The above exception was the direct cause of the following exception:
+E   SystemError: <built-in function __import__> returned a result with an exception set
+/opt/conda/envs/testbed/lib/python3.11/site-packages/sqlframe/duckdb/dataframe.py:65: SystemError: <built-in function __import__> returned a result with an exception set
+DeprecationWarning: fetch_arrow_table() is deprecated, use to_arrow_table() instead.
+
+The above exception was the direct cause of the following exception:
+E   SystemError: <built-in function __import__> returned a result with an exception set
+/opt/conda/envs/testbed/lib/python3.11/site-packages/sqlframe/duckdb/dataframe.py:65: SystemError: <built-in function __import__> returned a result with an exception set
+DeprecationWarning: fetch_arrow_table() is deprecated, use to_arrow_table() instead.
+
+The above exception was the direct cause of the following exception:
+E   SystemError: <built-in function __import__> returned a result with an exception set
+/opt/conda/envs/testbed/lib/python3.11/site-packages/sqlframe/duckdb/dataframe.py:65: SystemError: <built-in function __import__> returned a result with an exception set
+DeprecationWarning: fetch_arrow_table() is deprecated, use to_arrow_table() instead.
+
+The above exception was the direct cause of the following exception:
+E   SystemError: <built-in function __import__> returned a result with an exception set
+/opt/conda/envs/testbed/lib/python3.11/site-packages/sqlframe/duckdb/dataframe.py:65: SystemError: <built-in function __import__> returned a result with an exception set
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by[pandas-7m-expected4]
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by[polars[eager]--2000ns-expected11]
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by[pyarrow-2000ns-expected1]
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by[duckdb-3mo-expected7]
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by[pandas[pyarrow]-2ms-expected2]
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by_tz[polars[eager]-7q-2025-10-01T05:45+0545]
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by[pyarrow-2ms-expected2]
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by_dst[pyarrow-2d-2020-10-27T02:00+0100]
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by_dst[polars[eager]-5mo-2021-03-25T02:00+0100]
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by_series[pandas]
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by[pandas[pyarrow]--13d-expected13]
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by[polars[eager]-13d-expected6]
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by_3471[pyarrow]
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by_tz[pandas-5y-2029-01-01T05:45+0545]
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by[pandas[pyarrow]-10s-expected3]
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by[pyarrow-7m-expected4]
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by[duckdb--13d-expected13]
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by_invalid_interval[pandas]
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by[pyarrow--13d-expected13]
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by[duckdb-2us-expected0]
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by[pyarrow-10s-expected3]
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by[pandas-10s-expected3]
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by_tz[polars[eager]-2d-2024-01-03T05:45+0545]
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by_series[polars[eager]]
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by[pandas[pyarrow]-2000ns-expected1]
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by_3471[polars[eager]]
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by_dst[polars[eager]-2d-2020-10-27T02:00+0100]
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by[polars[eager]-7h-expected5]
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by[pandas[pyarrow]-7m-expected4]
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by[duckdb--7h-expected12]
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by[polars[eager]-2us-expected0]
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by[pandas[pyarrow]--2us-expected10]
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by_invalid_interval[sqlframe]
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by_dst[pandas[pyarrow]-2d-2020-10-27T02:00+0100]
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by_tz[polars[eager]-5mo-2024-06-01T05:45+0545]
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by[pandas--3y-expected14]
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by[duckdb-2q-expected8]
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by[polars[eager]-3mo-expected7]
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by[duckdb-7h-expected5]
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by[duckdb--2us-expected10]
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by[pandas[pyarrow]--7h-expected12]
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by[pandas-2ms-expected2]
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by_invalid_interval[polars[eager]]
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by[pyarrow--2us-expected10]
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by[duckdb-13d-expected6]
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by_3471[pandas]
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by[duckdb--3y-expected14]
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by_dst[polars[eager]-1q-2021-01-25T02:00+0100]
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by[polars[eager]-2q-expected8]
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by_invalid_interval[pandas[pyarrow]]
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by[pandas-3y-expected9]
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by[pandas--7h-expected12]
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by[pandas-7h-expected5]
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by[pandas-3mo-expected7]
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by[polars[eager]--7h-expected12]
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by[pandas-2000ns-expected1]
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by[pyarrow-13d-expected6]
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by[polars[eager]-2ms-expected2]
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by_tz[pandas-5mo-2024-06-01T05:45+0545]
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by[polars[eager]--2us-expected10]
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by[duckdb-3y-expected9]
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by[pandas[pyarrow]-13d-expected6]
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by_tz[polars[eager]-5y-2029-01-01T05:45+0545]
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by[polars[eager]--3y-expected14]
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by[polars[eager]-10s-expected3]
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by_tz[pandas[pyarrow]-2d-2024-01-03T05:45+0545]
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by_3471[pandas[pyarrow]]
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by[pyarrow--7h-expected12]
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by[pyarrow-7h-expected5]
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by_tz[pandas-7q-2025-10-01T05:45+0545]
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by_series[pyarrow]
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by[pandas[pyarrow]--2000ns-expected11]
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by[pandas-2us-expected0]
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by[polars[eager]-3y-expected9]
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by[pandas--2us-expected10]
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by[pandas-2q-expected8]
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by_series[pandas[pyarrow]]
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by_date_pandas
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by_invalid_interval[duckdb]
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by[pyarrow-2us-expected0]
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by[duckdb-10s-expected3]
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by_dst[pandas-1q-2021-01-25T02:00+0100]
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by[pandas[pyarrow]-7h-expected5]
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by[polars[eager]-7m-expected4]
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by[pandas[pyarrow]-2us-expected0]
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by[polars[eager]--13d-expected13]
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by[duckdb-2ms-expected2]
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by[duckdb-7m-expected4]
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by_invalid_interval[pyarrow]
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by[polars[eager]-2000ns-expected1]
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by[pyarrow--2000ns-expected11]
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by_dst[pandas-5mo-2021-03-25T02:00+0100]
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by_tz[pyarrow-2d-2024-01-03T05:45+0545]
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by[pandas--13d-expected13]
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by_dst[pandas-2d-2020-10-27T02:00+0100]
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by_tz[pandas-2d-2024-01-03T05:45+0545]
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by[pandas-13d-expected6]
+PASSED tests/expr_and_series/dt/offset_by_test.py::test_offset_by[pandas--2000ns-expected11]
+SKIPPED [24] tests/conftest.py:228: could not import 'ibis': No module named 'ibis'
+XFAIL tests/expr_and_series/dt/offset_by_test.py::test_offset_by_tz[duckdb-5y-2029-01-01T05:45+0545]
+XFAIL tests/expr_and_series/dt/offset_by_test.py::test_offset_by[sqlframe--2000ns-expected11]
+XFAIL tests/expr_and_series/dt/offset_by_test.py::test_offset_by[duckdb--2000ns-expected11]
+XFAIL tests/expr_and_series/dt/offset_by_test.py::test_offset_by_tz[duckdb-5mo-2024-06-01T05:45+0545]
+XFAIL tests/expr_and_series/dt/offset_by_test.py::test_offset_by_tz[sqlframe-7q-2025-10-01T05:45+0545]
+XFAIL tests/expr_and_series/dt/offset_by_test.py::test_offset_by_dst[pyarrow-1q-2021-01-25T02:00+0100]
+XFAIL tests/expr_and_series/dt/offset_by_test.py::test_offset_by_tz[pyarrow-5y-2029-01-01T05:45+0545]
+XFAIL tests/expr_and_series/dt/offset_by_test.py::test_offset_by[sqlframe-2000ns-expected1]
+XFAIL tests/expr_and_series/dt/offset_by_test.py::test_offset_by[pandas[pyarrow]-3y-expected9]
+XFAIL tests/expr_and_series/dt/offset_by_test.py::test_offset_by_dst[sqlframe-2d-2020-10-27T02:00+0100]
+XFAIL tests/expr_and_series/dt/offset_by_test.py::test_offset_by[pandas[pyarrow]--3y-expected14]
+XFAIL tests/expr_and_series/dt/offset_by_test.py::test_offset_by[pyarrow-3y-expected9]
+XFAIL tests/expr_and_series/dt/offset_by_test.py::test_offset_by_tz[pyarrow-5mo-2024-06-01T05:45+0545]
+XFAIL tests/expr_and_series/dt/offset_by_test.py::test_offset_by_dst[pandas[pyarrow]-1q-2021-01-25T02:00+0100]
+XFAIL tests/expr_and_series/dt/offset_by_test.py::test_offset_by_dst[sqlframe-1q-2021-01-25T02:00+0100]
+XFAIL tests/expr_and_series/dt/offset_by_test.py::test_offset_by_tz[sqlframe-2d-2024-01-03T05:45+0545]
+XFAIL tests/expr_and_series/dt/offset_by_test.py::test_offset_by_tz[pandas[pyarrow]-5y-2029-01-01T05:45+0545]
+XFAIL tests/expr_and_series/dt/offset_by_test.py::test_offset_by_dst[duckdb-5mo-2021-03-25T02:00+0100]
+XFAIL tests/expr_and_series/dt/offset_by_test.py::test_offset_by_dst[sqlframe-5mo-2021-03-25T02:00+0100]
+XFAIL tests/expr_and_series/dt/offset_by_test.py::test_offset_by_tz[duckdb-7q-2025-10-01T05:45+0545]
+XFAIL tests/expr_and_series/dt/offset_by_test.py::test_offset_by[pyarrow--3y-expected14]
+XFAIL tests/expr_and_series/dt/offset_by_test.py::test_offset_by[pyarrow-2q-expected8]
+XFAIL tests/expr_and_series/dt/offset_by_test.py::test_offset_by_tz[pyarrow-7q-2025-10-01T05:45+0545]
+XFAIL tests/expr_and_series/dt/offset_by_test.py::test_offset_by_tz[sqlframe-5y-2029-01-01T05:45+0545]
+XFAIL tests/expr_and_series/dt/offset_by_test.py::test_offset_by_dst[pandas[pyarrow]-5mo-2021-03-25T02:00+0100]
+XFAIL tests/expr_and_series/dt/offset_by_test.py::test_offset_by_tz[sqlframe-5mo-2024-06-01T05:45+0545]
+XFAIL tests/expr_and_series/dt/offset_by_test.py::test_offset_by[duckdb-2000ns-expected1]
+XFAIL tests/expr_and_series/dt/offset_by_test.py::test_offset_by_tz[pandas[pyarrow]-5mo-2024-06-01T05:45+0545]
+XFAIL tests/expr_and_series/dt/offset_by_test.py::test_offset_by_dst[duckdb-2d-2020-10-27T02:00+0100]
+XFAIL tests/expr_and_series/dt/offset_by_test.py::test_offset_by_dst[pyarrow-5mo-2021-03-25T02:00+0100]
+XFAIL tests/expr_and_series/dt/offset_by_test.py::test_offset_by_tz[duckdb-2d-2024-01-03T05:45+0545]
+XFAIL tests/expr_and_series/dt/offset_by_test.py::test_offset_by[pandas[pyarrow]-3mo-expected7]
+XFAIL tests/expr_and_series/dt/offset_by_test.py::test_offset_by_dst[duckdb-1q-2021-01-25T02:00+0100]
+XFAIL tests/expr_and_series/dt/offset_by_test.py::test_offset_by_tz[pandas[pyarrow]-7q-2025-10-01T05:45+0545]
+XFAIL tests/expr_and_series/dt/offset_by_test.py::test_offset_by[pandas[pyarrow]-2q-expected8]
+XFAIL tests/expr_and_series/dt/offset_by_test.py::test_offset_by[pyarrow-3mo-expected7]
+FAILED tests/expr_and_series/dt/offset_by_test.py::test_offset_by[sqlframe-2q-expected8]
+FAILED tests/expr_and_series/dt/offset_by_test.py::test_offset_by[sqlframe-13d-expected6]
+FAILED tests/expr_and_series/dt/offset_by_test.py::test_offset_by[sqlframe-7h-expected5]
+FAILED tests/expr_and_series/dt/offset_by_test.py::test_offset_by[sqlframe--7h-expected12]
+FAILED tests/expr_and_series/dt/offset_by_test.py::test_offset_by[sqlframe-2us-expected0]
+FAILED tests/expr_and_series/dt/offset_by_test.py::test_offset_by[sqlframe-3mo-expected7]
+FAILED tests/expr_and_series/dt/offset_by_test.py::test_offset_by[sqlframe--3y-expected14]
+FAILED tests/expr_and_series/dt/offset_by_test.py::test_offset_by[sqlframe-2ms-expected2]
+FAILED tests/expr_and_series/dt/offset_by_test.py::test_offset_by_3471[duckdb]
+FAILED tests/expr_and_series/dt/offset_by_test.py::test_offset_by[sqlframe-7m-expected4]
+FAILED tests/expr_and_series/dt/offset_by_test.py::test_offset_by[sqlframe-10s-expected3]
+FAILED tests/expr_and_series/dt/offset_by_test.py::test_offset_by[sqlframe--13d-expected13]
+FAILED tests/expr_and_series/dt/offset_by_test.py::test_offset_by_3471[sqlframe]
+FAILED tests/expr_and_series/dt/offset_by_test.py::test_offset_by[sqlframe-3y-expected9]
+FAILED tests/expr_and_series/dt/offset_by_test.py::test_offset_by[sqlframe--2us-expected10]
+============ 15 failed, 98 passed, 24 skipped, 36 xfailed in 3.21s =============
+Updated 1 path from ce652b46
+SWE-rebench results:
+FAILED
