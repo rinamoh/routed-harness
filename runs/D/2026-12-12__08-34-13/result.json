@@ -1,0 +1,48 @@
+{
+    "schema_version": 1,
+    "id": "1cc39380-1124-4b94-ae4d-11753f58d96f",
+    "started_at": "2026-12-12T08:34:24.514551",
+    "updated_at": "2026-12-12T09:45:37.253177",
+    "finished_at": "2026-12-12T09:45:37.253177",
+    "n_total_trials": 7,
+    "stats": {
+        "n_completed_trials": 7,
+        "n_errored_trials": 0,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "pi__nvidia/nvidia/nemotron-3.5-lightning-30b-a3b__swe-rebench/swe-rebench-leaderboard": {
+                "n_trials": 7,
+                "n_errors": 0,
+                "metrics": [
+                    {
+                        "mean": 0.2857142857142857
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "reward": {
+                        "1.0": [
+                            "modelcontextprotocol__python-sdk__6B5NmXN",
+                            "delgan__loguru-1425__RwfpKPw"
+                        ],
+                        "0.0": [
+                            "narwhals-dev__narwhals-3478__VgvEjPs",
+                            "run-llama__llama_index-20748_int__FDr7SkS",
+                            "opsmill__infrahub-8407__ArckBGj",
+                            "con__nwb2bids-347_interface__o83yea7",
+                            "strands-agents__sdk-python-1719__962pV9s"
+                        ]
+                    }
+                },
+                "exception_stats": {}
+            }
+        },
+        "n_input_tokens": 2725529,
+        "n_cache_tokens": 1864169,
+        "n_output_tokens": 36183,
+        "cost_usd": 0.22697942499999998
+    }
+}

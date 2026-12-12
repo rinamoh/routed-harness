@@ -1,0 +1,1556 @@
+{
+  "schema_version": "ATIF-v1.7",
+  "session_id": "01a268c2-8fc9-7783-bde4-cdd95d78ae08",
+  "agent": {
+    "name": "pi",
+    "version": "1.8.0",
+    "model_name": "google/gemini-3.1-flash-lite"
+  },
+  "steps": [
+    {
+      "step_id": 1,
+      "timestamp": "2026-12-12T05:38:32.420Z",
+      "source": "user",
+      "message": "URL Parameters Not Decoded in Dynamic Resources\n### Initial Checks\n\n- [ ] I confirm that I'm using the latest version of MCP Python SDK\n- [x] I confirm that I searched for my issue in https://github.com/modelcontextprotocol/python-sdk/issues before opening this issue\n\n### Description\n\nDynamic URL resource parameters in MCP protocol are not automatically URL-decoded, causing encoded characters (like %20 for spaces and %C3%A9 for accented characters) to be passed as-is to resource handlers instead of their decoded equivalents.\n\n\nHere is a simple log for the bug: \n- **before**\n```\n2025-06-17 14:43:44,385 [INFO] kn-graph: Found 0 products matching 'stick%20correcteur%20teint%C3%A9%20anti-imperfections%20rechargeable%20au%20zinc' - (logger.py:226)\n```\n\n- **after explicit decode**\n```\n2025-06-17 14:55:10,173 [INFO] kn-graph: Found 10 products matching 'stick correcteur teint\u00e9 anti-imperfections rechargeable au zinc' - (logger.py:226)\n```\n\n### Example Code\n\n```Python\n@mcp.resource(\"products://search/{product_identifier}\")\n    def find_similar_products(product_identifier: str):\n        \"\"\"\n        Find similar products based on a given product identifier.\n        :param product_identifier: The identifier of the product (product name or code).\n        :return: Similar products or an error message if none are found.\n        \"\"\"\n        print(product_identifier)\n        \"\"\"\n         -- walkaround: explicit decoding\n        from urllib.parse import unquote\n        print(unquote(product_identifier))\n        \"\"\"\n```\n\n### Python & MCP Python SDK\n\n```Text\n# uv pip list | grep \"mcp\"\nmcp                          1.9.2\n# python --version\nPython 3.13.4\n```",
+      "extra": {
+        "pi_event_id": "6b4390a3",
+        "pi_parent_id": "a8fd980d"
+      }
+    },
+    {
+      "step_id": 2,
+      "timestamp": "2026-12-12T05:40:13.486Z",
+      "source": "agent",
+      "model_name": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+      "message": "",
+      "reasoning_content": "The user is reporting an issue with MCP Python SDK where URL parameters in dynamic resources are not being URL-decoded automatically. They want the SDK to decode URL parameters like `%20` to space and `%C3%A9` to `\u00e9`.\n\nLet me first explore the codebase to understand how resources and URL parameters are handled. I need to find where resource URL patterns are parsed and where the parameters are passed to handler functions.\n\nLet me start by exploring the repository structure.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-3cda8ab6-6d9a-4a51-b910-e6a09fcf88b2",
+          "function_name": "bash",
+          "arguments": {
+            "command": "find / -name \"*.py\" -path \"*/mcp/*\" | head -30"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-3cda8ab6-6d9a-4a51-b910-e6a09fcf88b2",
+            "content": "/testbed/src/mcp/os/win32/utilities.py\n/testbed/src/mcp/os/win32/__init__.py\n/testbed/src/mcp/os/__init__.py\n/testbed/src/mcp/os/posix/utilities.py\n/testbed/src/mcp/os/posix/__init__.py\n/testbed/src/mcp/shared/context.py\n/testbed/src/mcp/shared/auth_utils.py\n/testbed/src/mcp/shared/version.py\n/testbed/src/mcp/shared/auth.py\n/testbed/src/mcp/shared/metadata_utils.py\n/testbed/src/mcp/shared/experimental/__init__.py\n/testbed/src/mcp/shared/experimental/tasks/context.py\n/testbed/src/mcp/shared/experimental/tasks/capabilities.py\n/testbed/src/mcp/shared/experimental/tasks/store.py\n/testbed/src/mcp/shared/experimental/tasks/in_memory_task_store.py\n/testbed/src/mcp/shared/experimental/tasks/polling.py\n/testbed/src/mcp/shared/experimental/tasks/resolver.py\n/testbed/src/mcp/shared/experimental/tasks/__init__.py\n/testbed/src/mcp/shared/experimental/tasks/helpers.py\n/testbed/src/mcp/shared/experimental/tasks/message_queue.py\n/testbed/src/mcp/shared/memory.py\n/testbed/src/mcp/shared/__init__.py\n/testbed/src/mcp/shared/_httpx_utils.py\n/testbed/src/mcp/shared/exceptions.py\n/testbed/src/mcp/shared/message.py\n/testbed/src/mcp/shared/session.py\n/testbed/src/mcp/shared/progress.py\n/testbed/src/mcp/shared/tool_name_validation.py\n/testbed/src/mcp/shared/response_router.py\n/testbed/src/mcp/server/stdio.py",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 2001,
+        "completion_tokens": 141,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 96,
+          "pi_total_tokens": 2142
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "20b5c75b",
+        "pi_parent_id": "6b4390a3",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-524960d1-38b2-4796-a62b-089a2a27e933",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 3,
+      "timestamp": "2026-12-12T05:40:17.691Z",
+      "source": "agent",
+      "model_name": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+      "message": "",
+      "reasoning_content": "Let me explore more to find where resources are handled, especially the routing/URL parameter handling.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-1505fe7a-239f-4ea5-b92a-10f237a9b819",
+          "function_name": "bash",
+          "arguments": {
+            "command": "find / -name \"*.py\" -path \"*/mcp/*\" | grep -v __pycache__ | grep -v \".pyc\""
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-1505fe7a-239f-4ea5-b92a-10f237a9b819",
+            "content": "/testbed/src/mcp/os/win32/utilities.py\n/testbed/src/mcp/os/win32/__init__.py\n/testbed/src/mcp/os/__init__.py\n/testbed/src/mcp/os/posix/utilities.py\n/testbed/src/mcp/os/posix/__init__.py\n/testbed/src/mcp/shared/context.py\n/testbed/src/mcp/shared/auth_utils.py\n/testbed/src/mcp/shared/version.py\n/testbed/src/mcp/shared/auth.py\n/testbed/src/mcp/shared/metadata_utils.py\n/testbed/src/mcp/shared/experimental/__init__.py\n/testbed/src/mcp/shared/experimental/tasks/context.py\n/testbed/src/mcp/shared/experimental/tasks/capabilities.py\n/testbed/src/mcp/shared/experimental/tasks/store.py\n/testbed/src/mcp/shared/experimental/tasks/in_memory_task_store.py\n/testbed/src/mcp/shared/experimental/tasks/polling.py\n/testbed/src/mcp/shared/experimental/tasks/resolver.py\n/testbed/src/mcp/shared/experimental/tasks/__init__.py\n/testbed/src/mcp/shared/experimental/tasks/helpers.py\n/testbed/src/mcp/shared/experimental/tasks/message_queue.py\n/testbed/src/mcp/shared/memory.py\n/testbed/src/mcp/shared/__init__.py\n/testbed/src/mcp/shared/_httpx_utils.py\n/testbed/src/mcp/shared/exceptions.py\n/testbed/src/mcp/shared/message.py\n/testbed/src/mcp/shared/session.py\n/testbed/src/mcp/shared/progress.py\n/testbed/src/mcp/shared/tool_name_validation.py\n/testbed/src/mcp/shared/response_router.py\n/testbed/src/mcp/server/stdio.py\n/testbed/src/mcp/server/elicitation.py\n/testbed/src/mcp/server/transport_security.py\n/testbed/src/mcp/server/streamable_http.py\n/testbed/src/mcp/server/validation.py\n/testbed/src/mcp/server/experimental/request_context.py\n/testbed/src/mcp/server/experimental/task_support.py\n/testbed/src/mcp/server/experimental/task_result_handler.py\n/testbed/src/mcp/server/experimental/__init__.py\n/testbed/src/mcp/server/experimental/session_features.py\n/testbed/src/mcp/server/experimental/task_context.py\n/testbed/src/mcp/server/fastmcp/utilities/logging.py\n/testbed/src/mcp/server/fastmcp/utilities/func_metadata.py\n/testbed/src/mcp/server/fastmcp/utilities/__init__.py\n/testbed/src/mcp/server/fastmcp/utilities/context_injection.py\n/testbed/src/mcp/server/fastmcp/utilities/types.py\n/testbed/src/mcp/server/fastmcp/server.py\n/testbed/src/mcp/server/fastmcp/resources/base.py\n/testbed/src/mcp/server/fastmcp/resources/resource_manager.py\n/testbed/src/mcp/server/fastmcp/resources/__init__.py\n/testbed/src/mcp/server/fastmcp/resources/templates.py\n/testbed/src/mcp/server/fastmcp/resources/types.py\n/testbed/src/mcp/server/fastmcp/__init__.py\n/testbed/src/mcp/server/fastmcp/exceptions.py\n/testbed/src/mcp/server/fastmcp/prompts/base.py\n/testbed/src/mcp/server/fastmcp/prompts/__init__.py\n/testbed/src/mcp/server/fastmcp/prompts/manager.py\n/testbed/src/mcp/server/fastmcp/tools/base.py\n/testbed/src/mcp/server/fastmcp/tools/__init__.py\n/testbed/src/mcp/server/fastmcp/tools/tool_manager.py\n/testbed/src/mcp/server/auth/middleware/__init__.py\n/testbed/src/mcp/server/auth/middleware/client_auth.py\n/testbed/src/mcp/server/auth/middleware/auth_context.py\n/testbed/src/mcp/server/auth/middleware/bearer_auth.py\n/testbed/src/mcp/server/auth/json_response.py\n/testbed/src/mcp/server/auth/routes.py\n/testbed/src/mcp/server/auth/handlers/revoke.py\n/testbed/src/mcp/server/auth/handlers/authorize.py\n/testbed/src/mcp/server/auth/handlers/__init__.py\n/testbed/src/mcp/server/auth/handlers/token.py\n/testbed/src/mcp/server/auth/handlers/metadata.py\n/testbed/src/mcp/server/auth/handlers/register.py\n/testbed/src/mcp/server/auth/__init__.py\n/testbed/src/mcp/server/auth/settings.py\n/testbed/src/mcp/server/auth/provider.py\n/testbed/src/mcp/server/auth/errors.py\n/testbed/src/mcp/server/__init__.py\n/testbed/src/mcp/server/websocket.py\n/testbed/src/mcp/server/__main__.py\n/testbed/src/mcp/server/session.py\n/testbed/src/mcp/server/models.py\n/testbed/src/mcp/server/sse.py\n/testbed/src/mcp/server/lowlevel/func_inspection.py\n/testbed/src/mcp/server/lowlevel/server.py\n/testbed/src/mcp/server/lowlevel/experimental.py\n/testbed/src/mcp/server/lowlevel/helper_types.py\n/testbed/src/mcp/server/lowlevel/__init__.py\n/testbed/src/mcp/server/streamable_http_manager.py\n/testbed/src/mcp/__init__.py\n/testbed/src/mcp/client/streamable_http.py\n/testbed/src/mcp/client/session_group.py\n/testbed/src/mcp/client/stdio/__init__.py\n/testbed/src/mcp/client/experimental/task_handlers.py\n/testbed/src/mcp/client/experimental/tasks.py\n/testbed/src/mcp/client/experimental/__init__.py\n/testbed/src/mcp/client/auth/oauth2.py\n/testbed/src/mcp/client/auth/utils.py\n/testbed/src/mcp/client/auth/__init__.py\n/testbed/src/mcp/client/auth/exceptions.py\n/testbed/src/mcp/client/auth/extensions/client_credentials.py\n/testbed/src/mcp/client/auth/extensions/__init__.py\n/testbed/src/mcp/client/__init__.py\n/testbed/src/mcp/client/websocket.py\n/testbed/src/mcp/client/__main__.py\n/testbed/src/mcp/client/session.py\n/testbed/src/mcp/client/sse.py\n/testbed/src/mcp/cli/__init__.py\n/testbed/src/mcp/cli/claude.py\n/testbed/src/mcp/cli/cli.py\n/testbed/src/mcp/types.py",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 2517,
+        "completion_tokens": 74,
+        "cached_tokens": 2112,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 19,
+          "pi_total_tokens": 2591
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "a9366628",
+        "pi_parent_id": "88c31da8",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-006378c0-78fa-41d8-af4e-42b83f7daa2a",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 4,
+      "timestamp": "2026-12-12T05:40:19.732Z",
+      "source": "agent",
+      "model_name": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+      "message": "",
+      "reasoning_content": "Now let me look at the resource manager and how URL parameters are handled. The key files seem to be:\n- `/testbed/src/mcp/server/fastmcp/resources/resource_manager.py`\n- `/testbed/src/mcp/server/fastmcp/resources/base.py`\n- `/testbed/src/mcp/server/fastmcp/resources/types.py`\n\nLet me also check how routing works - maybe in the server lowlevel or streamable_http modules.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-af426a0a-b677-401f-847b-124a699bb166",
+          "function_name": "read",
+          "arguments": {
+            "path": "/testbed/src/mcp/server/fastmcp/resources/resource_manager.py"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-af426a0a-b677-401f-847b-124a699bb166",
+            "content": "\"\"\"Resource manager functionality.\"\"\"\n\nfrom __future__ import annotations\n\nfrom collections.abc import Callable\nfrom typing import TYPE_CHECKING, Any\n\nfrom pydantic import AnyUrl\n\nfrom mcp.server.fastmcp.resources.base import Resource\nfrom mcp.server.fastmcp.resources.templates import ResourceTemplate\nfrom mcp.server.fastmcp.utilities.logging import get_logger\nfrom mcp.types import Annotations, Icon\n\nif TYPE_CHECKING:\n    from mcp.server.fastmcp.server import Context\n    from mcp.server.session import ServerSessionT\n    from mcp.shared.context import LifespanContextT, RequestT\n\nlogger = get_logger(__name__)\n\n\nclass ResourceManager:\n    \"\"\"Manages FastMCP resources.\"\"\"\n\n    def __init__(self, warn_on_duplicate_resources: bool = True):\n        self._resources: dict[str, Resource] = {}\n        self._templates: dict[str, ResourceTemplate] = {}\n        self.warn_on_duplicate_resources = warn_on_duplicate_resources\n\n    def add_resource(self, resource: Resource) -> Resource:\n        \"\"\"Add a resource to the manager.\n\n        Args:\n            resource: A Resource instance to add\n\n        Returns:\n            The added resource. If a resource with the same URI already exists,\n            returns the existing resource.\n        \"\"\"\n        logger.debug(\n            \"Adding resource\",\n            extra={\n                \"uri\": resource.uri,\n                \"type\": type(resource).__name__,\n                \"resource_name\": resource.name,\n            },\n        )\n        existing = self._resources.get(str(resource.uri))\n        if existing:\n            if self.warn_on_duplicate_resources:\n                logger.warning(f\"Resource already exists: {resource.uri}\")\n            return existing\n        self._resources[str(resource.uri)] = resource\n        return resource\n\n    def add_template(\n        self,\n        fn: Callable[..., Any],\n        uri_template: str,\n        name: str | None = None,\n        title: str | None = None,\n        description: str | None = None,\n        mime_type: str | None = None,\n        icons: list[Icon] | None = None,\n        annotations: Annotations | None = None,\n        meta: dict[str, Any] | None = None,\n    ) -> ResourceTemplate:\n        \"\"\"Add a template from a function.\"\"\"\n        template = ResourceTemplate.from_function(\n            fn,\n            uri_template=uri_template,\n            name=name,\n            title=title,\n            description=description,\n            mime_type=mime_type,\n            icons=icons,\n            annotations=annotations,\n            meta=meta,\n        )\n        self._templates[template.uri_template] = template\n        return template\n\n    async def get_resource(\n        self,\n        uri: AnyUrl | str,\n        context: Context[ServerSessionT, LifespanContextT, RequestT] | None = None,\n    ) -> Resource | None:\n        \"\"\"Get resource by URI, checking concrete resources first, then templates.\"\"\"\n        uri_str = str(uri)\n        logger.debug(\"Getting resource\", extra={\"uri\": uri_str})\n\n        # First check concrete resources\n        if resource := self._resources.get(uri_str):\n            return resource\n\n        # Then check templates\n        for template in self._templates.values():\n            if params := template.matches(uri_str):\n                try:\n                    return await template.create_resource(uri_str, params, context=context)\n                except Exception as e:  # pragma: no cover\n                    raise ValueError(f\"Error creating resource from template: {e}\")\n\n        raise ValueError(f\"Unknown resource: {uri}\")\n\n    def list_resources(self) -> list[Resource]:\n        \"\"\"List all registered resources.\"\"\"\n        logger.debug(\"Listing resources\", extra={\"count\": len(self._resources)})\n        return list(self._resources.values())\n\n    def list_templates(self) -> list[ResourceTemplate]:\n        \"\"\"List all registered templates.\"\"\"\n        logger.debug(\"Listing templates\", extra={\"count\": len(self._templates)})\n        return list(self._templates.values())",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 3971,
+        "completion_tokens": 130,
+        "cached_tokens": 2112,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 91,
+          "pi_total_tokens": 4101
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "34a83c42",
+        "pi_parent_id": "1cb8bc7b",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-1462fb0e-ad8a-4f22-80d2-ba615d5aedc6",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 5,
+      "timestamp": "2026-12-12T05:40:21.042Z",
+      "source": "agent",
+      "model_name": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+      "message": "",
+      "reasoning_content": "Now let me look at the ResourceTemplate class which handles the URI template matching and parameter extraction.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-7614e7fa-c773-49b7-aeba-c2853e19ea7f",
+          "function_name": "read",
+          "arguments": {
+            "path": "/testbed/src/mcp/server/fastmcp/resources/templates.py"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-7614e7fa-c773-49b7-aeba-c2853e19ea7f",
+            "content": "\"\"\"Resource template functionality.\"\"\"\n\nfrom __future__ import annotations\n\nimport inspect\nimport re\nfrom collections.abc import Callable\nfrom typing import TYPE_CHECKING, Any\n\nfrom pydantic import BaseModel, Field, validate_call\n\nfrom mcp.server.fastmcp.resources.types import FunctionResource, Resource\nfrom mcp.server.fastmcp.utilities.context_injection import find_context_parameter, inject_context\nfrom mcp.server.fastmcp.utilities.func_metadata import func_metadata\nfrom mcp.types import Annotations, Icon\n\nif TYPE_CHECKING:\n    from mcp.server.fastmcp.server import Context\n    from mcp.server.session import ServerSessionT\n    from mcp.shared.context import LifespanContextT, RequestT\n\n\nclass ResourceTemplate(BaseModel):\n    \"\"\"A template for dynamically creating resources.\"\"\"\n\n    uri_template: str = Field(description=\"URI template with parameters (e.g. weather://{city}/current)\")\n    name: str = Field(description=\"Name of the resource\")\n    title: str | None = Field(description=\"Human-readable title of the resource\", default=None)\n    description: str | None = Field(description=\"Description of what the resource does\")\n    mime_type: str = Field(default=\"text/plain\", description=\"MIME type of the resource content\")\n    icons: list[Icon] | None = Field(default=None, description=\"Optional list of icons for the resource template\")\n    annotations: Annotations | None = Field(default=None, description=\"Optional annotations for the resource template\")\n    meta: dict[str, Any] | None = Field(default=None, description=\"Optional metadata for this resource template\")\n    fn: Callable[..., Any] = Field(exclude=True)\n    parameters: dict[str, Any] = Field(description=\"JSON schema for function parameters\")\n    context_kwarg: str | None = Field(None, description=\"Name of the kwarg that should receive context\")\n\n    @classmethod\n    def from_function(\n        cls,\n        fn: Callable[..., Any],\n        uri_template: str,\n        name: str | None = None,\n        title: str | None = None,\n        description: str | None = None,\n        mime_type: str | None = None,\n        icons: list[Icon] | None = None,\n        annotations: Annotations | None = None,\n        meta: dict[str, Any] | None = None,\n        context_kwarg: str | None = None,\n    ) -> ResourceTemplate:\n        \"\"\"Create a template from a function.\"\"\"\n        func_name = name or fn.__name__\n        if func_name == \"<lambda>\":\n            raise ValueError(\"You must provide a name for lambda functions\")  # pragma: no cover\n\n        # Find context parameter if it exists\n        if context_kwarg is None:  # pragma: no branch\n            context_kwarg = find_context_parameter(fn)\n\n        # Get schema from func_metadata, excluding context parameter\n        func_arg_metadata = func_metadata(\n            fn,\n            skip_names=[context_kwarg] if context_kwarg is not None else [],\n        )\n        parameters = func_arg_metadata.arg_model.model_json_schema()\n\n        # ensure the arguments are properly cast\n        fn = validate_call(fn)\n\n        return cls(\n            uri_template=uri_template,\n            name=func_name,\n            title=title,\n            description=description or fn.__doc__ or \"\",\n            mime_type=mime_type or \"text/plain\",\n            icons=icons,\n            annotations=annotations,\n            meta=meta,\n            fn=fn,\n            parameters=parameters,\n            context_kwarg=context_kwarg,\n        )\n\n    def matches(self, uri: str) -> dict[str, Any] | None:\n        \"\"\"Check if URI matches template and extract parameters.\"\"\"\n        # Convert template to regex pattern\n        pattern = self.uri_template.replace(\"{\", \"(?P<\").replace(\"}\", \">[^/]+)\")\n        match = re.match(f\"^{pattern}$\", uri)\n        if match:\n            return match.groupdict()\n        return None\n\n    async def create_resource(\n        self,\n        uri: str,\n        params: dict[str, Any],\n        context: Context[ServerSessionT, LifespanContextT, RequestT] | None = None,\n    ) -> Resource:\n        \"\"\"Create a resource from the template with the given parameters.\"\"\"\n        try:\n            # Add context to params if needed\n            params = inject_context(self.fn, params, context, self.context_kwarg)\n\n            # Call function and check if result is a coroutine\n            result = self.fn(**params)\n            if inspect.iscoroutine(result):\n                result = await result\n\n            return FunctionResource(\n                uri=uri,  # type: ignore\n                name=self.name,\n                title=self.title,\n                description=self.description,\n                mime_type=self.mime_type,\n                icons=self.icons,\n                annotations=self.annotations,\n                meta=self.meta,\n                fn=lambda: result,  # Capture result in closure\n            )\n        except Exception as e:\n            raise ValueError(f\"Error creating resource from template: {e}\")",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 4955,
+        "completion_tokens": 57,
+        "cached_tokens": 2112,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 19,
+          "pi_total_tokens": 5012
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "964a407e",
+        "pi_parent_id": "12c18fb8",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-da2436de-d601-4d90-bf36-8999dd072496",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 6,
+      "timestamp": "2026-12-12T05:40:24.152Z",
+      "source": "agent",
+      "model_name": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+      "message": "",
+      "reasoning_content": "Now I see the `matches` method which extracts parameters from the URI template. The parameters are extracted using regex, but they're not being URL-decoded. Let me also check how the URI comes in - it might already be partially decoded or fully encoded.\n\nLet me check how resources are fetched and where the parameters come from. Let me also look at the streamable HTTP manager to see how URIs are parsed.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-fab85060-1a4d-4ca8-8595-c0211f22af96",
+          "function_name": "read",
+          "arguments": {
+            "path": "/testbed/src/mcp/server/streamable_http_manager.py"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-fab85060-1a4d-4ca8-8595-c0211f22af96",
+            "content": "\"\"\"StreamableHTTP Session Manager for MCP servers.\"\"\"\n\nfrom __future__ import annotations\n\nimport contextlib\nimport logging\nfrom collections.abc import AsyncIterator\nfrom http import HTTPStatus\nfrom typing import Any\nfrom uuid import uuid4\n\nimport anyio\nfrom anyio.abc import TaskStatus\nfrom starlette.requests import Request\nfrom starlette.responses import Response\nfrom starlette.types import Receive, Scope, Send\n\nfrom mcp.server.lowlevel.server import Server as MCPServer\nfrom mcp.server.streamable_http import (\n    MCP_SESSION_ID_HEADER,\n    EventStore,\n    StreamableHTTPServerTransport,\n)\nfrom mcp.server.transport_security import TransportSecuritySettings\nfrom mcp.types import INVALID_REQUEST, ErrorData, JSONRPCError\n\nlogger = logging.getLogger(__name__)\n\n\nclass StreamableHTTPSessionManager:\n    \"\"\"\n    Manages StreamableHTTP sessions with optional resumability via event store.\n\n    This class abstracts away the complexity of session management, event storage,\n    and request handling for StreamableHTTP transports. It handles:\n\n    1. Session tracking for clients\n    2. Resumability via an optional event store\n    3. Connection management and lifecycle\n    4. Request handling and transport setup\n\n    Important: Only one StreamableHTTPSessionManager instance should be created\n    per application. The instance cannot be reused after its run() context has\n    completed. If you need to restart the manager, create a new instance.\n\n    Args:\n        app: The MCP server instance\n        event_store: Optional event store for resumability support.\n                     If provided, enables resumable connections where clients\n                     can reconnect and receive missed events.\n                     If None, sessions are still tracked but not resumable.\n        json_response: Whether to use JSON responses instead of SSE streams\n        stateless: If True, creates a completely fresh transport for each request\n                   with no session tracking or state persistence between requests.\n        security_settings: Optional transport security settings.\n        retry_interval: Retry interval in milliseconds to suggest to clients in SSE\n                       retry field. Used for SSE polling behavior.\n    \"\"\"\n\n    def __init__(\n        self,\n        app: MCPServer[Any, Any],\n        event_store: EventStore | None = None,\n        json_response: bool = False,\n        stateless: bool = False,\n        security_settings: TransportSecuritySettings | None = None,\n        retry_interval: int | None = None,\n    ):\n        self.app = app\n        self.event_store = event_store\n        self.json_response = json_response\n        self.stateless = stateless\n        self.security_settings = security_settings\n        self.retry_interval = retry_interval\n\n        # Session tracking (only used if not stateless)\n        self._session_creation_lock = anyio.Lock()\n        self._server_instances: dict[str, StreamableHTTPServerTransport] = {}\n\n        # The task group will be set during lifespan\n        self._task_group = None\n        # Thread-safe tracking of run() calls\n        self._run_lock = anyio.Lock()\n        self._has_started = False\n\n    @contextlib.asynccontextmanager\n    async def run(self) -> AsyncIterator[None]:\n        \"\"\"\n        Run the session manager with proper lifecycle management.\n\n        This creates and manages the task group for all session operations.\n\n        Important: This method can only be called once per instance. The same\n        StreamableHTTPSessionManager instance cannot be reused after this\n        context manager exits. Create a new instance if you need to restart.\n\n        Use this in the lifespan context manager of your Starlette app:\n\n        @contextlib.asynccontextmanager\n        async def lifespan(app: Starlette) -> AsyncIterator[None]:\n            async with session_manager.run():\n                yield\n        \"\"\"\n        # Thread-safe check to ensure run() is only called once\n        async with self._run_lock:\n            if self._has_started:\n                raise RuntimeError(\n                    \"StreamableHTTPSessionManager .run() can only be called \"\n                    \"once per instance. Create a new instance if you need to run again.\"\n                )\n            self._has_started = True\n\n        async with anyio.create_task_group() as tg:\n            # Store the task group for later use\n            self._task_group = tg\n            logger.info(\"StreamableHTTP session manager started\")\n            try:\n                yield  # Let the application run\n            finally:\n                logger.info(\"StreamableHTTP session manager shutting down\")\n                # Cancel task group to stop all spawned tasks\n                tg.cancel_scope.cancel()\n                self._task_group = None\n                # Clear any remaining server instances\n                self._server_instances.clear()\n\n    async def handle_request(\n        self,\n        scope: Scope,\n        receive: Receive,\n        send: Send,\n    ) -> None:\n        \"\"\"\n        Process ASGI request with proper session handling and transport setup.\n\n        Dispatches to the appropriate handler based on stateless mode.\n\n        Args:\n            scope: ASGI scope\n            receive: ASGI receive function\n            send: ASGI send function\n        \"\"\"\n        if self._task_group is None:\n            raise RuntimeError(\"Task group is not initialized. Make sure to use run().\")\n\n        # Dispatch to the appropriate handler\n        if self.stateless:\n            await self._handle_stateless_request(scope, receive, send)\n        else:\n            await self._handle_stateful_request(scope, receive, send)\n\n    async def _handle_stateless_request(\n        self,\n        scope: Scope,\n        receive: Receive,\n        send: Send,\n    ) -> None:\n        \"\"\"\n        Process request in stateless mode - creating a new transport for each request.\n\n        Args:\n            scope: ASGI scope\n            receive: ASGI receive function\n            send: ASGI send function\n        \"\"\"\n        logger.debug(\"Stateless mode: Creating new transport for this request\")\n        # No session ID needed in stateless mode\n        http_transport = StreamableHTTPServerTransport(\n            mcp_session_id=None,  # No session tracking in stateless mode\n            is_json_response_enabled=self.json_response,\n            event_store=None,  # No event store in stateless mode\n            security_settings=self.security_settings,\n        )\n\n        # Start server in a new task\n        async def run_stateless_server(*, task_status: TaskStatus[None] = anyio.TASK_STATUS_IGNORED):\n            async with http_transport.connect() as streams:\n                read_stream, write_stream = streams\n                task_status.started()\n                try:\n                    await self.app.run(\n                        read_stream,\n                        write_stream,\n                        self.app.create_initialization_options(),\n                        stateless=True,\n                    )\n                except Exception:  # pragma: no cover\n                    logger.exception(\"Stateless session crashed\")\n\n        # Assert task group is not None for type checking\n        assert self._task_group is not None\n        # Start the server task\n        await self._task_group.start(run_stateless_server)\n\n        # Handle the HTTP request and return the response\n        await http_transport.handle_request(scope, receive, send)\n\n        # Terminate the transport after the request is handled\n        await http_transport.terminate()\n\n    async def _handle_stateful_request(\n        self,\n        scope: Scope,\n        receive: Receive,\n        send: Send,\n    ) -> None:\n        \"\"\"\n        Process request in stateful mode - maintaining session state between requests.\n\n        Args:\n            scope: ASGI scope\n            receive: ASGI receive function\n            send: ASGI send function\n        \"\"\"\n        request = Request(scope, receive)\n        request_mcp_session_id = request.headers.get(MCP_SESSION_ID_HEADER)\n\n        # Existing session case\n        if request_mcp_session_id is not None and request_mcp_session_id in self._server_instances:  # pragma: no cover\n            transport = self._server_instances[request_mcp_session_id]\n            logger.debug(\"Session already exists, handling request directly\")\n            await transport.handle_request(scope, receive, send)\n            return\n\n        if request_mcp_session_id is None:\n            # New session case\n            logger.debug(\"Creating new transport\")\n            async with self._session_creation_lock:\n                new_session_id = uuid4().hex\n                http_transport = StreamableHTTPServerTransport(\n                    mcp_session_id=new_session_id,\n                    is_json_response_enabled=self.json_response,\n                    event_store=self.event_store,  # May be None (no resumability)\n                    security_settings=self.security_settings,\n                    retry_interval=self.retry_interval,\n                )\n\n                assert http_transport.mcp_session_id is not None\n                self._server_instances[http_transport.mcp_session_id] = http_transport\n                logger.info(f\"Created new transport with session ID: {new_session_id}\")\n\n                # Define the server runner\n                async def run_server(*, task_status: TaskStatus[None] = anyio.TASK_STATUS_IGNORED) -> None:\n                    async with http_transport.connect() as streams:\n                        read_stream, write_stream = streams\n                        task_status.started()\n                        try:\n                            await self.app.run(\n                                read_stream,\n                                write_stream,\n                                self.app.create_initialization_options(),\n                                stateless=False,  # Stateful mode\n                            )\n                        except Exception as e:\n                            logger.error(\n                                f\"Session {http_transport.mcp_session_id} crashed: {e}\",\n                                exc_info=True,\n                            )\n                        finally:\n                            # Only remove from instances if not terminated\n                            if (  # pragma: no branch\n                                http_transport.mcp_session_id\n                                and http_transport.mcp_session_id in self._server_instances\n                                and not http_transport.is_terminated\n                            ):\n                                logger.info(\n                                    \"Cleaning up crashed session \"\n                                    f\"{http_transport.mcp_session_id} from \"\n                                    \"active instances.\"\n                                )\n                                del self._server_instances[http_transport.mcp_session_id]\n\n                # Assert task group is not None for type checking\n                assert self._task_group is not None\n                # Start the server task\n                await self._task_group.start(run_server)\n\n                # Handle the HTTP request and return the response\n                await http_transport.handle_request(scope, receive, send)\n        else:\n            # Unknown or expired session ID - return 404 per MCP spec\n            # TODO: Align error code once spec clarifies\n            # See: https://github.com/modelcontextprotocol/python-sdk/issues/1821\n            error_response = JSONRPCError(\n                jsonrpc=\"2.0\",\n                id=\"server-error\",\n                error=ErrorData(\n                    code=INVALID_REQUEST,\n                    message=\"Session not found\",\n                ),\n            )\n            response = Response(\n                content=error_response.model_dump_json(by_alias=True, exclude_none=True),\n                status_code=HTTPStatus.NOT_FOUND,\n                media_type=\"application/json\",\n            )\n            await response(scope, receive, send)",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 6088,
+        "completion_tokens": 121,
+        "cached_tokens": 4224,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 84,
+          "pi_total_tokens": 6209
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "5f986fdf",
+        "pi_parent_id": "572c3fee",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-4a47eca1-1da1-4a39-844a-2b7af4835aad",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 7,
+      "timestamp": "2026-12-12T05:40:25.889Z",
+      "source": "agent",
+      "model_name": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+      "message": "",
+      "reasoning_content": "Now let me check the streamable_http module to see how requests are handled and how the URI is extracted.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-cbebe98a-cbf8-4b9c-820f-396d962f9b94",
+          "function_name": "bash",
+          "arguments": {
+            "command": "find / -name \"streamable_http.py\" -path \"*/mcp/*\""
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-cbebe98a-cbf8-4b9c-820f-396d962f9b94",
+            "content": "/testbed/src/mcp/server/streamable_http.py\n/testbed/src/mcp/client/streamable_http.py",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 8528,
+        "completion_tokens": 63,
+        "cached_tokens": 4224,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 22,
+          "pi_total_tokens": 8591
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "c5589b31",
+        "pi_parent_id": "eb64032a",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-8fcf246d-2499-4f62-8a5b-88e62abf59d2",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 8,
+      "timestamp": "2026-12-12T05:40:26.697Z",
+      "source": "agent",
+      "model_name": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "727cedab",
+        "pi_parent_id": "8b379f68",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    },
+    {
+      "step_id": 9,
+      "timestamp": "2026-12-12T05:40:37.201Z",
+      "source": "agent",
+      "model_name": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "8ef4c211",
+        "pi_parent_id": "312b95ec",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    },
+    {
+      "step_id": 10,
+      "timestamp": "2026-12-12T05:40:59.360Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.1-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_16007497805827688117",
+          "function_name": "read",
+          "arguments": {
+            "limit": 100,
+            "offset": 1,
+            "path": "/testbed/src/mcp/server/streamable_http.py"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_16007497805827688117",
+            "content": "\"\"\"\nStreamableHTTP Server Transport Module\n\nThis module implements an HTTP transport layer with Streamable HTTP.\n\nThe transport handles bidirectional communication using HTTP requests and\nresponses, with streaming support for long-running operations.\n\"\"\"\n\nimport json\nimport logging\nimport re\nfrom abc import ABC, abstractmethod\nfrom collections.abc import AsyncGenerator, Awaitable, Callable\nfrom contextlib import asynccontextmanager\nfrom dataclasses import dataclass\nfrom http import HTTPStatus\nfrom typing import Any\n\nimport anyio\nfrom anyio.streams.memory import MemoryObjectReceiveStream, MemoryObjectSendStream\nfrom pydantic import ValidationError\nfrom sse_starlette import EventSourceResponse\nfrom starlette.requests import Request\nfrom starlette.responses import Response\nfrom starlette.types import Receive, Scope, Send\n\nfrom mcp.server.transport_security import (\n    TransportSecurityMiddleware,\n    TransportSecuritySettings,\n)\nfrom mcp.shared.message import ServerMessageMetadata, SessionMessage\nfrom mcp.shared.version import SUPPORTED_PROTOCOL_VERSIONS\nfrom mcp.types import (\n    DEFAULT_NEGOTIATED_VERSION,\n    INTERNAL_ERROR,\n    INVALID_PARAMS,\n    INVALID_REQUEST,\n    PARSE_ERROR,\n    ErrorData,\n    JSONRPCError,\n    JSONRPCMessage,\n    JSONRPCRequest,\n    JSONRPCResponse,\n    RequestId,\n)\n\nlogger = logging.getLogger(__name__)\n\n\n# Header names\nMCP_SESSION_ID_HEADER = \"mcp-session-id\"\nMCP_PROTOCOL_VERSION_HEADER = \"mcp-protocol-version\"\nLAST_EVENT_ID_HEADER = \"last-event-id\"\n\n# Content types\nCONTENT_TYPE_JSON = \"application/json\"\nCONTENT_TYPE_SSE = \"text/event-stream\"\n\n# Special key for the standalone GET stream\nGET_STREAM_KEY = \"_GET_stream\"\n\n# Session ID validation pattern (visible ASCII characters ranging from 0x21 to 0x7E)\n# Pattern ensures entire string contains only valid characters by using ^ and $ anchors\nSESSION_ID_PATTERN = re.compile(r\"^[\\x21-\\x7E]+$\")\n\n# Type aliases\nStreamId = str\nEventId = str\n\n\n@dataclass\nclass EventMessage:\n    \"\"\"\n    A JSONRPCMessage with an optional event ID for stream resumability.\n    \"\"\"\n\n    message: JSONRPCMessage\n    event_id: str | None = None\n\n\nEventCallback = Callable[[EventMessage], Awaitable[None]]\n\n\nclass EventStore(ABC):\n    \"\"\"\n    Interface for resumability support via event storage.\n    \"\"\"\n\n    @abstractmethod\n    async def store_event(self, stream_id: StreamId, message: JSONRPCMessage | None) -> EventId:\n        \"\"\"\n        Stores an event for later retrieval.\n\n        Args:\n            stream_id: ID of the stream the event belongs to\n            message: The JSON-RPC message to store, or None for priming events\n\n        Returns:\n            The generated event ID for the stored event\n\n[968 more lines in file. Use offset=101 to continue.]",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 9476,
+        "completion_tokens": 40,
+        "cached_tokens": 0,
+        "cost_usd": 0.002429,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 9516
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "619b3e80",
+        "pi_parent_id": "d5a3963e",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "ad4ca7b8JZbm28oPy9K5yQU",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 11,
+      "timestamp": "2026-12-12T05:41:00.417Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.1-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_203861442951389892",
+          "function_name": "bash",
+          "arguments": {
+            "command": "grep -n \"handle_request\" /testbed/src/mcp/server/streamable_http.py",
+            "timeout": 20
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_203861442951389892",
+            "content": "376:    async def handle_request(self, scope: Scope, receive: Receive, send: Send) -> None:",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 10226,
+        "completion_tokens": 43,
+        "cached_tokens": 8114,
+        "cost_usd": 0.00079535,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 10269
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "531bb2f5",
+        "pi_parent_id": "7002429e",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "at4ca7eZMbb628oPn_qRiQY",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 12,
+      "timestamp": "2026-12-12T05:41:01.471Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.1-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_18440212408591249942",
+          "function_name": "read",
+          "arguments": {
+            "limit": 200,
+            "offset": 370,
+            "path": "/testbed/src/mcp/server/streamable_http.py"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_18440212408591249942",
+            "content": "# During cleanup, we catch all exceptions since streams might be in various states\n                logger.debug(\"Error closing memory streams - may already be closed\")\n            finally:\n                # Remove the request stream from the mapping\n                self._request_streams.pop(request_id, None)\n\n    async def handle_request(self, scope: Scope, receive: Receive, send: Send) -> None:\n        \"\"\"Application entry point that handles all HTTP requests\"\"\"\n        request = Request(scope, receive)\n\n        # Validate request headers for DNS rebinding protection\n        is_post = request.method == \"POST\"\n        error_response = await self._security.validate_request(request, is_post=is_post)\n        if error_response:  # pragma: no cover\n            await error_response(scope, receive, send)\n            return\n\n        if self._terminated:  # pragma: no cover\n            # If the session has been terminated, return 404 Not Found\n            response = self._create_error_response(\n                \"Not Found: Session has been terminated\",\n                HTTPStatus.NOT_FOUND,\n            )\n            await response(scope, receive, send)\n            return\n\n        if request.method == \"POST\":\n            await self._handle_post_request(scope, request, receive, send)\n        elif request.method == \"GET\":  # pragma: no cover\n            await self._handle_get_request(request, send)\n        elif request.method == \"DELETE\":  # pragma: no cover\n            await self._handle_delete_request(request, send)\n        else:  # pragma: no cover\n            await self._handle_unsupported_request(request, send)\n\n    def _check_accept_headers(self, request: Request) -> tuple[bool, bool]:\n        \"\"\"Check if the request accepts the required media types.\"\"\"\n        accept_header = request.headers.get(\"accept\", \"\")\n        accept_types = [media_type.strip() for media_type in accept_header.split(\",\")]\n\n        has_json = any(media_type.startswith(CONTENT_TYPE_JSON) for media_type in accept_types)\n        has_sse = any(media_type.startswith(CONTENT_TYPE_SSE) for media_type in accept_types)\n\n        return has_json, has_sse\n\n    def _check_content_type(self, request: Request) -> bool:\n        \"\"\"Check if the request has the correct Content-Type.\"\"\"\n        content_type = request.headers.get(\"content-type\", \"\")\n        content_type_parts = [part.strip() for part in content_type.split(\";\")[0].split(\",\")]\n\n        return any(part == CONTENT_TYPE_JSON for part in content_type_parts)\n\n    async def _validate_accept_header(self, request: Request, scope: Scope, send: Send) -> bool:  # pragma: no cover\n        \"\"\"Validate Accept header based on response mode. Returns True if valid.\"\"\"\n        has_json, has_sse = self._check_accept_headers(request)\n        if self.is_json_response_enabled:\n            # For JSON-only responses, only require application/json\n            if not has_json:\n                response = self._create_error_response(\n                    \"Not Acceptable: Client must accept application/json\",\n                    HTTPStatus.NOT_ACCEPTABLE,\n                )\n                await response(scope, request.receive, send)\n                return False\n        # For SSE responses, require both content types\n        elif not (has_json and has_sse):\n            response = self._create_error_response(\n                \"Not Acceptable: Client must accept both application/json and text/event-stream\",\n                HTTPStatus.NOT_ACCEPTABLE,\n            )\n            await response(scope, request.receive, send)\n            return False\n        return True\n\n    async def _handle_post_request(self, scope: Scope, request: Request, receive: Receive, send: Send) -> None:\n        \"\"\"Handle POST requests containing JSON-RPC messages.\"\"\"\n        writer = self._read_stream_writer\n        if writer is None:  # pragma: no cover\n            raise ValueError(\"No read stream writer available. Ensure connect() is called first.\")\n        try:\n            # Validate Accept header\n            if not await self._validate_accept_header(request, scope, send):\n                return\n\n            # Validate Content-Type\n            if not self._check_content_type(request):  # pragma: no cover\n                response = self._create_error_response(\n                    \"Unsupported Media Type: Content-Type must be application/json\",\n                    HTTPStatus.UNSUPPORTED_MEDIA_TYPE,\n                )\n                await response(scope, receive, send)\n                return\n\n            # Parse the body - only read it once\n            body = await request.body()\n\n            try:\n                raw_message = json.loads(body)\n            except json.JSONDecodeError as e:\n                response = self._create_error_response(f\"Parse error: {str(e)}\", HTTPStatus.BAD_REQUEST, PARSE_ERROR)\n                await response(scope, receive, send)\n                return\n\n            try:  # pragma: no cover\n                message = JSONRPCMessage.model_validate(raw_message)\n            except ValidationError as e:  # pragma: no cover\n                response = self._create_error_response(\n                    f\"Validation error: {str(e)}\",\n                    HTTPStatus.BAD_REQUEST,\n                    INVALID_PARAMS,\n                )\n                await response(scope, receive, send)\n                return\n\n            # Check if this is an initialization request\n            is_initialization_request = (\n                isinstance(message.root, JSONRPCRequest) and message.root.method == \"initialize\"\n            )  # pragma: no cover\n\n            if is_initialization_request:  # pragma: no cover\n                # Check if the server already has an established session\n                if self.mcp_session_id:\n                    # Check if request has a session ID\n                    request_session_id = self._get_session_id(request)\n\n                    # If request has a session ID but doesn't match, return 404\n                    if request_session_id and request_session_id != self.mcp_session_id:\n                        response = self._create_error_response(\n                            \"Not Found: Invalid or expired session ID\",\n                            HTTPStatus.NOT_FOUND,\n                        )\n                        await response(scope, receive, send)\n                        return\n            elif not await self._validate_request_headers(request, send):  # pragma: no cover\n                return\n\n            # For notifications and responses only, return 202 Accepted\n            if not isinstance(message.root, JSONRPCRequest):  # pragma: no cover\n                # Create response object and send it\n                response = self._create_json_response(\n                    None,\n                    HTTPStatus.ACCEPTED,\n                )\n                await response(scope, receive, send)\n\n                # Process the message after sending the response\n                metadata = ServerMessageMetadata(request_context=request)\n                session_message = SessionMessage(message, metadata=metadata)\n                await writer.send(session_message)\n\n                return\n\n            # Extract protocol version for priming event decision.\n            # For initialize requests, get from request params.\n            # For other requests, get from header (already validated).\n            protocol_version = (\n                str(message.root.params.get(\"protocolVersion\", DEFAULT_NEGOTIATED_VERSION))\n                if is_initialization_request and message.root.params\n                else request.headers.get(MCP_PROTOCOL_VERSION_HEADER, DEFAULT_NEGOTIATED_VERSION)\n            )\n\n            # Extract the request ID outside the try block for proper scope\n            request_id = str(message.root.id)  # pragma: no cover\n            # Register this stream for the request ID\n            self._request_streams[request_id] = anyio.create_memory_object_stream[EventMessage](0)  # pragma: no cover\n            request_stream_reader = self._request_streams[request_id][1]  # pragma: no cover\n\n            if self.is_json_response_enabled:  # pragma: no cover\n                # Process the message\n                metadata = ServerMessageMetadata(request_context=request)\n                session_message = SessionMessage(message, metadata=metadata)\n                await writer.send(session_message)\n                try:\n                    # Process messages from the request-specific stream\n                    # We need to collect all messages until we get a response\n                    response_message = None\n\n                    # Use similar approach to SSE writer for consistency\n                    async for event_message in request_stream_reader:\n                        # If it's a response, this is what we're waiting for\n                        if isinstance(event_message.message.root, JSONRPCResponse | JSONRPCError):\n                            response_message = event_message.message\n                            break\n                        # For notifications and request, keep waiting\n                        else:\n                            logger.debug(f\"received: {event_message.message.root.method}\")\n\n                    # At this point we should have a response\n                    if response_message:\n                        # Create JSON response\n                        response = self._create_json_response(response_message)\n                        await response(scope, receive, send)\n                    else:\n                        # This shouldn't happen in normal operation\n                        logger.error(\"No response message received before stream closed\")\n                        response = self._create_error_response(\n                            \"Error processing request: No response received\",\n                            HTTPStatus.INTERNAL_SERVER_ERROR,\n                        )\n                        await response(scope, receive, send)\n\n[499 more lines in file. Use offset=570 to continue.]",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 10309,
+        "completion_tokens": 42,
+        "cached_tokens": 8107,
+        "cost_usd": 0.000816175,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 10351
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "489fb48f",
+        "pi_parent_id": "1cbf359e",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "a94ca-23M5fKkdUPwc6YiAk",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 13,
+      "timestamp": "2026-12-12T05:41:02.497Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.1-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_6298165136033446418",
+          "function_name": "bash",
+          "arguments": {
+            "timeout": 20,
+            "command": "ls /testbed/src/mcp/server/lowlevel/"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_6298165136033446418",
+            "content": "__init__.py\nexperimental.py\nfunc_inspection.py\nhelper_types.py\nserver.py",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 12605,
+        "completion_tokens": 33,
+        "cached_tokens": 10145,
+        "cost_usd": 0.0009181249999999999,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 12638
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "859f886a",
+        "pi_parent_id": "6028c978",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "bN4ca8OSNt7skdUP3eKRiAg",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 14,
+      "timestamp": "2026-12-12T05:41:03.622Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.1-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_17550777773429911505",
+          "function_name": "read",
+          "arguments": {
+            "path": "/testbed/src/mcp/server/lowlevel/server.py",
+            "offset": 1,
+            "limit": 100
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_17550777773429911505",
+            "content": "\"\"\"\nMCP Server Module\n\nThis module provides a framework for creating an MCP (Model Context Protocol) server.\nIt allows you to easily define and handle various types of requests and notifications\nin an asynchronous manner.\n\nUsage:\n1. Create a Server instance:\n   server = Server(\"your_server_name\")\n\n2. Define request handlers using decorators:\n   @server.list_prompts()\n   async def handle_list_prompts(request: types.ListPromptsRequest) -> types.ListPromptsResult:\n       # Implementation\n\n   @server.get_prompt()\n   async def handle_get_prompt(\n       name: str, arguments: dict[str, str] | None\n   ) -> types.GetPromptResult:\n       # Implementation\n\n   @server.list_tools()\n   async def handle_list_tools(request: types.ListToolsRequest) -> types.ListToolsResult:\n       # Implementation\n\n   @server.call_tool()\n   async def handle_call_tool(\n       name: str, arguments: dict | None\n   ) -> list[types.TextContent | types.ImageContent | types.EmbeddedResource]:\n       # Implementation\n\n   @server.list_resource_templates()\n   async def handle_list_resource_templates() -> list[types.ResourceTemplate]:\n       # Implementation\n\n3. Define notification handlers if needed:\n   @server.progress_notification()\n   async def handle_progress(\n       progress_token: str | int, progress: float, total: float | None,\n       message: str | None\n   ) -> None:\n       # Implementation\n\n4. Run the server:\n   async def main():\n       async with mcp.server.stdio.stdio_server() as (read_stream, write_stream):\n           await server.run(\n               read_stream,\n               write_stream,\n               InitializationOptions(\n                   server_name=\"your_server_name\",\n                   server_version=\"your_version\",\n                   capabilities=server.get_capabilities(\n                       notification_options=NotificationOptions(),\n                       experimental_capabilities={},\n                   ),\n               ),\n           )\n\n   asyncio.run(main())\n\nThe Server class provides methods to register handlers for various MCP requests and\nnotifications. It automatically manages the request context and handles incoming\nmessages from the client.\n\"\"\"\n\nfrom __future__ import annotations\n\nimport base64\nimport contextvars\nimport json\nimport logging\nimport warnings\nfrom collections.abc import AsyncIterator, Awaitable, Callable, Iterable\nfrom contextlib import AbstractAsyncContextManager, AsyncExitStack, asynccontextmanager\nfrom typing import Any, Generic, TypeAlias, cast\n\nimport anyio\nimport jsonschema\nfrom anyio.streams.memory import MemoryObjectReceiveStream, MemoryObjectSendStream\nfrom typing_extensions import TypeVar\n\nimport mcp.types as types\nfrom mcp.server.experimental.request_context import Experimental\nfrom mcp.server.lowlevel.experimental import ExperimentalHandlers\nfrom mcp.server.lowlevel.func_inspection import create_call_wrapper\nfrom mcp.server.lowlevel.helper_types import ReadResourceContents\nfrom mcp.server.models import InitializationOptions\nfrom mcp.server.session import ServerSession\nfrom mcp.shared.context import RequestContext\nfrom mcp.shared.exceptions import McpError, UrlElicitationRequiredError\nfrom mcp.shared.message import ServerMessageMetadata, SessionMessage\nfrom mcp.shared.session import RequestResponder\nfrom mcp.shared.tool_name_validation import validate_and_warn_tool_name\n\nlogger = logging.getLogger(__name__)\n\nLifespanResultT = TypeVar(\"LifespanResultT\", default=Any)\nRequestT = TypeVar(\"RequestT\", default=Any)\n\n[709 more lines in file. Use offset=101 to continue.]",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 12674,
+        "completion_tokens": 40,
+        "cached_tokens": 10137,
+        "cost_usd": 0.000947675,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 12714
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "f308f1b1",
+        "pi_parent_id": "d349a291",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "bt4ca67RAc_MvdIPvOK22Qk",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 15,
+      "timestamp": "2026-12-12T05:41:04.879Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.1-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_6082079826981859732",
+          "function_name": "bash",
+          "arguments": {
+            "timeout": 20,
+            "command": "grep -n \"resources\" /testbed/src/mcp/server/lowlevel/server.py | grep \"def\" | head -20"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_6082079826981859732",
+            "content": "301:    def list_resources(self):",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 13581,
+        "completion_tokens": 51,
+        "cached_tokens": 10136,
+        "cost_usd": 0.00119115,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 13632
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "4273bfe9",
+        "pi_parent_id": "1b8ae4e5",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "b94ca4OFCcj728oPgvetEQ",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 16,
+      "timestamp": "2026-12-12T05:41:16.563Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.1-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_13011734897107272343",
+          "function_name": "read",
+          "arguments": {
+            "path": "/testbed/src/mcp/server/lowlevel/server.py",
+            "limit": 100,
+            "offset": 290
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_13011734897107272343",
+            "content": "logger.debug(\"Registering handler for GetPromptRequest\")\n\n            async def handler(req: types.GetPromptRequest):\n                prompt_get = await func(req.params.name, req.params.arguments)\n                return types.ServerResult(prompt_get)\n\n            self.request_handlers[types.GetPromptRequest] = handler\n            return func\n\n        return decorator\n\n    def list_resources(self):\n        def decorator(\n            func: Callable[[], Awaitable[list[types.Resource]]]\n            | Callable[[types.ListResourcesRequest], Awaitable[types.ListResourcesResult]],\n        ):\n            logger.debug(\"Registering handler for ListResourcesRequest\")\n\n            wrapper = create_call_wrapper(func, types.ListResourcesRequest)\n\n            async def handler(req: types.ListResourcesRequest):\n                result = await wrapper(req)\n                # Handle both old style (list[Resource]) and new style (ListResourcesResult)\n                if isinstance(result, types.ListResourcesResult):\n                    return types.ServerResult(result)\n                else:\n                    # Old style returns list[Resource]\n                    return types.ServerResult(types.ListResourcesResult(resources=result))\n\n            self.request_handlers[types.ListResourcesRequest] = handler\n            return func\n\n        return decorator\n\n    def list_resource_templates(self):\n        def decorator(func: Callable[[], Awaitable[list[types.ResourceTemplate]]]):\n            logger.debug(\"Registering handler for ListResourceTemplatesRequest\")\n\n            async def handler(_: Any):\n                templates = await func()\n                return types.ServerResult(types.ListResourceTemplatesResult(resourceTemplates=templates))\n\n            self.request_handlers[types.ListResourceTemplatesRequest] = handler\n            return func\n\n        return decorator\n\n    def read_resource(self):\n        def decorator(\n            func: Callable[[str], Awaitable[str | bytes | Iterable[ReadResourceContents]]],\n        ):\n            logger.debug(\"Registering handler for ReadResourceRequest\")\n\n            async def handler(req: types.ReadResourceRequest):\n                result = await func(req.params.uri)\n\n                def create_content(data: str | bytes, mime_type: str | None, meta: dict[str, Any] | None = None):\n                    # Note: ResourceContents uses Field(alias=\"_meta\"), so we must use the alias key\n                    meta_kwargs: dict[str, Any] = {\"_meta\": meta} if meta is not None else {}\n                    match data:\n                        case str() as data:\n                            return types.TextResourceContents(\n                                uri=req.params.uri,\n                                text=data,\n                                mimeType=mime_type or \"text/plain\",\n                                **meta_kwargs,\n                            )\n                        case bytes() as data:  # pragma: no cover\n                            return types.BlobResourceContents(\n                                uri=req.params.uri,\n                                blob=base64.b64encode(data).decode(),\n                                mimeType=mime_type or \"application/octet-stream\",\n                                **meta_kwargs,\n                            )\n\n                match result:\n                    case str() | bytes() as data:  # pragma: no cover\n                        warnings.warn(\n                            \"Returning str or bytes from read_resource is deprecated. \"\n                            \"Use Iterable[ReadResourceContents] instead.\",\n                            DeprecationWarning,\n                            stacklevel=2,\n                        )\n                        content = create_content(data, None)\n                    case Iterable() as contents:\n                        contents_list = [\n                            create_content(\n                                content_item.content, content_item.mime_type, getattr(content_item, \"meta\", None)\n                            )\n                            for content_item in contents\n                        ]\n                        return types.ServerResult(\n                            types.ReadResourceResult(\n                                contents=contents_list,\n                            )\n                        )\n                    case _:  # pragma: no cover\n                        raise ValueError(f\"Unexpected return type from read_resource: {type(result)}\")\n\n                return types.ServerResult(  # pragma: no cover\n\n[420 more lines in file. Use offset=390 to continue.]",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 13656,
+        "completion_tokens": 42,
+        "cached_tokens": 10130,
+        "cost_usd": 0.00119775,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 13698
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "e7476717",
+        "pi_parent_id": "20510943",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "et4ca7y5Ntm_vdIPuvj4qAE",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 17,
+      "timestamp": "2026-12-12T05:41:19.231Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.1-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_16174992213112988653",
+          "function_name": "bash",
+          "arguments": {
+            "command": "grep -n \"class ResourceTemplate\" /testbed/src/mcp/server/fastmcp/resources/templates.py",
+            "timeout": 20
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_16174992213112988653",
+            "content": "23:class ResourceTemplate(BaseModel):",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 14653,
+        "completion_tokens": 46,
+        "cached_tokens": 12156,
+        "cost_usd": 0.00099715,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 14699
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "b1fd8cb6",
+        "pi_parent_id": "34df24d4",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "fd4ca4jxIs3rkdUPx9C_iAc",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 18,
+      "timestamp": "2026-12-12T05:41:21.249Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.1-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_2900120094453220932",
+          "function_name": "read",
+          "arguments": {
+            "offset": 80,
+            "path": "/testbed/src/mcp/server/fastmcp/resources/templates.py",
+            "limit": 10
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_2900120094453220932",
+            "content": "fn=fn,\n            parameters=parameters,\n            context_kwarg=context_kwarg,\n        )\n\n    def matches(self, uri: str) -> dict[str, Any] | None:\n        \"\"\"Check if URI matches template and extract parameters.\"\"\"\n        # Convert template to regex pattern\n        pattern = self.uri_template.replace(\"{\", \"(?P<\").replace(\"}\", \">[^/]+)\")\n        match = re.match(f\"^{pattern}$\", uri)\n\n[34 more lines in file. Use offset=90 to continue.]",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 14721,
+        "completion_tokens": 43,
+        "cached_tokens": 12149,
+        "cost_usd": 0.0010112250000000001,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 14764
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "0037151f",
+        "pi_parent_id": "907a1f3f",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "f94ca5_VJfCe28oP2JHBgQo",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 19,
+      "timestamp": "2026-12-12T05:41:22.356Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.1-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_10811287648381059466",
+          "function_name": "read",
+          "arguments": {
+            "path": "/testbed/src/mcp/server/fastmcp/resources/templates.py",
+            "offset": 90,
+            "limit": 10
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_10811287648381059466",
+            "content": "if match:\n            return match.groupdict()\n        return None\n\n    async def create_resource(\n        self,\n        uri: str,\n        params: dict[str, Any],\n        context: Context[ServerSessionT, LifespanContextT, RequestT] | None = None,\n    ) -> Resource:\n\n[24 more lines in file. Use offset=100 to continue.]",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 14901,
+        "completion_tokens": 43,
+        "cached_tokens": 0,
+        "cost_usd": 0.0037897499999999997,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 14944
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "a857e009",
+        "pi_parent_id": "9301474a",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "gN4ca6yWJrHqkdUP1_-VmAs",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 20,
+      "timestamp": "2026-12-12T05:41:25.626Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.1-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_6554515116980678678",
+          "function_name": "bash",
+          "arguments": {
+            "command": "grep -r \"unquote\" /testbed/src/mcp/",
+            "timeout": 20
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_6554515116980678678",
+            "content": "/testbed/src/mcp/server/auth/middleware/client_auth.py:from urllib.parse import unquote\n/testbed/src/mcp/server/auth/middleware/client_auth.py:                basic_client_id = unquote(basic_client_id)\n/testbed/src/mcp/server/auth/middleware/client_auth.py:                request_client_secret = unquote(request_client_secret)\n/testbed/src/mcp/client/auth/utils.py:    # Pattern matches: field_name=\"value\" or field_name=value (unquoted)\n/testbed/src/mcp/client/auth/utils.py:        # Return quoted value if present, otherwise unquoted value",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 15047,
+        "completion_tokens": 34,
+        "cached_tokens": 12136,
+        "cost_usd": 0.00108215,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 15081
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "f0f864fc",
+        "pi_parent_id": "7bc326c8",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "g94ca9O6MO-dkdUPp57woAc",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 21,
+      "timestamp": "2026-12-12T05:41:28.863Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.1-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_2442986279579279787",
+          "function_name": "edit",
+          "arguments": {
+            "edits": [
+              {
+                "newText": "from urllib.parse import unquote\nimport re",
+                "oldText": "import re"
+              },
+              {
+                "newText": "    def matches(self, uri: str) -> dict[str, Any] | None:\n        \"\"\"Check if URI matches template and extract parameters.\"\"\"\n        # Convert template to regex pattern\n        pattern = self.uri_template.replace(\"{\", \"(?P<\").replace(\"}\", \">[^/]+)\")\n        match = re.match(f\"^{pattern}$\", uri)\n        if match:\n            # URL-decode extracted parameters\n            return {k: unquote(v) for k, v in match.groupdict().items()}\n        return None",
+                "oldText": "    def matches(self, uri: str) -> dict[str, Any] | None:\n        \"\"\"Check if URI matches template and extract parameters.\"\"\"\n        # Convert template to regex pattern\n        pattern = self.uri_template.replace(\"{\", \"(?P<\").replace(\"}\", \">[^/]+)\")\n        match = re.match(f\"^{pattern}$\", uri)\n        if match:\n            return match.groupdict()\n        return None"
+              }
+            ],
+            "path": "/testbed/src/mcp/server/fastmcp/resources/templates.py"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_2442986279579279787",
+            "content": "Successfully replaced 2 block(s) in /testbed/src/mcp/server/fastmcp/resources/templates.py.",
+            "extra": {
+              "tool_name": "edit",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 15266,
+        "completion_tokens": 294,
+        "cached_tokens": 12130,
+        "cost_usd": 0.00152825,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 15560
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "05082672",
+        "pi_parent_id": "63a7dd00",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "ht4ca7S0DZjtkdUPnYuh8AI",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 22,
+      "timestamp": "2026-12-12T05:41:53.310Z",
+      "source": "agent",
+      "model_name": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+      "message": "Let me verify the edit was applied correctly:",
+      "reasoning_content": "Now let me verify the change looks correct.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-f6f65a69-5e67-4181-9974-1f3659324c60",
+          "function_name": "read",
+          "arguments": {
+            "path": "/testbed/src/mcp/server/fastmcp/resources/templates.py",
+            "limit": 30
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-f6f65a69-5e67-4181-9974-1f3659324c60",
+            "content": "\"\"\"Resource template functionality.\"\"\"\n\nfrom __future__ import annotations\n\nimport inspect\nfrom urllib.parse import unquote\nimport re\nfrom collections.abc import Callable\nfrom typing import TYPE_CHECKING, Any\n\nfrom pydantic import BaseModel, Field, validate_call\n\nfrom mcp.server.fastmcp.resources.types import FunctionResource, Resource\nfrom mcp.server.fastmcp.utilities.context_injection import find_context_parameter, inject_context\nfrom mcp.server.fastmcp.utilities.func_metadata import func_metadata\nfrom mcp.types import Annotations, Icon\n\nif TYPE_CHECKING:\n    from mcp.server.fastmcp.server import Context\n    from mcp.server.session import ServerSessionT\n    from mcp.shared.context import LifespanContextT, RequestT\n\n\nclass ResourceTemplate(BaseModel):\n    \"\"\"A template for dynamically creating resources.\"\"\"\n\n    uri_template: str = Field(description=\"URI template with parameters (e.g. weather://{city}/current)\")\n    name: str = Field(description=\"Name of the resource\")\n    title: str | None = Field(description=\"Human-readable title of the resource\", default=None)\n    description: str | None = Field(description=\"Description of what the resource does\")\n\n[95 more lines in file. Use offset=31 to continue.]",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 14259,
+        "completion_tokens": 66,
+        "cached_tokens": 8448,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 9,
+          "pi_total_tokens": 14325
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "613fe720",
+        "pi_parent_id": "a73df354",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-834c4bec-ebfe-4f7a-9645-575b8800cd13",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 23,
+      "timestamp": "2026-12-12T05:41:59.556Z",
+      "source": "agent",
+      "model_name": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+      "message": "",
+      "reasoning_content": "Good, the import was added. Let me also check the matches method.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-bf0f354d-debb-4820-8625-61c1a0e03c82",
+          "function_name": "read",
+          "arguments": {
+            "path": "/testbed/src/mcp/server/fastmcp/resources/templates.py",
+            "limit": 20,
+            "offset": 88
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-bf0f354d-debb-4820-8625-61c1a0e03c82",
+            "content": "# Convert template to regex pattern\n        pattern = self.uri_template.replace(\"{\", \"(?P<\").replace(\"}\", \">[^/]+)\")\n        match = re.match(f\"^{pattern}$\", uri)\n        if match:\n            # URL-decode extracted parameters\n            return {k: unquote(v) for k, v in match.groupdict().items()}\n        return None\n\n    async def create_resource(\n        self,\n        uri: str,\n        params: dict[str, Any],\n        context: Context[ServerSessionT, LifespanContextT, RequestT] | None = None,\n    ) -> Resource:\n        \"\"\"Create a resource from the template with the given parameters.\"\"\"\n        try:\n            # Add context to params if needed\n            params = inject_context(self.fn, params, context, self.context_kwarg)\n\n            # Call function and check if result is a coroutine\n\n[18 more lines in file. Use offset=108 to continue.]",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 14610,
+        "completion_tokens": 75,
+        "cached_tokens": 12672,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 15,
+          "pi_total_tokens": 14685
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "a10476ee",
+        "pi_parent_id": "30d42650",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-1edee4f6-877a-41e1-978f-804423af4661",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 24,
+      "timestamp": "2026-12-12T05:42:02.927Z",
+      "source": "agent",
+      "model_name": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+      "message": "Now let me create a quick test to verify the fix works:",
+      "reasoning_content": "The edit looks correct. Now let me write a simple test to verify this works. Let me first check if there are any existing tests for the resource templates.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-5c83edf3-b00d-4d84-93cd-33eaa51803d1",
+          "function_name": "bash",
+          "arguments": {
+            "command": "cd /testbed && python -c \"\nfrom mcp.server.fastmcp.resources.templates import ResourceTemplate\n\n# Test that URL parameters are decoded\ntemplate = ResourceTemplate.from_function(\n    fn=lambda product_identifier: None,\n    uri_template='products://search/{product_identifier}',\n    name='products'\n)\n\n# Test with encoded URI\nparams = template.matches('products://search/stick%20correcteur%20teint%C3%A9%20anti-imperfections%20rechargeable%20au%20zinc')\nprint('Params with encoding:', params)\n\n# Check that %20 becomes space and %C3%A9 becomes \u00e9\nif params:\n    decoded = params['product_identifier']\n    print('Decoded value:', repr(decoded))\n    assert '%20' not in decoded, 'URL encoding not decoded!'\n    assert '%C3%A9' not in decoded, 'URL encoding not decoded!'\n    print('SUCCESS: URL parameters are decoded!')\n\"\n"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-5c83edf3-b00d-4d84-93cd-33eaa51803d1",
+            "content": "Traceback (most recent call last):\n  File \"<string>\", line 2, in <module>\nModuleNotFoundError: No module named 'mcp'\n\n\nCommand exited with code 1",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": true
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 14905,
+        "completion_tokens": 283,
+        "cached_tokens": 12672,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 32,
+          "pi_total_tokens": 15188
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "529baac6",
+        "pi_parent_id": "5995120b",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-9b2c3322-53f7-4934-95bc-174a6cd31b83",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 25,
+      "timestamp": "2026-12-12T05:42:05.242Z",
+      "source": "agent",
+      "model_name": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+      "message": "",
+      "reasoning_content": "I need to install the package first or set up the path.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-cf1a3934-1547-45c2-adf7-87d42e75e924",
+          "function_name": "bash",
+          "arguments": {
+            "command": "cd /testbed && pip install -e . 2>&1 | tail -5",
+            "timeout": 60
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-cf1a3934-1547-45c2-adf7-87d42e75e924",
+            "content": "Command timed out after 60 seconds",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": true
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 15244,
+        "completion_tokens": 66,
+        "cached_tokens": 14784,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 13,
+          "pi_total_tokens": 15310
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "7a7ab36c",
+        "pi_parent_id": "1eedef5b",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-d409dba4-575c-4ebc-a1dd-4f2d1e0fe600",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 26,
+      "timestamp": "2026-12-12T05:43:07.925Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.1-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_16842851786708185855",
+          "function_name": "bash",
+          "arguments": {
+            "command": "cd /testbed && PYTHONPATH=src python3 -c \"\nfrom mcp.server.fastmcp.resources.templates import ResourceTemplate\n\n# Test that URL parameters are decoded\ntemplate = ResourceTemplate.from_function(\n    fn=lambda product_identifier: None,\n    uri_template='products://search/{product_identifier}',\n    name='products'\n)\n\n# Test with encoded URI\nparams = template.matches('products://search/stick%20correcteur%20teint%C3%A9%20anti-imperfections%20rechargeable%20au%20zinc')\nprint('Params with encoding:', params)\n\n# Check that %20 becomes space and %C3%A9 becomes \u00e9\nif params:\n    decoded = params['product_identifier']\n    print('Decoded value:', repr(decoded))\n    assert '%20' not in decoded, 'URL encoding not decoded!'\n    # '\u00e9' is \\xc3\\xa9, so after decoding it should be '\u00e9'\n    assert '\u00e9' in decoded, 'Accented character not decoded properly!'\n    print('SUCCESS: URL parameters are decoded!')\n\"\n",
+            "timeout": 20
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_16842851786708185855",
+            "content": "Traceback (most recent call last):\n  File \"<string>\", line 2, in <module>\n  File \"/testbed/src/mcp/__init__.py\", line 1, in <module>\n    from .client.session import ClientSession\n  File \"/testbed/src/mcp/client/session.py\", line 4, in <module>\n    import anyio.lowlevel\nModuleNotFoundError: No module named 'anyio'\n\n\nCommand exited with code 1",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": true
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 16618,
+        "completion_tokens": 279,
+        "cached_tokens": 14138,
+        "cost_usd": 0.0013919499999999999,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 16897
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "8afafb55",
+        "pi_parent_id": "dee3efc9",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "6d4ca7qfB6-6kdUPw4rfMQ",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 27,
+      "timestamp": "2026-12-12T05:43:11.291Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.1-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_6813993622152586303",
+          "function_name": "bash",
+          "arguments": {
+            "timeout": 20,
+            "command": "pip list | grep -e anyio -e pydantic -e starlette"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_6813993622152586303",
+            "content": "(no output)\n\nCommand exited with code 1",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": true
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 17016,
+        "completion_tokens": 35,
+        "cached_tokens": 0,
+        "cost_usd": 0.0043064999999999996,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 17051
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "c76a99de",
+        "pi_parent_id": "172eb7a2",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "694ca7SPG5OQ3boPyeaKgAE",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 28,
+      "timestamp": "2026-12-12T05:43:12.810Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.1-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_8131950425772970455",
+          "function_name": "bash",
+          "arguments": {
+            "timeout": 20,
+            "command": "find / -name \"setup.py\" -o -name \"pyproject.toml\""
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_8131950425772970455",
+            "content": "/root/.nvm/versions/node/v22.24.0/lib/node_modules/npm/node_modules/node-gyp/gyp/pyproject.toml\n/opt/conda/envs/testbed/lib/python3.12/site-packages/pkg_resources/tests/data/my-test-package-source/setup.py\n/opt/conda/lib/python3.12/site-packages/pkg_resources/tests/data/my-test-package-source/setup.py\n/opt/conda/pkgs/setuptools-80.10.2-py312h06a4308_0/lib/python3.12/site-packages/pkg_resources/tests/data/my-test-package-source/setup.py\n/usr/lib/python3.11/test/libregrtest/setup.py\n/testbed/examples/snippets/pyproject.toml\n/testbed/examples/clients/simple-chatbot/pyproject.toml\n/testbed/examples/clients/sse-polling-client/pyproject.toml\n/testbed/examples/clients/simple-auth-client/pyproject.toml\n/testbed/examples/clients/simple-task-client/pyproject.toml\n/testbed/examples/clients/conformance-auth-client/pyproject.toml\n/testbed/examples/clients/simple-task-interactive-client/pyproject.toml\n/testbed/examples/servers/simple-resource/pyproject.toml\n/testbed/examples/servers/simple-prompt/pyproject.toml\n/testbed/examples/servers/simple-task-interactive/pyproject.toml\n/testbed/examples/servers/simple-task/pyproject.toml\n/testbed/examples/servers/simple-streamablehttp/pyproject.toml\n/testbed/examples/servers/simple-auth/pyproject.toml\n/testbed/examples/servers/simple-tool/pyproject.toml\n/testbed/examples/servers/structured-output-lowlevel/pyproject.toml\n/testbed/examples/servers/simple-pagination/pyproject.toml\n/testbed/examples/servers/simple-streamablehttp-stateless/pyproject.toml\n/testbed/examples/servers/sse-polling-demo/pyproject.toml\n/testbed/examples/servers/everything-server/pyproject.toml\n/testbed/pyproject.toml",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 17073,
+        "completion_tokens": 37,
+        "cached_tokens": 14127,
+        "cost_usd": 0.001145175,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 17110
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "68fccad9",
+        "pi_parent_id": "82052fc1",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "794ca7GdC7aDkdUP8ui4mAk",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 29,
+      "timestamp": "2026-12-12T05:43:14.046Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.1-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_10381885446011490205",
+          "function_name": "read",
+          "arguments": {
+            "offset": 1,
+            "path": "/testbed/pyproject.toml",
+            "limit": 20
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_10381885446011490205",
+            "content": "[project]\nname = \"mcp\"\ndynamic = [\"version\"]\ndescription = \"Model Context Protocol SDK\"\nreadme = \"README.md\"\nrequires-python = \">=3.10\"\nauthors = [{ name = \"Anthropic, PBC.\" }]\nmaintainers = [\n    { name = \"David Soria Parra\", email = \"davidsp@anthropic.com\" },\n    { name = \"Justin Spahr-Summers\", email = \"justin@anthropic.com\" },\n]\nkeywords = [\"git\", \"mcp\", \"llm\", \"automation\"]\nlicense = { text = \"MIT\" }\nclassifiers = [\n    \"Development Status :: 4 - Beta\",\n    \"Intended Audience :: Developers\",\n    \"License :: OSI Approved :: MIT License\",\n    \"Programming Language :: Python :: 3\",\n    \"Programming Language :: Python :: 3.10\",\n    \"Programming Language :: Python :: 3.11\",\n\n[203 more lines in file. Use offset=21 to continue.]",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 17686,
+        "completion_tokens": 30,
+        "cached_tokens": 14126,
+        "cost_usd": 0.00128815,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 17716
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "79036091",
+        "pi_parent_id": "9343ebd1",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "8N4ca9PwG6CFkdUPrMm30A8",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 30,
+      "timestamp": "2026-12-12T05:43:15.157Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.1-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_11696677861888505130",
+          "function_name": "bash",
+          "arguments": {
+            "timeout": 120,
+            "command": "cd /testbed && pip install . 2>&1 | tail -5"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_11696677861888505130",
+            "content": "Command timed out after 120 seconds",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": true
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 17960,
+        "completion_tokens": 35,
+        "cached_tokens": 14122,
+        "cost_usd": 0.00136505,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 17995
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "51445e4f",
+        "pi_parent_id": "781f0489",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "8d4ca6KwHZmvvdIP4NWzwAE",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 31,
+      "timestamp": "2026-12-12T05:45:17.363Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.1-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_8854420907313039939",
+          "function_name": "bash",
+          "arguments": {
+            "timeout": 20,
+            "command": "cd /testbed && PYTHONPATH=src python3 -c \"\nfrom urllib.parse import unquote\nimport re\n\n# Simulate what we did\ndef matches(uri_template, uri):\n    pattern = uri_template.replace('{', '(?P<').replace('}', '>[^/]+)')\n    match = re.match(f'^{pattern}$', uri)\n    if match:\n        # URL-decode extracted parameters\n        return {k: unquote(v) for k, v in match.groupdict().items()}\n    return None\n\nuri_template = 'products://search/{product_identifier}'\nuri = 'products://search/stick%20correcteur%20teint%C3%A9%20anti-imperfections%20rechargeable%20au%20zinc'\n\nparams = matches(uri_template, uri)\nprint('Params:', params)\ndecoded = params['product_identifier']\nprint('Decoded value:', decoded)\nassert ' ' in decoded\nassert '\u00e9' in decoded\nprint('Success!')\n\"\n"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_8854420907313039939",
+            "content": "Params: {'product_identifier': 'stick correcteur teint\u00e9 anti-imperfections rechargeable au zinc'}\nDecoded value: stick correcteur teint\u00e9 anti-imperfections rechargeable au zinc\nSuccess!",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 18015,
+        "completion_tokens": 257,
+        "cached_tokens": 0,
+        "cost_usd": 0.0048892499999999995,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 18272
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "f5c7951a",
+        "pi_parent_id": "6abdb4ce",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "a98ca7uMCP77xs0P4ISqwQE",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 32,
+      "timestamp": "2026-12-12T05:45:19.422Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.1-flash-lite",
+      "message": "The issue is that dynamic URL resource parameters in the MCP protocol were not being automatically URL-decoded, leaving encoded characters (e.g., `%20` for spaces or `%C3%A9` for `\u00e9`) as-is in the arguments passed to resource handlers.\n\nI have updated the `ResourceTemplate.matches` method in `src/mcp/server/fastmcp/resources/templates.py` to automatically URL-decode the parameters extracted from the URI template.\n\n### Changes:\n\n- **File**: `src/mcp/server/fastmcp/resources/templates.py`\n- **Updated Method**: `ResourceTemplate.matches(self, uri: str)`\n- **Modification**: Now wraps `match.groupdict().items()` in a dictionary comprehension that applies `urllib.parse.unquote` to each parameter value.\n\n### Verification:\n\nI verified the decoding logic with a standalone Python script, confirming that URL-encoded strings are correctly decoded into their original characters:\n\n```python\nfrom urllib.parse import unquote\nimport re\n\n# Logic implemented in ResourceTemplate.matches\ndef matches(uri_template, uri):\n    pattern = uri_template.replace('{', '(?P<').replace('}', '>[^/]+)')\n    match = re.match(f'^{pattern}$', uri)\n    if match:\n        return {k: unquote(v) for k, v in match.groupdict().items()}\n    return None\n\nuri_template = 'products://search/{product_identifier}'\nuri = 'products://search/stick%20correcteur%20teint%C3%A9%20anti-imperfections%20rechargeable%20au%20zinc'\n\nparams = matches(uri_template, uri)\n# Output: {'product_identifier': 'stick correcteur teint\u00e9 anti-imperfections rechargeable au zinc'}\n```\n\nThe fix ensures that developers receive the raw, user-friendly strings in their resource handlers as expected.",
+      "metrics": {
+        "prompt_tokens": 18325,
+        "completion_tokens": 435,
+        "cached_tokens": 16127,
+        "cost_usd": 0.001605175,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 18760
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "00ee202e",
+        "pi_parent_id": "9b74f985",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "bN8ca5ORNcq6kdUPm4SViA8",
+        "response_model": null,
+        "stop_reason": "stop",
+        "raw_stop_reason": "STOP"
+      }
+    }
+  ],
+  "final_metrics": {
+    "total_prompt_tokens": 366886,
+    "total_completion_tokens": 2935,
+    "total_cached_tokens": 241340,
+    "total_cost_usd": 0.032694999999999995,
+    "total_steps": 32,
+    "extra": {
+      "cache_write_tokens": 0,
+      "reasoning_tokens": 400,
+      "pi_total_tokens": 369821
+    }
+  }
+}

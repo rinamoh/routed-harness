@@ -1,0 +1,258 @@
+Updated 2 paths from d9795b1ea
+/opt/conda/envs/testbed/lib/python3.13/site-packages/pytest_benchmark/logger.py:44: PytestBenchmarkWarning: Benchmarks are automatically disabled because xdist plugin is active.Benchmarks cannot be performed reliably in a parallelized environment.
+  warner(PytestBenchmarkWarning(text))
+============================= test session starts ==============================
+collecting ... collected 41 items
+
+backend/tests/component/core/diff/test_coordinator.py::TestDiffCoordinator::test_node_deleted_after_branching ERROR [  2%]
+backend/tests/component/core/diff/test_coordinator.py::TestDiffCoordinator::test_node_added_diff_updated_node_removed ERROR [  4%]
+backend/tests/component/core/diff/test_coordinator.py::TestDiffCoordinator::test_overlapping_diffs ERROR [  7%]
+backend/tests/component/core/diff/test_coordinator.py::TestDiffCoordinator::test_no_changes_skips_expensive_operations ERROR [  9%]
+backend/tests/component/core/diff/test_coordinator.py::TestDiffCoordinator::test_unrelated_changes_skip_some_expensive_operations ERROR [ 12%]
+backend/tests/component/core/diff/test_coordinator.py::TestDiffCoordinator::test_diff_on_default_branch_only ERROR [ 14%]
+backend/tests/component/core/diff/test_coordinator.py::TestDiffCoordinator::test_schema_deleted_on_source_and_target_branches ERROR [ 17%]
+backend/tests/component/core/diff/test_coordinator.py::TestDiffCoordinator::test_parent_reassigned_then_deleted ERROR [ 19%]
+backend/tests/component/core/diff/test_diff_combiner.py::TestDiffCombiner::test_add_and_remove_node_cancel_one_another[added-removed] PASSED [ 21%]
+backend/tests/component/core/diff/test_diff_combiner.py::TestDiffCombiner::test_add_and_remove_node_cancel_one_another[removed-added] PASSED [ 24%]
+backend/tests/component/core/diff/test_diff_combiner.py::TestDiffCombiner::test_add_and_remove_node_cancel_one_another[unchanged-unchanged] PASSED [ 26%]
+backend/tests/component/core/diff/test_diff_combiner.py::TestDiffCombiner::test_node_action_addition[added-updated-added] PASSED [ 29%]
+backend/tests/component/core/diff/test_diff_combiner.py::TestDiffCombiner::test_node_action_addition[added-unchanged-added] PASSED [ 31%]
+backend/tests/component/core/diff/test_diff_combiner.py::TestDiffCombiner::test_node_action_addition[updated-removed-removed] PASSED [ 34%]
+backend/tests/component/core/diff/test_diff_combiner.py::TestDiffCombiner::test_node_action_addition[updated-unchanged-updated] PASSED [ 36%]
+backend/tests/component/core/diff/test_diff_combiner.py::TestDiffCombiner::test_node_action_addition[updated-updated-updated] PASSED [ 39%]
+backend/tests/component/core/diff/test_diff_combiner.py::TestDiffCombiner::test_node_action_addition[unchanged-removed-removed] PASSED [ 41%]
+backend/tests/component/core/diff/test_diff_combiner.py::TestDiffCombiner::test_node_action_addition[unchanged-updated-updated] PASSED [ 43%]
+backend/tests/component/core/diff/test_diff_combiner.py::TestDiffCombiner::test_stale_parent_node_removed PASSED [ 46%]
+backend/tests/component/core/diff/test_diff_combiner.py::TestDiffCombiner::test_attributes_combined PASSED [ 48%]
+backend/tests/component/core/diff/test_diff_combiner.py::TestDiffCombiner::test_relationship_one_combined ERROR [ 51%]
+backend/tests/component/core/diff/test_diff_combiner.py::TestDiffCombiner::test_relationship_many_combined ERROR [ 53%]
+backend/tests/component/core/diff/test_diff_combiner.py::TestDiffCombiner::test_relationship_with_only_nodes ERROR [ 56%]
+backend/tests/component/core/diff/test_diff_combiner.py::TestDiffCombiner::test_early_conflict_removed PASSED [ 58%]
+backend/tests/component/core/diff/test_diff_combiner.py::TestDiffCombiner::test_later_conflict_added PASSED [ 60%]
+backend/tests/component/core/diff/test_diff_combiner.py::TestDiffCombiner::test_conflict_value_and_selection_update[early_values0-later_values0-selections0] PASSED [ 63%]
+backend/tests/component/core/diff/test_diff_combiner.py::TestDiffCombiner::test_conflict_value_and_selection_update[early_values1-later_values1-selections1] PASSED [ 65%]
+backend/tests/component/core/diff/test_diff_combiner.py::TestDiffCombiner::test_conflict_value_and_selection_update[early_values2-later_values2-selections2] PASSED [ 68%]
+backend/tests/component/core/diff/test_diff_combiner.py::TestDiffCombiner::test_conflict_value_and_selection_update[early_values3-later_values3-selections3] PASSED [ 70%]
+backend/tests/component/core/diff/test_diff_combiner.py::TestDiffCombiner::test_conflict_value_and_selection_update[early_values4-later_values4-selections4] PASSED [ 73%]
+backend/tests/component/core/diff/test_diff_combiner.py::TestDiffCombiner::test_conflict_value_and_selection_update[early_values5-later_values5-selections5] PASSED [ 75%]
+backend/tests/component/core/diff/test_diff_combiner.py::TestDiffCombiner::test_conflict_value_and_selection_update[early_values6-later_values6-selections6] PASSED [ 78%]
+backend/tests/component/core/diff/test_diff_combiner.py::TestDiffCombiner::test_conflict_value_and_selection_update[early_values7-later_values7-selections7] PASSED [ 80%]
+backend/tests/component/core/diff/test_diff_combiner.py::TestDiffCombiner::test_conflict_value_and_selection_update[early_values8-later_values8-selections8] PASSED [ 82%]
+backend/tests/component/core/diff/test_diff_combiner.py::TestDiffCombiner::test_unchanged_parents_correctly_updated PASSED [ 85%]
+backend/tests/component/core/diff/test_diff_combiner.py::TestDiffCombiner::test_updated_parents_correctly_updated PASSED [ 87%]
+backend/tests/component/core/diff/test_diff_combiner.py::TestDiffCombiner::test_resetting_attr_makes_it_unchanged PASSED [ 90%]
+backend/tests/component/core/diff/test_diff_combiner.py::TestDiffCombiner::test_resetting_relationship_one_makes_it_unchanged ERROR [ 92%]
+backend/tests/component/core/diff/test_diff_combiner.py::TestDiffCombiner::test_resetting_relationship_many_makes_it_unchanged ERROR [ 95%]
+backend/tests/component/core/diff/test_diff_combiner.py::TestDiffCombiner::test_added_removed_parent_with_surviving_child FAILED [ 97%]
+backend/tests/integration/diff/test_diff_delete_parent_rel_schema.py::TestDiffDeleteParentRelSchema::test_parent_rel_removed_by_schema_change ERROR [100%]
+
+==================================== ERRORS ====================================
+___ ERROR at setup of TestDiffCoordinator.test_node_deleted_after_branching ____
+E   FileNotFoundError: [Errno 2] No such file or directory
+
+During handling of the above exception, another exception occurred:
+E   urllib3.exceptions.ProtocolError: ('Connection aborted.', FileNotFoundError(2, 'No such file or directory'))
+
+During handling of the above exception, another exception occurred:
+E   requests.exceptions.ConnectionError: ('Connection aborted.', FileNotFoundError(2, 'No such file or directory'))
+
+The above exception was the direct cause of the following exception:
+E   docker.errors.DockerException: Error while fetching server API version: ('Connection aborted.', FileNotFoundError(2, 'No such file or directory'))
+_ ERROR at setup of TestDiffCoordinator.test_node_added_diff_updated_node_removed _
+E   FileNotFoundError: [Errno 2] No such file or directory
+
+During handling of the above exception, another exception occurred:
+E   urllib3.exceptions.ProtocolError: ('Connection aborted.', FileNotFoundError(2, 'No such file or directory'))
+
+During handling of the above exception, another exception occurred:
+E   requests.exceptions.ConnectionError: ('Connection aborted.', FileNotFoundError(2, 'No such file or directory'))
+
+The above exception was the direct cause of the following exception:
+E   docker.errors.DockerException: Error while fetching server API version: ('Connection aborted.', FileNotFoundError(2, 'No such file or directory'))
+_________ ERROR at setup of TestDiffCoordinator.test_overlapping_diffs _________
+E   FileNotFoundError: [Errno 2] No such file or directory
+
+During handling of the above exception, another exception occurred:
+E   urllib3.exceptions.ProtocolError: ('Connection aborted.', FileNotFoundError(2, 'No such file or directory'))
+
+During handling of the above exception, another exception occurred:
+E   requests.exceptions.ConnectionError: ('Connection aborted.', FileNotFoundError(2, 'No such file or directory'))
+
+The above exception was the direct cause of the following exception:
+E   docker.errors.DockerException: Error while fetching server API version: ('Connection aborted.', FileNotFoundError(2, 'No such file or directory'))
+_ ERROR at setup of TestDiffCoordinator.test_no_changes_skips_expensive_operations _
+E   FileNotFoundError: [Errno 2] No such file or directory
+
+During handling of the above exception, another exception occurred:
+E   urllib3.exceptions.ProtocolError: ('Connection aborted.', FileNotFoundError(2, 'No such file or directory'))
+
+During handling of the above exception, another exception occurred:
+E   requests.exceptions.ConnectionError: ('Connection aborted.', FileNotFoundError(2, 'No such file or directory'))
+
+The above exception was the direct cause of the following exception:
+E   docker.errors.DockerException: Error while fetching server API version: ('Connection aborted.', FileNotFoundError(2, 'No such file or directory'))
+_ ERROR at setup of TestDiffCoordinator.test_unrelated_changes_skip_some_expensive_operations _
+E   FileNotFoundError: [Errno 2] No such file or directory
+
+During handling of the above exception, another exception occurred:
+E   urllib3.exceptions.ProtocolError: ('Connection aborted.', FileNotFoundError(2, 'No such file or directory'))
+
+During handling of the above exception, another exception occurred:
+E   requests.exceptions.ConnectionError: ('Connection aborted.', FileNotFoundError(2, 'No such file or directory'))
+
+The above exception was the direct cause of the following exception:
+E   docker.errors.DockerException: Error while fetching server API version: ('Connection aborted.', FileNotFoundError(2, 'No such file or directory'))
+____ ERROR at setup of TestDiffCoordinator.test_diff_on_default_branch_only ____
+E   FileNotFoundError: [Errno 2] No such file or directory
+
+During handling of the above exception, another exception occurred:
+E   urllib3.exceptions.ProtocolError: ('Connection aborted.', FileNotFoundError(2, 'No such file or directory'))
+
+During handling of the above exception, another exception occurred:
+E   requests.exceptions.ConnectionError: ('Connection aborted.', FileNotFoundError(2, 'No such file or directory'))
+
+The above exception was the direct cause of the following exception:
+E   docker.errors.DockerException: Error while fetching server API version: ('Connection aborted.', FileNotFoundError(2, 'No such file or directory'))
+_ ERROR at setup of TestDiffCoordinator.test_schema_deleted_on_source_and_target_branches _
+E   FileNotFoundError: [Errno 2] No such file or directory
+
+During handling of the above exception, another exception occurred:
+E   urllib3.exceptions.ProtocolError: ('Connection aborted.', FileNotFoundError(2, 'No such file or directory'))
+
+During handling of the above exception, another exception occurred:
+E   requests.exceptions.ConnectionError: ('Connection aborted.', FileNotFoundError(2, 'No such file or directory'))
+
+The above exception was the direct cause of the following exception:
+E   docker.errors.DockerException: Error while fetching server API version: ('Connection aborted.', FileNotFoundError(2, 'No such file or directory'))
+__ ERROR at setup of TestDiffCoordinator.test_parent_reassigned_then_deleted ___
+E   FileNotFoundError: [Errno 2] No such file or directory
+
+During handling of the above exception, another exception occurred:
+E   urllib3.exceptions.ProtocolError: ('Connection aborted.', FileNotFoundError(2, 'No such file or directory'))
+
+During handling of the above exception, another exception occurred:
+E   requests.exceptions.ConnectionError: ('Connection aborted.', FileNotFoundError(2, 'No such file or directory'))
+
+The above exception was the direct cause of the following exception:
+E   docker.errors.DockerException: Error while fetching server API version: ('Connection aborted.', FileNotFoundError(2, 'No such file or directory'))
+______ ERROR at setup of TestDiffCombiner.test_relationship_one_combined _______
+E   FileNotFoundError: [Errno 2] No such file or directory
+
+During handling of the above exception, another exception occurred:
+E   urllib3.exceptions.ProtocolError: ('Connection aborted.', FileNotFoundError(2, 'No such file or directory'))
+
+During handling of the above exception, another exception occurred:
+E   requests.exceptions.ConnectionError: ('Connection aborted.', FileNotFoundError(2, 'No such file or directory'))
+
+The above exception was the direct cause of the following exception:
+E   docker.errors.DockerException: Error while fetching server API version: ('Connection aborted.', FileNotFoundError(2, 'No such file or directory'))
+______ ERROR at setup of TestDiffCombiner.test_relationship_many_combined ______
+E   FileNotFoundError: [Errno 2] No such file or directory
+
+During handling of the above exception, another exception occurred:
+E   urllib3.exceptions.ProtocolError: ('Connection aborted.', FileNotFoundError(2, 'No such file or directory'))
+
+During handling of the above exception, another exception occurred:
+E   requests.exceptions.ConnectionError: ('Connection aborted.', FileNotFoundError(2, 'No such file or directory'))
+
+The above exception was the direct cause of the following exception:
+E   docker.errors.DockerException: Error while fetching server API version: ('Connection aborted.', FileNotFoundError(2, 'No such file or directory'))
+_____ ERROR at setup of TestDiffCombiner.test_relationship_with_only_nodes _____
+E   FileNotFoundError: [Errno 2] No such file or directory
+
+During handling of the above exception, another exception occurred:
+E   urllib3.exceptions.ProtocolError: ('Connection aborted.', FileNotFoundError(2, 'No such file or directory'))
+
+During handling of the above exception, another exception occurred:
+E   requests.exceptions.ConnectionError: ('Connection aborted.', FileNotFoundError(2, 'No such file or directory'))
+
+The above exception was the direct cause of the following exception:
+E   docker.errors.DockerException: Error while fetching server API version: ('Connection aborted.', FileNotFoundError(2, 'No such file or directory'))
+_ ERROR at setup of TestDiffCombiner.test_resetting_relationship_one_makes_it_unchanged _
+E   FileNotFoundError: [Errno 2] No such file or directory
+
+During handling of the above exception, another exception occurred:
+E   urllib3.exceptions.ProtocolError: ('Connection aborted.', FileNotFoundError(2, 'No such file or directory'))
+
+During handling of the above exception, another exception occurred:
+E   requests.exceptions.ConnectionError: ('Connection aborted.', FileNotFoundError(2, 'No such file or directory'))
+
+The above exception was the direct cause of the following exception:
+E   docker.errors.DockerException: Error while fetching server API version: ('Connection aborted.', FileNotFoundError(2, 'No such file or directory'))
+_ ERROR at setup of TestDiffCombiner.test_resetting_relationship_many_makes_it_unchanged _
+E   FileNotFoundError: [Errno 2] No such file or directory
+
+During handling of the above exception, another exception occurred:
+E   urllib3.exceptions.ProtocolError: ('Connection aborted.', FileNotFoundError(2, 'No such file or directory'))
+
+During handling of the above exception, another exception occurred:
+E   requests.exceptions.ConnectionError: ('Connection aborted.', FileNotFoundError(2, 'No such file or directory'))
+
+The above exception was the direct cause of the following exception:
+E   docker.errors.DockerException: Error while fetching server API version: ('Connection aborted.', FileNotFoundError(2, 'No such file or directory'))
+_ ERROR at setup of TestDiffDeleteParentRelSchema.test_parent_rel_removed_by_schema_change _
+E   FileNotFoundError: [Errno 2] No such file or directory
+
+During handling of the above exception, another exception occurred:
+E   urllib3.exceptions.ProtocolError: ('Connection aborted.', FileNotFoundError(2, 'No such file or directory'))
+
+During handling of the above exception, another exception occurred:
+E   requests.exceptions.ConnectionError: ('Connection aborted.', FileNotFoundError(2, 'No such file or directory'))
+
+The above exception was the direct cause of the following exception:
+E   docker.errors.DockerException: Error while fetching server API version: ('Connection aborted.', FileNotFoundError(2, 'No such file or directory'))
+=================================== FAILURES ===================================
+E   AssertionError: assert 1 == 2
+     +  where 1 = len({EnrichedDiffNode(num_added=0, num_updated=0, num_removed=0, num_conflicts=0, contains_conflict=False, identifier=NodeIdentifier(uuid='AEECZQYBWqFEFkglzhGv', kind='qxlStBQWSIuxvdfJbiWM', db_id='chBpzxckfvghKXusgcDz'), label='aPPjaYbYFFSQfhOfwwrv', path_identifier='hCJKnIHVkNAEOufyRvKd', changed_at=Timestamp: 2026-12-12T06:09:26.298294Z, action=<DiffAction.ADDED: 'added'>, is_node_kind_migration=True, conflict=None, attributes={EnrichedDiffAttribute(num_added=0, num_updated=0, num_removed=0, num_conflicts=0, contains_conflict=False, name='MmwbSImUtfQtLHiAsbgQ', path_identifier='zROXwfuYwqwtQQtsXGRQ', changed_at=Timestamp: 2026-12-12T06:09:26.295758Z, action=<DiffAction.ADDED: 'added'>, properties={EnrichedDiffProperty(property_type=<DatabaseEdgeType.IS_RELATED: 'IS_RELATED'>, changed_at=Timestamp: 2026-12-12T06:09:26.295998Z, previous_value='eJRoOyyoABkSkyZEslRh', new_value='HHXidVlUVdzhgJjByOHB', action=<DiffAction.ADDED: 'added'>, previous_label=None, new_label=None, path_identifier='UTHBguhBqFGrHkowJuEL', conflict=None)}), EnrichedDiffAttribute(num_added=0, num_updated=0, num_removed=0, num_conflicts=0, contains_conflict=False, name='IcKjaDatslqprFYnZyub', path_identifier='FzCaVQLOQKGxkWbRKKDc', changed_at=Timestamp: 2026-12-12T06:09:26.297857Z, action=<DiffAction.UPDATED: 'updated'>, properties={EnrichedDiffProperty(property_type=<DatabaseEdgeType.IS_RELATED: 'IS_RELATED'>, changed_at=Timestamp: 2026-12-12T06:09:26.298187Z, previous_value=None, new_value=None, action=<DiffAction.UPDATED: 'updated'>, previous_label=None, new_label=None, path_identifier='TuUKIaxYgvluqgpnTzSv', conflict=None)})}, relationships={EnrichedDiffRelationship(num_added=0, num_updated=0, num_removed=0, num_conflicts=0, contains_conflict=False, name='parent', identifier='yjkNfQsCwSMJRivmgwUB', label='Parent', cardinality=<RelationshipCardinality.ONE: 'one'>, path_identifier='zKdgJXypAFDIwYCvPgSf', changed_at=Timestamp: 2026-12-12T06:09:26.296525Z, action=<DiffAction.ADDED: 'added'>, relationships={EnrichedDiffSingleRelationship(num_added=0, num_updated=0, num_removed=0, num_conflicts=0, contains_conflict=False, changed_at=Timestamp: 2026-12-12T06:09:26.295057Z, action=<DiffAction.ADDED: 'added'>, peer_id='abYVbcYYNukLCuXpryEu', peer_label=None, path_identifier='zcVgQJdLCcdZEKSnSmXB', conflict=None, properties={EnrichedDiffProperty(property_type=<DatabaseEdgeType.HAS_SOURCE: 'HAS_SOURCE'>, changed_at=Timestamp: 2026-12-12T06:09:26.295404Z, previous_value=None, new_value=None, action=<DiffAction.UNCHANGED: 'unchanged'>, previous_label=None, new_label=None, path_identifier='sWBxWgmVuJhUsNwijXSd', conflict=None)})}, nodes=set())})})
+     +    where {EnrichedDiffNode(num_added=0, num_updated=0, num_removed=0, num_conflicts=0, contains_conflict=False, identifier=NodeIdentifier(uuid='AEECZQYBWqFEFkglzhGv', kind='qxlStBQWSIuxvdfJbiWM', db_id='chBpzxckfvghKXusgcDz'), label='aPPjaYbYFFSQfhOfwwrv', path_identifier='hCJKnIHVkNAEOufyRvKd', changed_at=Timestamp: 2026-12-12T06:09:26.298294Z, action=<DiffAction.ADDED: 'added'>, is_node_kind_migration=True, conflict=None, attributes={EnrichedDiffAttribute(num_added=0, num_updated=0, num_removed=0, num_conflicts=0, contains_conflict=False, name='MmwbSImUtfQtLHiAsbgQ', path_identifier='zROXwfuYwqwtQQtsXGRQ', changed_at=Timestamp: 2026-12-12T06:09:26.295758Z, action=<DiffAction.ADDED: 'added'>, properties={EnrichedDiffProperty(property_type=<DatabaseEdgeType.IS_RELATED: 'IS_RELATED'>, changed_at=Timestamp: 2026-12-12T06:09:26.295998Z, previous_value='eJRoOyyoABkSkyZEslRh', new_value='HHXidVlUVdzhgJjByOHB', action=<DiffAction.ADDED: 'added'>, previous_label=None, new_label=None, path_identifier='UTHBguhBqFGrHkowJuEL', conflict=None)}), EnrichedDiffAttribute(num_added=0, num_updated=0, num_removed=0, num_conflicts=0, contains_conflict=False, name='IcKjaDatslqprFYnZyub', path_identifier='FzCaVQLOQKGxkWbRKKDc', changed_at=Timestamp: 2026-12-12T06:09:26.297857Z, action=<DiffAction.UPDATED: 'updated'>, properties={EnrichedDiffProperty(property_type=<DatabaseEdgeType.IS_RELATED: 'IS_RELATED'>, changed_at=Timestamp: 2026-12-12T06:09:26.298187Z, previous_value=None, new_value=None, action=<DiffAction.UPDATED: 'updated'>, previous_label=None, new_label=None, path_identifier='TuUKIaxYgvluqgpnTzSv', conflict=None)})}, relationships={EnrichedDiffRelationship(num_added=0, num_updated=0, num_removed=0, num_conflicts=0, contains_conflict=False, name='parent', identifier='yjkNfQsCwSMJRivmgwUB', label='Parent', cardinality=<RelationshipCardinality.ONE: 'one'>, path_identifier='zKdgJXypAFDIwYCvPgSf', changed_at=Timestamp: 2026-12-12T06:09:26.296525Z, action=<DiffAction.ADDED: 'added'>, relationships={EnrichedDiffSingleRelationship(num_added=0, num_updated=0, num_removed=0, num_conflicts=0, contains_conflict=False, changed_at=Timestamp: 2026-12-12T06:09:26.295057Z, action=<DiffAction.ADDED: 'added'>, peer_id='abYVbcYYNukLCuXpryEu', peer_label=None, path_identifier='zcVgQJdLCcdZEKSnSmXB', conflict=None, properties={EnrichedDiffProperty(property_type=<DatabaseEdgeType.HAS_SOURCE: 'HAS_SOURCE'>, changed_at=Timestamp: 2026-12-12T06:09:26.295404Z, previous_value=None, new_value=None, action=<DiffAction.UNCHANGED: 'unchanged'>, previous_label=None, new_label=None, path_identifier='sWBxWgmVuJhUsNwijXSd', conflict=None)})}, nodes=set())})} = EnrichedDiffRoot(num_added=0, num_updated=0, num_removed=0, num_conflicts=0, contains_conflict=False, base_branch_name='main', diff_branch_name='branch', from_time=Timestamp: 2026-12-12T06:09:26.285363Z, to_time=Timestamp: 2026-12-12T06:09:26.285369Z, uuid='xAMvuxBRxCPzQIqZilGw', tracking_id=BranchTrackingId (branch.6883eb93-d2aa-4c70-b55c-124b7f2798d9), partner_uuid='nnTrfTQNrLwyFCcaiMyn', exists_on_database=False, nodes={EnrichedDiffNode(num_added=0, num_updated=0, num_removed=0, num_conflicts=0, contains_conflict=False, identifier=NodeIdentifier(uuid='AEECZQYBWqFEFkglzhGv', kind='qxlStBQWSIuxvdfJbiWM', db_id='chBpzxckfvghKXusgcDz'), label='aPPjaYbYFFSQfhOfwwrv', path_identifier='hCJKnIHVkNAEOufyRvKd', changed_at=Timestamp: 2026-12-12T06:09:26.298294Z, action=<DiffAction.ADDED: 'added'>, is_node_kind_migration=True, conflict=None, attributes={EnrichedDiffAttribute(num_added=0, num_updated=0, num_removed=0, num_conflicts=0, contains_conflict=False, name='MmwbSImUtfQtLHiAsbgQ', path_identifier='zROXwfuYwqwtQQtsXGRQ', changed_at=Timestamp: 2026-12-12T06:09:26.295758Z, action=<DiffAction.ADDED: 'added'>, properties={EnrichedDiffProperty(property_type=<DatabaseEdgeType.IS_RELATED: 'IS_RELATED'>, changed_at=Timestamp: 2026-12-12T06:09:26.295998Z, previous_value='eJRoOyyoABkSkyZEslRh', new_value='HHXidVlUVdzhgJjByOHB', action=<DiffAction.ADDED: 'added'>, previous_label=None, new_label=None, path_identifier='UTHBguhBqFGrHkowJuEL', conflict=None)}), EnrichedDiffAttribute(num_added=0, num_updated=0, num_removed=0, num_conflicts=0, contains_conflict=False, name='IcKjaDatslqprFYnZyub', path_identifier='FzCaVQLOQKGxkWbRKKDc', changed_at=Timestamp: 2026-12-12T06:09:26.297857Z, action=<DiffAction.UPDATED: 'updated'>, properties={EnrichedDiffProperty(property_type=<DatabaseEdgeType.IS_RELATED: 'IS_RELATED'>, changed_at=Timestamp: 2026-12-12T06:09:26.298187Z, previous_value=None, new_value=None, action=<DiffAction.UPDATED: 'updated'>, previous_label=None, new_label=None, path_identifier='TuUKIaxYgvluqgpnTzSv', conflict=None)})}, relationships={EnrichedDiffRelationship(num_added=0, num_updated=0, num_removed=0, num_conflicts=0, contains_conflict=False, name='parent', identifier='yjkNfQsCwSMJRivmgwUB', label='Parent', cardinality=<RelationshipCardinality.ONE: 'one'>, path_identifier='zKdgJXypAFDIwYCvPgSf', changed_at=Timestamp: 2026-12-12T06:09:26.296525Z, action=<DiffAction.ADDED: 'added'>, relationships={EnrichedDiffSingleRelationship(num_added=0, num_updated=0, num_removed=0, num_conflicts=0, contains_conflict=False, changed_at=Timestamp: 2026-12-12T06:09:26.295057Z, action=<DiffAction.ADDED: 'added'>, peer_id='abYVbcYYNukLCuXpryEu', peer_label=None, path_identifier='zcVgQJdLCcdZEKSnSmXB', conflict=None, properties={EnrichedDiffProperty(property_type=<DatabaseEdgeType.HAS_SOURCE: 'HAS_SOURCE'>, changed_at=Timestamp: 2026-12-12T06:09:26.295404Z, previous_value=None, new_value=None, action=<DiffAction.UNCHANGED: 'unchanged'>, previous_label=None, new_label=None, path_identifier='sWBxWgmVuJhUsNwijXSd', conflict=None)})}, nodes=set())})}).nodes
+/testbed/backend/tests/component/core/diff/test_diff_combiner.py:1261: AssertionError: assert 1 == 2
+==================================== PASSES ====================================
+---------------- generated xml file: /testbed/pytest-junit.xml -----------------
+=========================== short test summary info ============================
+PASSED backend/tests/component/core/diff/test_diff_combiner.py::TestDiffCombiner::test_add_and_remove_node_cancel_one_another[added-removed]
+PASSED backend/tests/component/core/diff/test_diff_combiner.py::TestDiffCombiner::test_add_and_remove_node_cancel_one_another[removed-added]
+PASSED backend/tests/component/core/diff/test_diff_combiner.py::TestDiffCombiner::test_add_and_remove_node_cancel_one_another[unchanged-unchanged]
+PASSED backend/tests/component/core/diff/test_diff_combiner.py::TestDiffCombiner::test_node_action_addition[added-updated-added]
+PASSED backend/tests/component/core/diff/test_diff_combiner.py::TestDiffCombiner::test_node_action_addition[added-unchanged-added]
+PASSED backend/tests/component/core/diff/test_diff_combiner.py::TestDiffCombiner::test_node_action_addition[updated-removed-removed]
+PASSED backend/tests/component/core/diff/test_diff_combiner.py::TestDiffCombiner::test_node_action_addition[updated-unchanged-updated]
+PASSED backend/tests/component/core/diff/test_diff_combiner.py::TestDiffCombiner::test_node_action_addition[updated-updated-updated]
+PASSED backend/tests/component/core/diff/test_diff_combiner.py::TestDiffCombiner::test_node_action_addition[unchanged-removed-removed]
+PASSED backend/tests/component/core/diff/test_diff_combiner.py::TestDiffCombiner::test_node_action_addition[unchanged-updated-updated]
+PASSED backend/tests/component/core/diff/test_diff_combiner.py::TestDiffCombiner::test_stale_parent_node_removed
+PASSED backend/tests/component/core/diff/test_diff_combiner.py::TestDiffCombiner::test_attributes_combined
+PASSED backend/tests/component/core/diff/test_diff_combiner.py::TestDiffCombiner::test_early_conflict_removed
+PASSED backend/tests/component/core/diff/test_diff_combiner.py::TestDiffCombiner::test_later_conflict_added
+PASSED backend/tests/component/core/diff/test_diff_combiner.py::TestDiffCombiner::test_conflict_value_and_selection_update[early_values0-later_values0-selections0]
+PASSED backend/tests/component/core/diff/test_diff_combiner.py::TestDiffCombiner::test_conflict_value_and_selection_update[early_values1-later_values1-selections1]
+PASSED backend/tests/component/core/diff/test_diff_combiner.py::TestDiffCombiner::test_conflict_value_and_selection_update[early_values2-later_values2-selections2]
+PASSED backend/tests/component/core/diff/test_diff_combiner.py::TestDiffCombiner::test_conflict_value_and_selection_update[early_values3-later_values3-selections3]
+PASSED backend/tests/component/core/diff/test_diff_combiner.py::TestDiffCombiner::test_conflict_value_and_selection_update[early_values4-later_values4-selections4]
+PASSED backend/tests/component/core/diff/test_diff_combiner.py::TestDiffCombiner::test_conflict_value_and_selection_update[early_values5-later_values5-selections5]
+PASSED backend/tests/component/core/diff/test_diff_combiner.py::TestDiffCombiner::test_conflict_value_and_selection_update[early_values6-later_values6-selections6]
+PASSED backend/tests/component/core/diff/test_diff_combiner.py::TestDiffCombiner::test_conflict_value_and_selection_update[early_values7-later_values7-selections7]
+PASSED backend/tests/component/core/diff/test_diff_combiner.py::TestDiffCombiner::test_conflict_value_and_selection_update[early_values8-later_values8-selections8]
+PASSED backend/tests/component/core/diff/test_diff_combiner.py::TestDiffCombiner::test_unchanged_parents_correctly_updated
+PASSED backend/tests/component/core/diff/test_diff_combiner.py::TestDiffCombiner::test_updated_parents_correctly_updated
+PASSED backend/tests/component/core/diff/test_diff_combiner.py::TestDiffCombiner::test_resetting_attr_makes_it_unchanged
+ERROR backend/tests/component/core/diff/test_coordinator.py::TestDiffCoordinator::test_node_deleted_after_branching - docker.errors.DockerException: Error while fetching server API version: ('Connection aborted.', FileNotFoundError(2, 'No such file or directory'))
+ERROR backend/tests/component/core/diff/test_coordinator.py::TestDiffCoordinator::test_node_added_diff_updated_node_removed - docker.errors.DockerException: Error while fetching server API version: ('Connection aborted.', FileNotFoundError(2, 'No such file or directory'))
+ERROR backend/tests/component/core/diff/test_coordinator.py::TestDiffCoordinator::test_overlapping_diffs - docker.errors.DockerException: Error while fetching server API version: ('Connection aborted.', FileNotFoundError(2, 'No such file or directory'))
+ERROR backend/tests/component/core/diff/test_coordinator.py::TestDiffCoordinator::test_no_changes_skips_expensive_operations - docker.errors.DockerException: Error while fetching server API version: ('Connection aborted.', FileNotFoundError(2, 'No such file or directory'))
+ERROR backend/tests/component/core/diff/test_coordinator.py::TestDiffCoordinator::test_unrelated_changes_skip_some_expensive_operations - docker.errors.DockerException: Error while fetching server API version: ('Connection aborted.', FileNotFoundError(2, 'No such file or directory'))
+ERROR backend/tests/component/core/diff/test_coordinator.py::TestDiffCoordinator::test_diff_on_default_branch_only - docker.errors.DockerException: Error while fetching server API version: ('Connection aborted.', FileNotFoundError(2, 'No such file or directory'))
+ERROR backend/tests/component/core/diff/test_coordinator.py::TestDiffCoordinator::test_schema_deleted_on_source_and_target_branches - docker.errors.DockerException: Error while fetching server API version: ('Connection aborted.', FileNotFoundError(2, 'No such file or directory'))
+ERROR backend/tests/component/core/diff/test_coordinator.py::TestDiffCoordinator::test_parent_reassigned_then_deleted - docker.errors.DockerException: Error while fetching server API version: ('Connection aborted.', FileNotFoundError(2, 'No such file or directory'))
+ERROR backend/tests/component/core/diff/test_diff_combiner.py::TestDiffCombiner::test_relationship_one_combined - docker.errors.DockerException: Error while fetching server API version: ('Connection aborted.', FileNotFoundError(2, 'No such file or directory'))
+ERROR backend/tests/component/core/diff/test_diff_combiner.py::TestDiffCombiner::test_relationship_many_combined - docker.errors.DockerException: Error while fetching server API version: ('Connection aborted.', FileNotFoundError(2, 'No such file or directory'))
+ERROR backend/tests/component/core/diff/test_diff_combiner.py::TestDiffCombiner::test_relationship_with_only_nodes - docker.errors.DockerException: Error while fetching server API version: ('Connection aborted.', FileNotFoundError(2, 'No such file or directory'))
+ERROR backend/tests/component/core/diff/test_diff_combiner.py::TestDiffCombiner::test_resetting_relationship_one_makes_it_unchanged - docker.errors.DockerException: Error while fetching server API version: ('Connection aborted.', FileNotFoundError(2, 'No such file or directory'))
+ERROR backend/tests/component/core/diff/test_diff_combiner.py::TestDiffCombiner::test_resetting_relationship_many_makes_it_unchanged - docker.errors.DockerException: Error while fetching server API version: ('Connection aborted.', FileNotFoundError(2, 'No such file or directory'))
+ERROR backend/tests/integration/diff/test_diff_delete_parent_rel_schema.py::TestDiffDeleteParentRelSchema::test_parent_rel_removed_by_schema_change - docker.errors.DockerException: Error while fetching server API version: ('Connection aborted.', FileNotFoundError(2, 'No such file or directory'))
+FAILED backend/tests/component/core/diff/test_diff_combiner.py::TestDiffCombiner::test_added_removed_parent_with_surviving_child - AssertionError: assert 1 == 2
+ +  where 1 = len({EnrichedDiffNode(num_added=0, num_updated=0, num_removed=0, num_conflicts=0, contains_conflict=False, identifier=NodeIdentifier(uuid='AEECZQYBWqFEFkglzhGv', kind='qxlStBQWSIuxvdfJbiWM', db_id='chBpzxckfvghKXusgcDz'), label='aPPjaYbYFFSQfhOfwwrv', path_identifier='hCJKnIHVkNAEOufyRvKd', changed_at=Timestamp: 2026-12-12T06:09:26.298294Z, action=<DiffAction.ADDED: 'added'>, is_node_kind_migration=True, conflict=None, attributes={EnrichedDiffAttribute(num_added=0, num_updated=0, num_removed=0, num_conflicts=0, contains_conflict=False, name='MmwbSImUtfQtLHiAsbgQ', path_identifier='zROXwfuYwqwtQQtsXGRQ', changed_at=Timestamp: 2026-12-12T06:09:26.295758Z, action=<DiffAction.ADDED: 'added'>, properties={EnrichedDiffProperty(property_type=<DatabaseEdgeType.IS_RELATED: 'IS_RELATED'>, changed_at=Timestamp: 2026-12-12T06:09:26.295998Z, previous_value='eJRoOyyoABkSkyZEslRh', new_value='HHXidVlUVdzhgJjByOHB', action=<DiffAction.ADDED: 'added'>, previous_label=None, new_label=None, path_identifier='UTHBguhBqFGrHkowJuEL', conflict=None)}), EnrichedDiffAttribute(num_added=0, num_updated=0, num_removed=0, num_conflicts=0, contains_conflict=False, name='IcKjaDatslqprFYnZyub', path_identifier='FzCaVQLOQKGxkWbRKKDc', changed_at=Timestamp: 2026-12-12T06:09:26.297857Z, action=<DiffAction.UPDATED: 'updated'>, properties={EnrichedDiffProperty(property_type=<DatabaseEdgeType.IS_RELATED: 'IS_RELATED'>, changed_at=Timestamp: 2026-12-12T06:09:26.298187Z, previous_value=None, new_value=None, action=<DiffAction.UPDATED: 'updated'>, previous_label=None, new_label=None, path_identifier='TuUKIaxYgvluqgpnTzSv', conflict=None)})}, relationships={EnrichedDiffRelationship(num_added=0, num_updated=0, num_removed=0, num_conflicts=0, contains_conflict=False, name='parent', identifier='yjkNfQsCwSMJRivmgwUB', label='Parent', cardinality=<RelationshipCardinality.ONE: 'one'>, path_identifier='zKdgJXypAFDIwYCvPgSf', changed_at=Timestamp: 2026-12-12T06:09:26.296525Z, action=<DiffAction.ADDED: 'added'>, relationships={EnrichedDiffSingleRelationship(num_added=0, num_updated=0, num_removed=0, num_conflicts=0, contains_conflict=False, changed_at=Timestamp: 2026-12-12T06:09:26.295057Z, action=<DiffAction.ADDED: 'added'>, peer_id='abYVbcYYNukLCuXpryEu', peer_label=None, path_identifier='zcVgQJdLCcdZEKSnSmXB', conflict=None, properties={EnrichedDiffProperty(property_type=<DatabaseEdgeType.HAS_SOURCE: 'HAS_SOURCE'>, changed_at=Timestamp: 2026-12-12T06:09:26.295404Z, previous_value=None, new_value=None, action=<DiffAction.UNCHANGED: 'unchanged'>, previous_label=None, new_label=None, path_identifier='sWBxWgmVuJhUsNwijXSd', conflict=None)})}, nodes=set())})})
+ +    where {EnrichedDiffNode(num_added=0, num_updated=0, num_removed=0, num_conflicts=0, contains_conflict=False, identifier=NodeIdentifier(uuid='AEECZQYBWqFEFkglzhGv', kind='qxlStBQWSIuxvdfJbiWM', db_id='chBpzxckfvghKXusgcDz'), label='aPPjaYbYFFSQfhOfwwrv', path_identifier='hCJKnIHVkNAEOufyRvKd', changed_at=Timestamp: 2026-12-12T06:09:26.298294Z, action=<DiffAction.ADDED: 'added'>, is_node_kind_migration=True, conflict=None, attributes={EnrichedDiffAttribute(num_added=0, num_updated=0, num_removed=0, num_conflicts=0, contains_conflict=False, name='MmwbSImUtfQtLHiAsbgQ', path_identifier='zROXwfuYwqwtQQtsXGRQ', changed_at=Timestamp: 2026-12-12T06:09:26.295758Z, action=<DiffAction.ADDED: 'added'>, properties={EnrichedDiffProperty(property_type=<DatabaseEdgeType.IS_RELATED: 'IS_RELATED'>, changed_at=Timestamp: 2026-12-12T06:09:26.295998Z, previous_value='eJRoOyyoABkSkyZEslRh', new_value='HHXidVlUVdzhgJjByOHB', action=<DiffAction.ADDED: 'added'>, previous_label=None, new_label=None, path_identifier='UTHBguhBqFGrHkowJuEL', conflict=None)}), EnrichedDiffAttribute(num_added=0, num_updated=0, num_removed=0, num_conflicts=0, contains_conflict=False, name='IcKjaDatslqprFYnZyub', path_identifier='FzCaVQLOQKGxkWbRKKDc', changed_at=Timestamp: 2026-12-12T06:09:26.297857Z, action=<DiffAction.UPDATED: 'updated'>, properties={EnrichedDiffProperty(property_type=<DatabaseEdgeType.IS_RELATED: 'IS_RELATED'>, changed_at=Timestamp: 2026-12-12T06:09:26.298187Z, previous_value=None, new_value=None, action=<DiffAction.UPDATED: 'updated'>, previous_label=None, new_label=None, path_identifier='TuUKIaxYgvluqgpnTzSv', conflict=None)})}, relationships={EnrichedDiffRelationship(num_added=0, num_updated=0, num_removed=0, num_conflicts=0, contains_conflict=False, name='parent', identifier='yjkNfQsCwSMJRivmgwUB', label='Parent', cardinality=<RelationshipCardinality.ONE: 'one'>, path_identifier='zKdgJXypAFDIwYCvPgSf', changed_at=Timestamp: 2026-12-12T06:09:26.296525Z, action=<DiffAction.ADDED: 'added'>, relationships={EnrichedDiffSingleRelationship(num_added=0, num_updated=0, num_removed=0, num_conflicts=0, contains_conflict=False, changed_at=Timestamp: 2026-12-12T06:09:26.295057Z, action=<DiffAction.ADDED: 'added'>, peer_id='abYVbcYYNukLCuXpryEu', peer_label=None, path_identifier='zcVgQJdLCcdZEKSnSmXB', conflict=None, properties={EnrichedDiffProperty(property_type=<DatabaseEdgeType.HAS_SOURCE: 'HAS_SOURCE'>, changed_at=Timestamp: 2026-12-12T06:09:26.295404Z, previous_value=None, new_value=None, action=<DiffAction.UNCHANGED: 'unchanged'>, previous_label=None, new_label=None, path_identifier='sWBxWgmVuJhUsNwijXSd', conflict=None)})}, nodes=set())})} = EnrichedDiffRoot(num_added=0, num_updated=0, num_removed=0, num_conflicts=0, contains_conflict=False, base_branch_name='main', diff_branch_name='branch', from_time=Timestamp: 2026-12-12T06:09:26.285363Z, to_time=Timestamp: 2026-12-12T06:09:26.285369Z, uuid='xAMvuxBRxCPzQIqZilGw', tracking_id=BranchTrackingId (branch.6883eb93-d2aa-4c70-b55c-124b7f2798d9), partner_uuid='nnTrfTQNrLwyFCcaiMyn', exists_on_database=False, nodes={EnrichedDiffNode(num_added=0, num_updated=0, num_removed=0, num_conflicts=0, contains_conflict=False, identifier=NodeIdentifier(uuid='AEECZQYBWqFEFkglzhGv', kind='qxlStBQWSIuxvdfJbiWM', db_id='chBpzxckfvghKXusgcDz'), label='aPPjaYbYFFSQfhOfwwrv', path_identifier='hCJKnIHVkNAEOufyRvKd', changed_at=Timestamp: 2026-12-12T06:09:26.298294Z, action=<DiffAction.ADDED: 'added'>, is_node_kind_migration=True, conflict=None, attributes={EnrichedDiffAttribute(num_added=0, num_updated=0, num_removed=0, num_conflicts=0, contains_conflict=False, name='MmwbSImUtfQtLHiAsbgQ', path_identifier='zROXwfuYwqwtQQtsXGRQ', changed_at=Timestamp: 2026-12-12T06:09:26.295758Z, action=<DiffAction.ADDED: 'added'>, properties={EnrichedDiffProperty(property_type=<DatabaseEdgeType.IS_RELATED: 'IS_RELATED'>, changed_at=Timestamp: 2026-12-12T06:09:26.295998Z, previous_value='eJRoOyyoABkSkyZEslRh', new_value='HHXidVlUVdzhgJjByOHB', action=<DiffAction.ADDED: 'added'>, previous_label=None, new_label=None, path_identifier='UTHBguhBqFGrHkowJuEL', conflict=None)}), EnrichedDiffAttribute(num_added=0, num_updated=0, num_removed=0, num_conflicts=0, contains_conflict=False, name='IcKjaDatslqprFYnZyub', path_identifier='FzCaVQLOQKGxkWbRKKDc', changed_at=Timestamp: 2026-12-12T06:09:26.297857Z, action=<DiffAction.UPDATED: 'updated'>, properties={EnrichedDiffProperty(property_type=<DatabaseEdgeType.IS_RELATED: 'IS_RELATED'>, changed_at=Timestamp: 2026-12-12T06:09:26.298187Z, previous_value=None, new_value=None, action=<DiffAction.UPDATED: 'updated'>, previous_label=None, new_label=None, path_identifier='TuUKIaxYgvluqgpnTzSv', conflict=None)})}, relationships={EnrichedDiffRelationship(num_added=0, num_updated=0, num_removed=0, num_conflicts=0, contains_conflict=False, name='parent', identifier='yjkNfQsCwSMJRivmgwUB', label='Parent', cardinality=<RelationshipCardinality.ONE: 'one'>, path_identifier='zKdgJXypAFDIwYCvPgSf', changed_at=Timestamp: 2026-12-12T06:09:26.296525Z, action=<DiffAction.ADDED: 'added'>, relationships={EnrichedDiffSingleRelationship(num_added=0, num_updated=0, num_removed=0, num_conflicts=0, contains_conflict=False, changed_at=Timestamp: 2026-12-12T06:09:26.295057Z, action=<DiffAction.ADDED: 'added'>, peer_id='abYVbcYYNukLCuXpryEu', peer_label=None, path_identifier='zcVgQJdLCcdZEKSnSmXB', conflict=None, properties={EnrichedDiffProperty(property_type=<DatabaseEdgeType.HAS_SOURCE: 'HAS_SOURCE'>, changed_at=Timestamp: 2026-12-12T06:09:26.295404Z, previous_value=None, new_value=None, action=<DiffAction.UNCHANGED: 'unchanged'>, previous_label=None, new_label=None, path_identifier='sWBxWgmVuJhUsNwijXSd', conflict=None)})}, nodes=set())})}).nodes
+=================== 1 failed, 26 passed, 14 errors in 15.95s ===================
+Updated 2 paths from d9795b1ea
+SWE-rebench results:
+FAILED

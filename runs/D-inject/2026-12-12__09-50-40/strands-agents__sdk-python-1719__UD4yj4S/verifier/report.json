@@ -1,0 +1,29 @@
+{
+  "fail_to_pass": {
+    "tests/strands/hooks/test_registry.py::test_hook_registry_add_callback_infers_union_types_pipe_syntax": "FAILED",
+    "tests/strands/hooks/test_registry.py::test_hook_registry_add_callback_infers_union_types_union_syntax": "PASSED",
+    "tests/strands/hooks/test_registry.py::test_hook_registry_add_callback_union_with_none_raises_error": "FAILED",
+    "tests/strands/hooks/test_registry.py::test_hook_registry_add_callback_union_with_invalid_type_raises_error": "FAILED",
+    "tests/strands/hooks/test_registry.py::test_hook_registry_add_callback_union_multiple_types": "FAILED",
+    "tests/strands/hooks/test_registry.py::test_hook_registry_add_callback_with_list_of_types": "PASSED",
+    "tests/strands/hooks/test_registry.py::test_hook_registry_add_callback_with_list_deduplicates": "PASSED",
+    "tests/strands/hooks/test_registry.py::test_hook_registry_add_callback_with_list_validates_types": "FAILED",
+    "tests/strands/hooks/test_registry.py::test_hook_registry_add_callback_with_empty_list_raises_error": "FAILED",
+    "tests/strands/hooks/test_registry.py::test_hook_registry_union_callback_invoked_for_each_type": "FAILED"
+  },
+  "pass_to_pass": {
+    "tests/strands/hooks/test_registry.py::test_hook_registry_add_callback_agent_init_coroutine": "PASSED",
+    "tests/strands/hooks/test_registry.py::test_hook_registry_invoke_callbacks_async_interrupt": "PASSED",
+    "tests/strands/hooks/test_registry.py::test_hook_registry_invoke_callbacks_async_interrupt_name_clash": "PASSED",
+    "tests/strands/hooks/test_registry.py::test_hook_registry_invoke_callbacks_coroutine": "PASSED",
+    "tests/strands/hooks/test_registry.py::test_hook_registry_add_callback_infers_event_type": "PASSED",
+    "tests/strands/hooks/test_registry.py::test_hook_registry_add_callback_raises_error_no_type_hint": "PASSED",
+    "tests/strands/hooks/test_registry.py::test_hook_registry_add_callback_raises_error_invalid_type_hint": "PASSED",
+    "tests/strands/hooks/test_registry.py::test_hook_registry_add_callback_raises_error_no_parameters": "PASSED",
+    "tests/strands/hooks/test_registry.py::test_hook_registry_add_callback_infers_event_type_when_callback_provided_without_event_type": "PASSED",
+    "tests/strands/hooks/test_registry.py::test_hook_registry_add_callback_with_explicit_event_type_and_callback": "PASSED"
+  },
+  "fail_to_pass_ok": false,
+  "pass_to_pass_ok": true,
+  "resolved": false
+}

@@ -1,0 +1,35 @@
+Updated 1 path from 5af4d5de1
+ImportError while loading conftest '/testbed/llama-index-core/tests/conftest.py'.
+llama-index-core/tests/conftest.py:11: in <module>
+    from llama_index.core.base.llms.types import LLMMetadata
+llama-index-core/llama_index/core/__init__.py:26: in <module>
+    from llama_index.core.indices import (
+llama-index-core/llama_index/core/indices/__init__.py:4: in <module>
+    from llama_index.core.indices.composability.graph import ComposableGraph
+llama-index-core/llama_index/core/indices/composability/__init__.py:3: in <module>
+    from llama_index.core.indices.composability.graph import ComposableGraph
+llama-index-core/llama_index/core/indices/composability/graph.py:7: in <module>
+    from llama_index.core.indices.base import BaseIndex
+llama-index-core/llama_index/core/indices/base.py:8: in <module>
+    from llama_index.core.base.base_retriever import BaseRetriever
+llama-index-core/llama_index/core/base/base_retriever.py:22: in <module>
+    from llama_index.core.settings import Settings
+llama-index-core/llama_index/core/settings.py:8: in <module>
+    from llama_index.core.indices.prompt_helper import PromptHelper
+llama-index-core/llama_index/core/indices/prompt_helper.py:26: in <module>
+    from llama_index.core.node_parser.text.token import TokenTextSplitter
+llama-index-core/llama_index/core/node_parser/__init__.py:12: in <module>
+    from llama_index.core.node_parser.relational.hierarchical import (
+llama-index-core/llama_index/core/node_parser/relational/__init__.py:1: in <module>
+    from llama_index.core.node_parser.relational.hierarchical import (
+llama-index-core/llama_index/core/node_parser/relational/hierarchical.py:9: in <module>
+    from llama_index.core.node_parser.text.sentence import SentenceSplitter
+llama-index-core/llama_index/core/node_parser/text/__init__.py:10: in <module>
+    from llama_index.core.node_parser.text.semantic_double_merging_splitter import (
+llama-index-core/llama_index/core/node_parser/text/semantic_double_merging_splitter.py:49: in <module>
+    class SemanticDoubleMergingSplitterNodeParser(NodeParser):
+                                                  ^^^^^^^^^^
+E   NameError: name 'NodeParser' is not defined
+Updated 1 path from 5af4d5de1
+SWE-rebench results:
+FAILED

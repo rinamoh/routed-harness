@@ -1,0 +1,21 @@
+{
+  "fail_to_pass": {
+    "tests/issues/test_973_url_decoding.py::test_template_matches_decodes_complex_phrase": "PASSED",
+    "tests/issues/test_973_url_decoding.py::test_template_matches_decodes_space": "PASSED",
+    "tests/issues/test_973_url_decoding.py::test_template_matches_decodes_accented_characters": "PASSED"
+  },
+  "pass_to_pass": {
+    "tests/server/test_stateless_mode.py::test_elicit_url_fails_in_stateless_mode": "PASSED",
+    "tests/server/test_stateless_mode.py::test_stateless_error_message_is_actionable": "PASSED",
+    "tests/issues/test_973_url_decoding.py::test_template_matches_preserves_plus_sign": "PASSED",
+    "tests/server/test_stateless_mode.py::test_exception_has_method_attribute": "PASSED",
+    "tests/server/test_stateless_mode.py::test_stateful_mode_does_not_raise_stateless_error": "PASSED",
+    "tests/server/test_stateless_mode.py::test_list_roots_fails_in_stateless_mode": "PASSED",
+    "tests/server/test_stateless_mode.py::test_elicit_form_fails_in_stateless_mode": "PASSED",
+    "tests/server/test_stateless_mode.py::test_create_message_fails_in_stateless_mode": "PASSED",
+    "tests/server/test_stateless_mode.py::test_elicit_deprecated_fails_in_stateless_mode": "PASSED"
+  },
+  "fail_to_pass_ok": true,
+  "pass_to_pass_ok": true,
+  "resolved": true
+}

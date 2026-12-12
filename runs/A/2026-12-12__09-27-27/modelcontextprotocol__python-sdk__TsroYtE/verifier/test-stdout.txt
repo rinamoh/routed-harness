@@ -1,0 +1,55 @@
+============================= test session starts ==============================
+created: 6/6 workers
+6 workers [12 items]
+
+scheduling tests via LoadScheduling
+
+tests/server/test_stateless_mode.py::test_exception_has_method_attribute 
+tests/server/test_stateless_mode.py::test_elicit_form_fails_in_stateless_mode 
+tests/server/test_stateless_mode.py::test_list_roots_fails_in_stateless_mode 
+tests/server/test_stateless_mode.py::test_elicit_deprecated_fails_in_stateless_mode 
+[gw3] [  8%] PASSED tests/server/test_stateless_mode.py::test_elicit_form_fails_in_stateless_mode 
+[gw4] [ 16%] PASSED tests/server/test_stateless_mode.py::test_exception_has_method_attribute 
+[gw2] [ 25%] PASSED tests/server/test_stateless_mode.py::test_list_roots_fails_in_stateless_mode 
+tests/server/test_stateless_mode.py::test_elicit_url_fails_in_stateless_mode 
+[gw5] [ 33%] PASSED tests/server/test_stateless_mode.py::test_elicit_deprecated_fails_in_stateless_mode 
+tests/issues/test_973_url_decoding.py::test_template_matches_decodes_complex_phrase 
+tests/server/test_stateless_mode.py::test_create_message_fails_in_stateless_mode 
+tests/server/test_stateless_mode.py::test_stateless_error_message_is_actionable 
+tests/server/test_stateless_mode.py::test_stateful_mode_does_not_raise_stateless_error 
+[gw4] [ 41%] PASSED tests/server/test_stateless_mode.py::test_stateful_mode_does_not_raise_stateless_error 
+[gw3] [ 50%] PASSED tests/server/test_stateless_mode.py::test_elicit_url_fails_in_stateless_mode 
+tests/issues/test_973_url_decoding.py::test_template_matches_decodes_space 
+[gw5] [ 58%] PASSED tests/server/test_stateless_mode.py::test_stateless_error_message_is_actionable 
+[gw2] [ 66%] PASSED tests/server/test_stateless_mode.py::test_create_message_fails_in_stateless_mode 
+[gw0] [ 75%] PASSED tests/issues/test_973_url_decoding.py::test_template_matches_decodes_space 
+tests/issues/test_973_url_decoding.py::test_template_matches_decodes_accented_characters 
+[gw1] [ 83%] PASSED tests/issues/test_973_url_decoding.py::test_template_matches_decodes_complex_phrase 
+tests/issues/test_973_url_decoding.py::test_template_matches_preserves_plus_sign 
+[gw0] [ 91%] PASSED tests/issues/test_973_url_decoding.py::test_template_matches_decodes_accented_characters 
+[gw1] [100%] PASSED tests/issues/test_973_url_decoding.py::test_template_matches_preserves_plus_sign 
+
+═══════════════════════════════ inline-snapshot ════════════════════════════════
+INFO: inline-snapshot was disabled because you used xdist. This means that tests
+with snapshots will continue to run, but snapshot(x) will only return x and 
+inline-snapshot will not be able to fix snapshots or generate reports.
+
+
+
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/server/test_stateless_mode.py::test_elicit_form_fails_in_stateless_mode
+PASSED tests/server/test_stateless_mode.py::test_exception_has_method_attribute
+PASSED tests/server/test_stateless_mode.py::test_list_roots_fails_in_stateless_mode
+PASSED tests/server/test_stateless_mode.py::test_elicit_deprecated_fails_in_stateless_mode
+PASSED tests/server/test_stateless_mode.py::test_stateful_mode_does_not_raise_stateless_error
+PASSED tests/server/test_stateless_mode.py::test_elicit_url_fails_in_stateless_mode
+PASSED tests/server/test_stateless_mode.py::test_stateless_error_message_is_actionable
+PASSED tests/server/test_stateless_mode.py::test_create_message_fails_in_stateless_mode
+PASSED tests/issues/test_973_url_decoding.py::test_template_matches_decodes_space
+PASSED tests/issues/test_973_url_decoding.py::test_template_matches_decodes_complex_phrase
+PASSED tests/issues/test_973_url_decoding.py::test_template_matches_decodes_accented_characters
+PASSED tests/issues/test_973_url_decoding.py::test_template_matches_preserves_plus_sign
+============================= 12 passed in 12.51s ==============================
+SWE-rebench results:
+PASSED

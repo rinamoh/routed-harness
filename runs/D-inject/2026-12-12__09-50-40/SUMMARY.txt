@@ -1,0 +1,7 @@
+JOB runs/D-inject/2026-12-12__09-50-40  trials=5
+task | reward | exception | calls | errors | input(all) cached output | cost_usd(ref) | nvm | last error
+delgan__loguru-1425 | 0.0 | None | 21 | 4 | 117930 62695 1036 | 0.013280525 | ? | 429 {"status":429,"title":"Too Many Requests"}
+modelcontextprotocol__python-sdk | 1.0 | None | 21 | 7 | 88001 37209 1299 | 0.008345275 | ? | 429 {"status":429,"title":"Too Many Requests"}
+opsmill__infrahub-8407 | 0.0 | None | 21 | 4 | 201076 108693 4188 | 0.019893175 | ? | 429 {"status":429,"title":"Too Many Requests"}
+run-llama__llama_index-20748_int | 0.0 | None | 21 | 1 | 287160 194217 8179 | 0.032617975 | ? | 429 {"status":429,"title":"Too Many Requests"}
+strands-agents__sdk-python-1719 | 0.0 | None | 21 | 4 | 414389 302616 6504 | 0.026707 | ? | 429 {"status":429,"title":"Too Many Requests"}

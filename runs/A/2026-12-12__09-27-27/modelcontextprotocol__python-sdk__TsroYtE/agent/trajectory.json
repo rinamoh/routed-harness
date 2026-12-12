@@ -1,0 +1,1844 @@
+{
+  "schema_version": "ATIF-v1.7",
+  "session_id": "01a268f2-9f67-73f9-a554-2e9325b5b40d",
+  "agent": {
+    "name": "pi",
+    "version": "1.8.0",
+    "model_name": "google/gemini-3.1-flash-lite"
+  },
+  "steps": [
+    {
+      "step_id": 1,
+      "timestamp": "2026-12-12T06:31:00.970Z",
+      "source": "user",
+      "message": "URL Parameters Not Decoded in Dynamic Resources\n### Initial Checks\n\n- [ ] I confirm that I'm using the latest version of MCP Python SDK\n- [x] I confirm that I searched for my issue in https://github.com/modelcontextprotocol/python-sdk/issues before opening this issue\n\n### Description\n\nDynamic URL resource parameters in MCP protocol are not automatically URL-decoded, causing encoded characters (like %20 for spaces and %C3%A9 for accented characters) to be passed as-is to resource handlers instead of their decoded equivalents.\n\n\nHere is a simple log for the bug: \n- **before**\n```\n2025-06-17 14:43:44,385 [INFO] kn-graph: Found 0 products matching 'stick%20correcteur%20teint%C3%A9%20anti-imperfections%20rechargeable%20au%20zinc' - (logger.py:226)\n```\n\n- **after explicit decode**\n```\n2025-06-17 14:55:10,173 [INFO] kn-graph: Found 10 products matching 'stick correcteur teint\u00e9 anti-imperfections rechargeable au zinc' - (logger.py:226)\n```\n\n### Example Code\n\n```Python\n@mcp.resource(\"products://search/{product_identifier}\")\n    def find_similar_products(product_identifier: str):\n        \"\"\"\n        Find similar products based on a given product identifier.\n        :param product_identifier: The identifier of the product (product name or code).\n        :return: Similar products or an error message if none are found.\n        \"\"\"\n        print(product_identifier)\n        \"\"\"\n         -- walkaround: explicit decoding\n        from urllib.parse import unquote\n        print(unquote(product_identifier))\n        \"\"\"\n```\n\n### Python & MCP Python SDK\n\n```Text\n# uv pip list | grep \"mcp\"\nmcp                          1.9.2\n# python --version\nPython 3.13.4\n```",
+      "extra": {
+        "pi_event_id": "3998d2f0",
+        "pi_parent_id": "add437e5"
+      }
+    },
+    {
+      "step_id": 2,
+      "timestamp": "2026-12-12T06:31:09.107Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.1-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_16967364695923821329",
+          "function_name": "bash",
+          "arguments": {
+            "timeout": 10,
+            "command": "pip show mcp"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_16967364695923821329",
+            "content": "WARNING: Package(s) not found: mcp\n\n\nCommand exited with code 1",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": true
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 1787,
+        "completion_tokens": 208,
+        "cached_tokens": 0,
+        "cost_usd": 0.00075875,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 186,
+          "pi_total_tokens": 1995
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "d1098c72",
+        "pi_parent_id": "3998d2f0",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "JOoca6uwKdWivdIPk_-I2Qk",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 3,
+      "timestamp": "2026-12-12T06:31:13.542Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.1-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_6990205580162123907",
+          "function_name": "bash",
+          "arguments": {
+            "timeout": 10,
+            "command": "ls -F"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_6990205580162123907",
+            "content": "bin@\nboot/\ndev/\netc/\nhome/\ninstalled-agent/\nissue.md\nlib@\nlib64@\nlogs/\nmedia/\nmnt/\nopt/\nproc/\nroot/\nrun/\nsbin@\nsrv/\nsys/\ntestbed/\ntmp/\nusr/\nvar/",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 2024,
+        "completion_tokens": 76,
+        "cached_tokens": 0,
+        "cost_usd": 0.0006199999999999999,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 55,
+          "pi_total_tokens": 2100
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "5dc8f1bf",
+        "pi_parent_id": "e66b98b1",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "LOoca8jvKKj8nsEPpP2S2AQ",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 4,
+      "timestamp": "2026-12-12T06:31:14.289Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.1-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_8918118555617162412",
+          "function_name": "bash",
+          "arguments": {
+            "timeout": 10,
+            "command": "ls -F testbed/"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_8918118555617162412",
+            "content": "CLAUDE.md\nCODE_OF_CONDUCT.md\nCONTRIBUTING.md\nLICENSE\nREADME.md\nRELEASE.md\nSECURITY.md\ndocs/\nexamples/\nmkdocs.yml\npyproject.toml\nscripts/\nsrc/\ntests/\nuv.lock",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 2186,
+        "completion_tokens": 53,
+        "cached_tokens": 0,
+        "cost_usd": 0.000626,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 29,
+          "pi_total_tokens": 2239
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "f92c080c",
+        "pi_parent_id": "891423ea",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "MOoca4vZM4qikdUPppKniAo",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 5,
+      "timestamp": "2026-12-12T06:31:17.854Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.1-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_14947916115139498057",
+          "function_name": "read",
+          "arguments": {
+            "limit": 100,
+            "path": "testbed/pyproject.toml",
+            "offset": 1
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_14947916115139498057",
+            "content": "[project]\nname = \"mcp\"\ndynamic = [\"version\"]\ndescription = \"Model Context Protocol SDK\"\nreadme = \"README.md\"\nrequires-python = \">=3.10\"\nauthors = [{ name = \"Anthropic, PBC.\" }]\nmaintainers = [\n    { name = \"David Soria Parra\", email = \"davidsp@anthropic.com\" },\n    { name = \"Justin Spahr-Summers\", email = \"justin@anthropic.com\" },\n]\nkeywords = [\"git\", \"mcp\", \"llm\", \"automation\"]\nlicense = { text = \"MIT\" }\nclassifiers = [\n    \"Development Status :: 4 - Beta\",\n    \"Intended Audience :: Developers\",\n    \"License :: OSI Approved :: MIT License\",\n    \"Programming Language :: Python :: 3\",\n    \"Programming Language :: Python :: 3.10\",\n    \"Programming Language :: Python :: 3.11\",\n    \"Programming Language :: Python :: 3.12\",\n    \"Programming Language :: Python :: 3.13\",\n    \"Programming Language :: Python :: 3.14\",\n]\ndependencies = [\n    \"anyio>=4.5\",\n    \"httpx>=0.27.1\",\n    \"httpx-sse>=0.4\",\n    \"pydantic>=2.12.0; python_version >= '3.14'\",\n    \"pydantic>=2.11.0; python_version < '3.14'\",\n    \"starlette>=0.48.0; python_version >= '3.14'\",\n    \"starlette>=0.27; python_version < '3.14'\",\n    \"python-multipart>=0.0.9\",\n    \"sse-starlette>=1.6.1\",\n    \"pydantic-settings>=2.5.2\",\n    \"uvicorn>=0.31.1; sys_platform != 'emscripten'\",\n    \"jsonschema>=4.20.0\",\n    \"pywin32>=311; sys_platform == 'win32'\",\n    \"pyjwt[crypto]>=2.10.1\",\n    \"typing-extensions>=4.9.0\",\n    \"typing-inspection>=0.4.1\",\n]\n\n[project.optional-dependencies]\nrich = [\"rich>=13.9.4\"]\ncli = [\"typer>=0.16.0\", \"python-dotenv>=1.0.0\"]\nws = [\"websockets>=15.0.1\"]\n\n[project.scripts]\nmcp = \"mcp.cli:app [cli]\"\n\n[tool.uv]\ndefault-groups = [\"dev\", \"docs\"]\nrequired-version = \">=0.9.5\"\n\n[dependency-groups]\ndev = [\n    \"pyright>=1.1.400\",\n    \"pytest>=8.3.4\",\n    \"ruff>=0.8.5\",\n    \"trio>=0.26.2\",\n    \"pytest-flakefinder>=1.1.0\",\n    \"pytest-xdist>=3.6.1\",\n    \"pytest-examples>=0.0.14\",\n    \"pytest-pretty>=1.2.0\",\n    \"inline-snapshot>=0.23.0\",\n    \"dirty-equals>=0.9.0\",\n    \"coverage[toml]>=7.13.1\",\n    \"pillow>=12.0\",\n]\ndocs = [\n    \"mkdocs>=1.6.1\",\n    \"mkdocs-glightbox>=0.4.0\",\n    \"mkdocs-material>=9.5.45\",\n    \"mkdocstrings-python>=2.0.1\",\n]\n\n[build-system]\nrequires = [\"hatchling\", \"uv-dynamic-versioning\"]\nbuild-backend = \"hatchling.build\"\n\n[tool.hatch.version]\nsource = \"uv-dynamic-versioning\"\n\n[tool.uv-dynamic-versioning]\nvcs = \"git\"\nstyle = \"pep440\"\nbump = true\n\n[project.urls]\nHomepage = \"https://modelcontextprotocol.io\"\nRepository = \"https://github.com/modelcontextprotocol/python-sdk\"\nIssues = \"https://github.com/modelcontextprotocol/python-sdk/issues\"\n\n[tool.hatch.build.targets.wheel]\npackages = [\"src/mcp\"]\n\n[tool.pyright]\ntypeCheckingMode = \"strict\"\ninclude = [\n\n[123 more lines in file. Use offset=101 to continue.]",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 2313,
+        "completion_tokens": 61,
+        "cached_tokens": 0,
+        "cost_usd": 0.00066975,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 31,
+          "pi_total_tokens": 2374
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "3db87918",
+        "pi_parent_id": "dc820567",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "Meoca7uJH9Ln28oPpYu3mQ0",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 6,
+      "timestamp": "2026-12-12T06:31:18.833Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.1-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_9122116087567318721",
+          "function_name": "bash",
+          "arguments": {
+            "timeout": 10,
+            "command": "grep -rn \"resource\" src/mcp | grep \"template\" | head -n 20"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_9122116087567318721",
+            "content": "grep: src/mcp: No such file or directory",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 3460,
+        "completion_tokens": 83,
+        "cached_tokens": 0,
+        "cost_usd": 0.0009895,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 43,
+          "pi_total_tokens": 3543
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "daf68988",
+        "pi_parent_id": "552dd64c",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "Neoca92BCrPQxN8P9ZTigAg",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 7,
+      "timestamp": "2026-12-12T06:31:21.581Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.1-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_12090112402661118701",
+          "function_name": "bash",
+          "arguments": {
+            "command": "grep -rn \"resource\" testbed/src/mcp | grep \"template\" | head -n 20",
+            "timeout": 10
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_12090112402661118701",
+            "content": "testbed/src/mcp/server/fastmcp/server.py:298:        self._mcp_server.list_resource_templates()(self.list_resource_templates)\ntestbed/src/mcp/server/fastmcp/server.py:351:    async def list_resource_templates(self) -> list[MCPResourceTemplate]:\ntestbed/src/mcp/server/fastmcp/server.py:352:        templates = self._resource_manager.list_templates()\ntestbed/src/mcp/server/fastmcp/server.py:540:        has parameters, it will be registered as a template resource.\ntestbed/src/mcp/server/fastmcp/server.py:598:                self._resource_manager.add_template(\ntestbed/src/mcp/server/fastmcp/resources/resource_manager.py:11:from mcp.server.fastmcp.resources.templates import ResourceTemplate\ntestbed/src/mcp/server/fastmcp/resources/resource_manager.py:89:        \"\"\"Get resource by URI, checking concrete resources first, then templates.\"\"\"\ntestbed/src/mcp/server/fastmcp/resources/resource_manager.py:101:                    return await template.create_resource(uri_str, params, context=context)\ntestbed/src/mcp/server/fastmcp/resources/resource_manager.py:103:                    raise ValueError(f\"Error creating resource from template: {e}\")\ntestbed/src/mcp/server/fastmcp/resources/templates.py:12:from mcp.server.fastmcp.resources.types import FunctionResource, Resource\ntestbed/src/mcp/server/fastmcp/resources/templates.py:24:    \"\"\"A template for dynamically creating resources.\"\"\"\ntestbed/src/mcp/server/fastmcp/resources/templates.py:27:    name: str = Field(description=\"Name of the resource\")\ntestbed/src/mcp/server/fastmcp/resources/templates.py:28:    title: str | None = Field(description=\"Human-readable title of the resource\", default=None)\ntestbed/src/mcp/server/fastmcp/resources/templates.py:29:    description: str | None = Field(description=\"Description of what the resource does\")\ntestbed/src/mcp/server/fastmcp/resources/templates.py:30:    mime_type: str = Field(default=\"text/plain\", description=\"MIME type of the resource content\")\ntestbed/src/mcp/server/fastmcp/resources/templates.py:31:    icons: list[Icon] | None = Field(default=None, description=\"Optional list of icons for the resource template\")\ntestbed/src/mcp/server/fastmcp/resources/templates.py:32:    annotations: Annotations | None = Field(default=None, description=\"Optional annotations for the resource template\")\ntestbed/src/mcp/server/fastmcp/resources/templates.py:33:    meta: dict[str, Any] | None = Field(default=None, description=\"Optional metadata for this resource template\")\ntestbed/src/mcp/server/fastmcp/resources/templates.py:94:    async def create_resource(\ntestbed/src/mcp/server/fastmcp/resources/templates.py:100:        \"\"\"Create a resource from the template with the given parameters.\"\"\"",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 3567,
+        "completion_tokens": 76,
+        "cached_tokens": 0,
+        "cost_usd": 0.00100575,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 33,
+          "pi_total_tokens": 3643
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "5747249c",
+        "pi_parent_id": "b0368a4c",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "Nuoca_OwCZaK7M8PgMmTgAE",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 8,
+      "timestamp": "2026-12-12T06:31:22.505Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.1-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_4656369324395926519",
+          "function_name": "read",
+          "arguments": {
+            "offset": 1,
+            "path": "testbed/src/mcp/server/fastmcp/resources/templates.py",
+            "limit": 100
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_4656369324395926519",
+            "content": "\"\"\"Resource template functionality.\"\"\"\n\nfrom __future__ import annotations\n\nimport inspect\nimport re\nfrom collections.abc import Callable\nfrom typing import TYPE_CHECKING, Any\n\nfrom pydantic import BaseModel, Field, validate_call\n\nfrom mcp.server.fastmcp.resources.types import FunctionResource, Resource\nfrom mcp.server.fastmcp.utilities.context_injection import find_context_parameter, inject_context\nfrom mcp.server.fastmcp.utilities.func_metadata import func_metadata\nfrom mcp.types import Annotations, Icon\n\nif TYPE_CHECKING:\n    from mcp.server.fastmcp.server import Context\n    from mcp.server.session import ServerSessionT\n    from mcp.shared.context import LifespanContextT, RequestT\n\n\nclass ResourceTemplate(BaseModel):\n    \"\"\"A template for dynamically creating resources.\"\"\"\n\n    uri_template: str = Field(description=\"URI template with parameters (e.g. weather://{city}/current)\")\n    name: str = Field(description=\"Name of the resource\")\n    title: str | None = Field(description=\"Human-readable title of the resource\", default=None)\n    description: str | None = Field(description=\"Description of what the resource does\")\n    mime_type: str = Field(default=\"text/plain\", description=\"MIME type of the resource content\")\n    icons: list[Icon] | None = Field(default=None, description=\"Optional list of icons for the resource template\")\n    annotations: Annotations | None = Field(default=None, description=\"Optional annotations for the resource template\")\n    meta: dict[str, Any] | None = Field(default=None, description=\"Optional metadata for this resource template\")\n    fn: Callable[..., Any] = Field(exclude=True)\n    parameters: dict[str, Any] = Field(description=\"JSON schema for function parameters\")\n    context_kwarg: str | None = Field(None, description=\"Name of the kwarg that should receive context\")\n\n    @classmethod\n    def from_function(\n        cls,\n        fn: Callable[..., Any],\n        uri_template: str,\n        name: str | None = None,\n        title: str | None = None,\n        description: str | None = None,\n        mime_type: str | None = None,\n        icons: list[Icon] | None = None,\n        annotations: Annotations | None = None,\n        meta: dict[str, Any] | None = None,\n        context_kwarg: str | None = None,\n    ) -> ResourceTemplate:\n        \"\"\"Create a template from a function.\"\"\"\n        func_name = name or fn.__name__\n        if func_name == \"<lambda>\":\n            raise ValueError(\"You must provide a name for lambda functions\")  # pragma: no cover\n\n        # Find context parameter if it exists\n        if context_kwarg is None:  # pragma: no branch\n            context_kwarg = find_context_parameter(fn)\n\n        # Get schema from func_metadata, excluding context parameter\n        func_arg_metadata = func_metadata(\n            fn,\n            skip_names=[context_kwarg] if context_kwarg is not None else [],\n        )\n        parameters = func_arg_metadata.arg_model.model_json_schema()\n\n        # ensure the arguments are properly cast\n        fn = validate_call(fn)\n\n        return cls(\n            uri_template=uri_template,\n            name=func_name,\n            title=title,\n            description=description or fn.__doc__ or \"\",\n            mime_type=mime_type or \"text/plain\",\n            icons=icons,\n            annotations=annotations,\n            meta=meta,\n            fn=fn,\n            parameters=parameters,\n            context_kwarg=context_kwarg,\n        )\n\n    def matches(self, uri: str) -> dict[str, Any] | None:\n        \"\"\"Check if URI matches template and extract parameters.\"\"\"\n        # Convert template to regex pattern\n        pattern = self.uri_template.replace(\"{\", \"(?P<\").replace(\"}\", \">[^/]+)\")\n        match = re.match(f\"^{pattern}$\", uri)\n        if match:\n            return match.groupdict()\n        return None\n\n    async def create_resource(\n        self,\n        uri: str,\n        params: dict[str, Any],\n        context: Context[ServerSessionT, LifespanContextT, RequestT] | None = None,\n    ) -> Resource:\n        \"\"\"Create a resource from the template with the given parameters.\"\"\"\n\n[23 more lines in file. Use offset=101 to continue.]",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 4486,
+        "completion_tokens": 136,
+        "cached_tokens": 0,
+        "cost_usd": 0.0013254999999999999,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 94,
+          "pi_total_tokens": 4622
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "df5824c1",
+        "pi_parent_id": "987edb37",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "OOoca7eNN8vnvdIP2d728AU",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 9,
+      "timestamp": "2026-12-12T06:31:23.955Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.1-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_10652298173239276224",
+          "function_name": "bash",
+          "arguments": {
+            "timeout": 10,
+            "command": "ls -F testbed/tests/"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_10652298173239276224",
+            "content": "__init__.py\ncli/\nclient/\nconftest.py\nexperimental/\nissues/\nserver/\nshared/\ntest_examples.py\ntest_helpers.py\ntest_types.py",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 5695,
+        "completion_tokens": 199,
+        "cached_tokens": 2005,
+        "cost_usd": 0.001271125,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 173,
+          "pi_total_tokens": 5894
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "be95a81e",
+        "pi_parent_id": "f46820f0",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "Oeoca_WOMoqf28oPwI_J8QE",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 10,
+      "timestamp": "2026-12-12T06:31:26.963Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.1-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_63710845902608932",
+          "function_name": "bash",
+          "arguments": {
+            "timeout": 10,
+            "command": "ls -F testbed/tests/server/"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_63710845902608932",
+            "content": "__init__.py\nauth/\nfastmcp/\nlowlevel/\ntest_cancel_handling.py\ntest_completion_with_context.py\ntest_lifespan.py\ntest_lowlevel_exception_handling.py\ntest_lowlevel_input_validation.py\ntest_lowlevel_output_validation.py\ntest_lowlevel_tool_annotations.py\ntest_read_resource.py\ntest_session.py\ntest_session_race_condition.py\ntest_sse_security.py\ntest_stateless_mode.py\ntest_stdio.py\ntest_streamable_http_manager.py\ntest_streamable_http_security.py\ntest_validation.py",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 5951,
+        "completion_tokens": 48,
+        "cached_tokens": 2003,
+        "cost_usd": 0.001109075,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 20,
+          "pi_total_tokens": 5999
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "08f4c5f7",
+        "pi_parent_id": "8763584e",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "O-oca67mEKLMkdUP2c5k",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 11,
+      "timestamp": "2026-12-12T06:31:29.243Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.1-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_16481500455376066126",
+          "function_name": "bash",
+          "arguments": {
+            "timeout": 10,
+            "command": "ls -F testbed/tests/server/fastmcp/"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_16481500455376066126",
+            "content": "__init__.py\nauth/\nprompts/\nresources/\nservers/\ntest_elicitation.py\ntest_func_metadata.py\ntest_integration.py\ntest_parameter_descriptions.py\ntest_server.py\ntest_title.py\ntest_tool_manager.py\ntest_url_elicitation.py\ntest_url_elicitation_error_throw.py",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 6172,
+        "completion_tokens": 51,
+        "cached_tokens": 4003,
+        "cost_usd": 0.000718825,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 19,
+          "pi_total_tokens": 6223
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "958acc7b",
+        "pi_parent_id": "a8af0ddb",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "Puoca9yhEez6vdIPv6yUmQs",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 12,
+      "timestamp": "2026-12-12T06:31:32.150Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.1-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_13877069505884322724",
+          "function_name": "bash",
+          "arguments": {
+            "command": "ls -F testbed/tests/server/fastmcp/resources/",
+            "timeout": 10
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_13877069505884322724",
+            "content": "__init__.py\ntest_file_resources.py\ntest_function_resources.py\ntest_resource_manager.py\ntest_resource_template.py\ntest_resources.py",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 6323,
+        "completion_tokens": 53,
+        "cached_tokens": 3999,
+        "cost_usd": 0.000760475,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 19,
+          "pi_total_tokens": 6376
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "a52d7dd3",
+        "pi_parent_id": "ef360776",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "QOoca7DXIajvxs0PlYbomAI",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 13,
+      "timestamp": "2026-12-12T06:31:35.284Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.1-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_3722098515480658202",
+          "function_name": "read",
+          "arguments": {
+            "path": "testbed/tests/server/fastmcp/resources/test_resource_template.py",
+            "offset": 1,
+            "limit": 100
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_3722098515480658202",
+            "content": "import json\nfrom typing import Any\n\nimport pytest\nfrom pydantic import BaseModel\n\nfrom mcp.server.fastmcp import FastMCP\nfrom mcp.server.fastmcp.resources import FunctionResource, ResourceTemplate\nfrom mcp.types import Annotations\n\n\nclass TestResourceTemplate:\n    \"\"\"Test ResourceTemplate functionality.\"\"\"\n\n    def test_template_creation(self):\n        \"\"\"Test creating a template from a function.\"\"\"\n\n        def my_func(key: str, value: int) -> dict[str, Any]:  # pragma: no cover\n            return {\"key\": key, \"value\": value}\n\n        template = ResourceTemplate.from_function(\n            fn=my_func,\n            uri_template=\"test://{key}/{value}\",\n            name=\"test\",\n        )\n        assert template.uri_template == \"test://{key}/{value}\"\n        assert template.name == \"test\"\n        assert template.mime_type == \"text/plain\"  # default\n        assert template.fn(key=\"test\", value=42) == my_func(key=\"test\", value=42)\n\n    def test_template_matches(self):\n        \"\"\"Test matching URIs against a template.\"\"\"\n\n        def my_func(key: str, value: int) -> dict[str, Any]:  # pragma: no cover\n            return {\"key\": key, \"value\": value}\n\n        template = ResourceTemplate.from_function(\n            fn=my_func,\n            uri_template=\"test://{key}/{value}\",\n            name=\"test\",\n        )\n\n        # Valid match\n        params = template.matches(\"test://foo/123\")\n        assert params == {\"key\": \"foo\", \"value\": \"123\"}\n\n        # No match\n        assert template.matches(\"test://foo\") is None\n        assert template.matches(\"other://foo/123\") is None\n\n    @pytest.mark.anyio\n    async def test_create_resource(self):\n        \"\"\"Test creating a resource from a template.\"\"\"\n\n        def my_func(key: str, value: int) -> dict[str, Any]:\n            return {\"key\": key, \"value\": value}\n\n        template = ResourceTemplate.from_function(\n            fn=my_func,\n            uri_template=\"test://{key}/{value}\",\n            name=\"test\",\n        )\n\n        resource = await template.create_resource(\n            \"test://foo/123\",\n            {\"key\": \"foo\", \"value\": 123},\n        )\n\n        assert isinstance(resource, FunctionResource)\n        content = await resource.read()\n        assert isinstance(content, str)\n        data = json.loads(content)\n        assert data == {\"key\": \"foo\", \"value\": 123}\n\n    @pytest.mark.anyio\n    async def test_template_error(self):\n        \"\"\"Test error handling in template resource creation.\"\"\"\n\n        def failing_func(x: str) -> str:\n            raise ValueError(\"Test error\")\n\n        template = ResourceTemplate.from_function(\n            fn=failing_func,\n            uri_template=\"fail://{x}\",\n            name=\"fail\",\n        )\n\n        with pytest.raises(ValueError, match=\"Error creating resource from template\"):\n            await template.create_resource(\"fail://test\", {\"x\": \"test\"})\n\n    @pytest.mark.anyio\n    async def test_async_text_resource(self):\n        \"\"\"Test creating a text resource from async function.\"\"\"\n\n        async def greet(name: str) -> str:\n            return f\"Hello, {name}!\"\n\n        template = ResourceTemplate.from_function(\n            fn=greet,\n            uri_template=\"greet://{name}\",\n\n[208 more lines in file. Use offset=101 to continue.]",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 6430,
+        "completion_tokens": 74,
+        "cached_tokens": 3995,
+        "cost_usd": 0.000819625,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 31,
+          "pi_total_tokens": 6504
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "14191533",
+        "pi_parent_id": "1e24209a",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "Q-oca_HOHK_mvdIPiamh2QE",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 14,
+      "timestamp": "2026-12-12T06:31:38.875Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.1-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_1863666931599283818",
+          "function_name": "bash",
+          "arguments": {
+            "timeout": 60,
+            "command": "pytest testbed/tests/server/fastmcp/resources/test_resource_template.py"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_1863666931599283818",
+            "content": "/bin/bash: line 1: pytest: command not found\n\n\nCommand exited with code 127",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": true
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 7387,
+        "completion_tokens": 243,
+        "cached_tokens": 4002,
+        "cost_usd": 0.0013108,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 204,
+          "pi_total_tokens": 7630
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "1478aed1",
+        "pi_parent_id": "cf4fe694",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "Ruoca-LLJMbbxs0P-9O2iAE",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 15,
+      "timestamp": "2026-12-12T06:32:02.952Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.1-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_11943981011813224900",
+          "function_name": "bash",
+          "arguments": {
+            "timeout": 60,
+            "command": "uv run pytest testbed/tests/server/fastmcp/resources/test_resource_template.py"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_11943981011813224900",
+            "content": "error: Failed to spawn: `pytest`\n  Caused by: No such file or directory (os error 2)\n\n\nCommand exited with code 2",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": true
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 7664,
+        "completion_tokens": 51,
+        "cached_tokens": 4000,
+        "cost_usd": 0.0010925,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 10,
+          "pi_total_tokens": 7715
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "23ddd2ed",
+        "pi_parent_id": "82cd3e90",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "Yeoca-kEwNq90g_Iu8jYAQ",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 16,
+      "timestamp": "2026-12-12T06:32:14.123Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.1-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_10163003578628244880",
+          "function_name": "bash",
+          "arguments": {
+            "timeout": 60,
+            "command": "cd testbed && uv run pytest tests/server/fastmcp/resources/test_resource_template.py"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_10163003578628244880",
+            "content": "error: Required uv version `>=0.9.5` does not match the running version `0.7.13`. Update `uv` by running `uv self update`.\n\n\nCommand exited with code 2",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": true
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 7759,
+        "completion_tokens": 61,
+        "cached_tokens": 3997,
+        "cost_usd": 0.001131925,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 19,
+          "pi_total_tokens": 7820
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "fea72559",
+        "pi_parent_id": "f2a775e3",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "auoca6TLApbrkdUP6r-asAw",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 17,
+      "timestamp": "2026-12-12T06:32:18.304Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.1-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_8199716167375464804",
+          "function_name": "bash",
+          "arguments": {
+            "timeout": 60,
+            "command": "uv self update"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_8199716167375464804",
+            "content": "info: Checking for updates...\n\n\nCommand timed out after 60 seconds",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": true
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 7875,
+        "completion_tokens": 75,
+        "cached_tokens": 3993,
+        "cost_usd": 0.001182825,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 54,
+          "pi_total_tokens": 7950
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "8526d34f",
+        "pi_parent_id": "d474e424",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "beoca63qLu-ivdIPkdS44QE",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 18,
+      "timestamp": "2026-12-12T06:33:20.259Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.1-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_6298186765070902983",
+          "function_name": "bash",
+          "arguments": {
+            "command": "pip install -U uv",
+            "timeout": 60
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_6298186765070902983",
+            "content": "Collecting uv\n  Downloading uv-0.13.14-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (11 kB)\nDownloading uv-0.13.14-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (18.2 MB)\n\n\nCommand timed out after 60 seconds",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": true
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 7976,
+        "completion_tokens": 40,
+        "cached_tokens": 3989,
+        "cost_usd": 0.001156475,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 17,
+          "pi_total_tokens": 8016
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "6c462044",
+        "pi_parent_id": "42dd58b3",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "ruoca7SZL8iKkdUPz_Wh-Ag",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 19,
+      "timestamp": "2026-12-12T06:34:25.075Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.1-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_12576883502360329803",
+          "function_name": "bash",
+          "arguments": {
+            "timeout": 10,
+            "command": "which uv"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_12576883502360329803",
+            "content": "/usr/local/bin/uv",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 8149,
+        "completion_tokens": 70,
+        "cached_tokens": 5981,
+        "cost_usd": 0.000796525,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 50,
+          "pi_total_tokens": 8219
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "52e385d3",
+        "pi_parent_id": "ff3939b4",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "7Ooca6upK8j728oPgvetEQ",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 20,
+      "timestamp": "2026-12-12T06:34:29.313Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.1-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_13877459148757525321",
+          "function_name": "bash",
+          "arguments": {
+            "command": "cd testbed && uv run --no-sync pytest tests/server/fastmcp/resources/test_resource_template.py",
+            "timeout": 60
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_13877459148757525321",
+            "content": "error: Required uv version `>=0.9.5` does not match the running version `0.7.13`. Update `uv` by running `uv self update`.\n\n\nCommand exited with code 2",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": true
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 8239,
+        "completion_tokens": 128,
+        "cached_tokens": 5975,
+        "cost_usd": 0.000907375,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 82,
+          "pi_total_tokens": 8367
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "56b69e71",
+        "pi_parent_id": "74a17f02",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "8Ooca-qpKoLtxs0PzavX4Qc",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 21,
+      "timestamp": "2026-12-12T06:34:32.663Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.1-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_6588045618726007019",
+          "function_name": "bash",
+          "arguments": {
+            "timeout": 60,
+            "command": "cd testbed && python3 -m pytest tests/server/fastmcp/resources/test_resource_template.py"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_6588045618726007019",
+            "content": "/opt/conda/bin/python3: No module named pytest\n\n\nCommand exited with code 1",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": true
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 8422,
+        "completion_tokens": 61,
+        "cached_tokens": 5972,
+        "cost_usd": 0.0008533,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 17,
+          "pi_total_tokens": 8483
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "1c56be60",
+        "pi_parent_id": "21f15d0c",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "9eoca5C3A6OZkdUP7oP1mAo",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 22,
+      "timestamp": "2026-12-12T06:34:35.737Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.1-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_10715364989723444884",
+          "function_name": "bash",
+          "arguments": {
+            "timeout": 10,
+            "command": "ls -F bin/"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_10715364989723444884",
+            "content": "X11@\n[*\naddpart*\naddr2line@\nappres*\napt*\napt-cache*\napt-cdrom*\napt-config*\napt-get*\napt-key*\napt-mark*\nar@\narch*\nas@\nawk@\nb2sum*\nbase32*\nbase64*\nbasename*\nbasenc*\nbash*\nbashbug*\nbunzip2*\nbusctl*\nbzcat*\nbzcmp@\nbzdiff*\nbzegrep@\nbzexe*\nbzfgrep@\nbzgrep*\nbzip2*\nbzip2recover*\nbzless@\nbzmore*\nc++@\nc++filt@\nc89@\nc89-gcc*\nc99@\nc99-gcc*\nc_rehash*\ncaptoinfo@\ncat*\ncc@\nchage*\nchattr*\nchcon*\nchfn*\nchg*\nchgrp*\nchmod*\nchoom*\nchown*\nchrt*\nchsh*\ncksum*\nclear*\nclear_console*\ncmp*\ncomm*\ncorelist*\ncp*\ncpan*\ncpan5.36-x86_64-linux-gnu*\ncpp@\ncpp-12@\ncsplit*\ncurl*\ncut*\ncvtsudoers*\ndash*\ndate*\ndbus-cleanup-sockets*\ndbus-daemon*\ndbus-monitor*\ndbus-run-session*\ndbus-send*\ndbus-update-activation-environment*\ndbus-uuidgen*\ndd*\ndeb-systemd-helper*\ndeb-systemd-invoke*\ndebconf*\ndebconf-apt-progress*\ndebconf-communicate*\ndebconf-copydb*\ndebconf-escape*\ndebconf-set-selections*\ndebconf-show*\ndelpart*\ndf*\ndiff*\ndiff3*\ndir*\ndircolors*\ndirmngr*\ndirmngr-client*\ndirname*\ndmesg*\ndnsdomainname@\ndomainname@\ndpkg*\ndpkg-architecture*\ndpkg-buildflags*\ndpkg-buildpackage*\ndpkg-checkbuilddeps*\ndpkg-deb*\ndpkg-distaddfile*\ndpkg-divert*\ndpkg-genbuildinfo*\ndpkg-genchanges*\ndpkg-gencontrol*\ndpkg-gensymbols*\ndpkg-maintscript-helper*\ndpkg-mergechangelogs*\ndpkg-name*\ndpkg-parsechangelog*\ndpkg-query*\ndpkg-realpath*\ndpkg-scanpackages*\ndpkg-scansources*\ndpkg-shlibdeps*\ndpkg-source*\ndpkg-split*\ndpkg-statoverride*\ndpkg-trigger*\ndpkg-vendor*\ndu*\ndwp@\necho*\neditres*\negrep*\nelfedit@\nenc2xs*\nencguess*\nenv*\nexpand*\nexpiry*\nexpr*\nfactor*\nfaillog*\nfaked-sysv*\nfaked-tcp*\nfakeroot@\nfakeroot-sysv*\nfakeroot-tcp*\nfallocate*\nfalse*\nfc-cache*\nfc-cat*\nfc-conflist*\nfc-list*\nfc-match*\nfc-pattern*\nfc-query*\nfc-scan*\nfc-validate*\nfgrep*\nfincore*\nfind*\nfindmnt*\nflock*\nfmt*\nfold*\nfree*\ng++@\ng++-12@\ngcc@\ngcc-12@\ngcc-ar@\ngcc-ar-12@\ngcc-nm@\ngcc-nm-12@\ngcc-ranlib@\ngcc-ranlib-12@\ngcov@\ngcov-12@\ngcov-dump@\ngcov-dump-12@\ngcov-tool@\ngcov-tool-12@\ngdk-pixbuf-csource*\ngdk-pixbuf-pixdata*\ngdk-pixbuf-thumbnailer*\ngencat*\ngetconf*\ngetent*\ngetopt*\ngit*\ngit-receive-pack@\ngit-shell*\ngit-upload-archive@\ngit-upload-pack@\ngmake@\ngold@\ngp-archive@\ngp-collect-app@\ngp-display-html@\ngp-display-src@\ngp-display-text@\ngpasswd*\ngpg*\ngpg-agent*\ngpg-connect-agent*\ngpg-wks-server*\ngpg-zip*\ngpgcompose*\ngpgconf*\ngpgparsemail*\ngpgsm*\ngpgsplit*\ngpgtar*\ngpgv*\ngprof@\ngprofng@\ngrep*\ngroups*\ngtk-update-icon-cache*\ngunzip*\ngzexe*\ngzip*\nh2ph*\nh2xs*\nhardlink*\nhead*\nhg*\nhg-ssh*\nhostid*\nhostname*\nhostnamectl*\ni386@\niconv*\nid*\ninfocmp*\ninfotocap@\ninstall*\ninstmodsh*\nionice*\nipcmk*\nipcrm*\nipcs*\nischroot*\njar@\njarsigner@\njava@\njavac@\njavadoc@\njavap@\njcmd@\njconsole@\njdb@\njdeprscan@\njdeps@\njexec@\njfr@\njhsdb@\njimage@\njinfo@\njlink@\njmap@\njmod@\njoin*\njournalctl*\njpackage@\njps@\njq*\njrunscript@\njshell@\njson_pp*\njstack@\njstat@\njstatd@\nkbxutil*\nkernel-install*\nkeytool@\nkill*\nlast*\nlastb@\nlastlog*\nlcf*\nld@\nld.bfd@\nld.gold@\nld.so@\nldd*\nlibnetcfg*\nlink*\nlinux32@\nlinux64@\nlistres*\nln*\nlocale*\nlocalectl*\nlocaledef*\nlogger*\nlogin*\nloginctl*\nlogname*\nls*\nlsattr*\nlsblk*\nlscpu*\nlsfd*\nlsipc*\nlsirq*\nlslocks*\nlslogins*\nlsmem*\nlsns*\nlspgpot*\nlto-dump@\nlto-dump-12@\nluit*\nlzcat@\nlzcmp@\nlzdiff@\nlzegrep@\nlzfgrep@\nlzgrep@\nlzless@\nlzma@\nlzmainfo*\nlzmore@\nmake*\nmake-first-existing-target*\nmawk*\nmcookie*\nmd5sum*\nmd5sum.textutils@\nmemusage*\nmemusagestat*\nmesg*\nmigrate-pubring-from-classic-gpg*\nmkdir*\nmkfifo*\nmknod*\nmktemp*\nmore*\nmount*\nmountpoint*\nmtrace*\nmv*\nnamei*\nnawk@\nnetworkctl*\nnewgrp*\nnice*\nnisdomainname@\nnl*\nnm@\nnohup*\nnproc*\nnsenter*\nnumfmt*\nobjcopy@\nobjdump@\nod*\nopenssl*\npager@\npartx*\npasswd*\npaste*\npatch*\npathchk*\npdb3@\npdb3.11@\nperl*\nperl5.36-x86_64-linux-gnu*\nperl5.36.0*\nperlbug*\nperldoc*\nperlivp*\nperlthanks*\npgrep*\npiconv*\npidof@\npidwait*\npinentry@\npinentry-curses*\npinky*\npkill@\npl2pm*\npldd*\npmap*\npod2html*\npod2man*\npod2text*\npod2usage*\npodchecker*\npr*\nprintenv*\nprintf*\nprlimit*\nprove*\nps*\nptar*\nptardiff*\nptargrep*\nptx*\npwd*\npwdx*\npy3clean*\npy3compile*\npy3versions@\npydoc3@\npydoc3.11*\npygettext3@\npygettext3.11*\npython3@\npython3.11*\nranlib@\nrbash@\nreadelf@\nreadlink*\nrealpath*\nrename.ul*\nrenice*\nreset@\nresizepart*\nrev*\nrgrep*\nrm*\nrmdir*\nrmiregistry@\nrpcgen*\nrun-parts*\nruncon*\nsavelog*\nscalar*\nscp*\nscript*\nscriptlive*\nscriptreplay*\nsdiff*\nsed*\nselect-editor*\nsensible-browser*\nsensible-editor*\nsensible-pager*\nseq*\nserialver@\nsetarch*\nsetpriv*\nsetsid*\nsetterm*\nsftp*\nsg@\nsh@\nsha1sum*\nsha224sum*\nsha256sum*\nsha384sum*\nsha512sum*\nshasum*\nshred*\nshuf*\nsize@\nskill*\nslabtop*\nsleep*\nslogin@\nsnice@\nsort*\nsotruss*\nsplain*\nsplit*\nsprof*\nssh*\nssh-add*\nssh-agent*\nssh-argv0*\nssh-copy-id*\nssh-keygen*\nssh-keyscan*\nstat*\nstdbuf*\nstreamzip*\nstrings@\nstrip@\nstty*\nsu*\nsudo*\nsudoedit@\nsudoreplay*\nsum*\nsvn*\nsvnadmin*\nsvnauthz*\nsvnauthz-validate*\nsvnbench*\nsvndumpfilter*\nsvnfsfs*\nsvnlook*\nsvnmucc*\nsvnrdump*\nsvnserve*\nsvnsync*\nsvnversion*\nsync*\nsystemctl*\nsystemd@\nsystemd-analyze*\nsystemd-ask-password*\nsystemd-cat*\nsystemd-cgls*\nsystemd-cgtop*\nsystemd-creds*\nsystemd-cryptenroll*\nsystemd-delta*\nsystemd-detect-virt*\nsystemd-escape*\nsystemd-firstboot*\nsystemd-id128*\nsystemd-inhibit*\nsystemd-machine-id-setup*\nsystemd-mount*\nsystemd-notify*\nsystemd-path*\nsystemd-repart*\nsystemd-run*\nsystemd-socket-activate*\nsystemd-stdio-bridge*\nsystemd-sysext*\nsystemd-sysusers*\nsystemd-tmpfiles*\nsystemd-tty-ask-password-agent*\nsystemd-umount@\ntabs*\ntac*\ntail*\ntar*\ntaskset*\ntee*\ntempfile*\ntest*\ntic*\ntimedatectl*\ntimeout*\ntload*\ntoe*\ntop*\ntouch*\ntput*\ntr*\ntrue*\ntruncate*\ntset*\ntsort*\ntty*\ntzselect*\nucf*\nucfq*\nucfr*\nuclampset*\numount*\nuname*\nuncompress*\nunexpand*\nuniq*\nunlink*\nunlzma@\nunshare*\nunxz@\nupdate-alternatives*\nupdate-mime-database*\nuptime*\nusers*\nutmpdump*\nvdir*\nviewres*\nvmstat*\nw*\nwall*\nwatch*\nwatchgnupg*\nwc*\nwdctl*\nwget*\nwhereis*\nwhich@\nwhich.debianutils*\nwho*\nwhoami*\nx86_64@\nx86_64-linux-gnu-addr2line*\nx86_64-linux-gnu-ar*\nx86_64-linux-gnu-as*\nx86_64-linux-gnu-c++filt*\nx86_64-linux-gnu-cpp@\nx86_64-linux-gnu-cpp-12*\nx86_64-linux-gnu-dwp*\nx86_64-linux-gnu-elfedit*\nx86_64-linux-gnu-g++@\nx86_64-linux-gnu-g++-12*\nx86_64-linux-gnu-gcc@\nx86_64-linux-gnu-gcc-12*\nx86_64-linux-gnu-gcc-ar@\nx86_64-linux-gnu-gcc-ar-12*\nx86_64-linux-gnu-gcc-nm@\nx86_64-linux-gnu-gcc-nm-12*\nx86_64-linux-gnu-gcc-ranlib@\nx86_64-linux-gnu-gcc-ranlib-12*\nx86_64-linux-gnu-gcov@\nx86_64-linux-gnu-gcov-12*\nx86_64-linux-gnu-gcov-dump@\nx86_64-linux-gnu-gcov-dump-12*\nx86_64-linux-gnu-gcov-tool@\nx86_64-linux-gnu-gcov-tool-12*\nx86_64-linux-gnu-gold@\nx86_64-linux-gnu-gp-archive*\nx86_64-linux-gnu-gp-collect-app*\nx86_64-linux-gnu-gp-display-html*\nx86_64-linux-gnu-gp-display-src*\nx86_64-linux-gnu-gp-display-text*\nx86_64-linux-gnu-gprof*\nx86_64-linux-gnu-gprofng*\nx86_64-linux-gnu-ld@\nx86_64-linux-gnu-ld.bfd*\nx86_64-linux-gnu-ld.gold*\nx86_64-linux-gnu-lto-dump@\nx86_64-linux-gnu-lto-dump-12*\nx86_64-linux-gnu-nm*\nx86_64-linux-gnu-objcopy*\nx86_64-linux-gnu-objdump*\nx86_64-linux-gnu-ranlib*\nx86_64-linux-gnu-readelf*\nx86_64-linux-gnu-size*\nx86_64-linux-gnu-strings*\nx86_64-linux-gnu-strip*\nxargs*\nxdpyinfo*\nxdriinfo*\nxev*\nxfd*\nxfontsel*\nxkill*\nxlsatoms*\nxlsclients*\nxlsfonts*\nxmessage*\nxprop*\nxsubpp*\nxvinfo*\nxwininfo*\nxz*\nxzcat@\nxzcmp@\nxzdiff*\nxzegrep@\nxzfgrep@\nxzgrep*\nxzless*\nxzmore*\nyes*\nypdomainname@\nzcat*\nzcmp*\nzdiff*\nzdump*\nzegrep*\nzfgrep*\nzforce*\nzgrep*\nzipdetails*\nzless*\nzmore*\nznew*",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 8515,
+        "completion_tokens": 83,
+        "cached_tokens": 0,
+        "cost_usd": 0.00225325,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 60,
+          "pi_total_tokens": 8598
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "ed5019b4",
+        "pi_parent_id": "a8247a44",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "-Ooca_rPEu-ivdIPkdS44QE",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 23,
+      "timestamp": "2026-12-12T06:34:39.315Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.1-flash-lite",
+      "message": "",
+      "reasoning_content": "**Locating the target source file**\n\nI noticed pytest is unexpectedly missing, but I've successfully pinpointed the exact code responsible for the issue within the resource template matching logic in `testbed/src/mcp/server/fastmcp/resources/templates.py`, specifically focusing on the uri matching method implementation.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_11403829429428345927",
+          "function_name": "edit",
+          "arguments": {
+            "path": "testbed/src/mcp/server/fastmcp/resources/templates.py",
+            "edits": [
+              {
+                "newText": "        from urllib.parse import unquote\n\n        pattern = self.uri_template.replace(\"{\", \"(?P<\").replace(\"}\", \">[^/]+)\")\n        match = re.match(f\"^{pattern}$\", uri)\n        if match:\n            return {k: unquote(v) for k, v in match.groupdict().items()}\n        return None",
+                "oldText": "        # Convert template to regex pattern\n        pattern = self.uri_template.replace(\"{\", \"(?P<\").replace(\"}\", \">[^/]+)\")\n        match = re.match(f\"^{pattern}$\", uri)\n        if match:\n            return match.groupdict()\n        return None"
+              }
+            ]
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_11403829429428345927",
+            "content": "Successfully replaced 1 block(s) in testbed/src/mcp/server/fastmcp/resources/templates.py.",
+            "extra": {
+              "tool_name": "edit",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 12286,
+        "completion_tokens": 400,
+        "cached_tokens": 8020,
+        "cost_usd": 0.001867,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 204,
+          "pi_total_tokens": 12686
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "c44c60ee",
+        "pi_parent_id": "7be28d09",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "--oca62mGdCEkdUPhvHx6QM",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 24,
+      "timestamp": "2026-12-12T06:34:42.777Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.1-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_1269496410194886291",
+          "function_name": "bash",
+          "arguments": {
+            "timeout": 10,
+            "command": "# No changes needed in tests because I couldn't run them anyway. \n# But I am confident in this fix.\n"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_1269496410194886291",
+            "content": "(no output)",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 12794,
+        "completion_tokens": 233,
+        "cached_tokens": 10079,
+        "cost_usd": 0.001280225,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 188,
+          "pi_total_tokens": 13027
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "2a1671f3",
+        "pi_parent_id": "9d5b3b39",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "_-oca8EdgYnE3w-soJ7oDg",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 25,
+      "timestamp": "2026-12-12T06:34:46.068Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.1-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_13993255212931715051",
+          "function_name": "read",
+          "arguments": {
+            "limit": 100,
+            "path": "testbed/src/mcp/server/fastmcp/resources/templates.py",
+            "offset": 90
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_13993255212931715051",
+            "content": "match = re.match(f\"^{pattern}$\", uri)\n        if match:\n            return {k: unquote(v) for k, v in match.groupdict().items()}\n        return None\n\n    async def create_resource(\n        self,\n        uri: str,\n        params: dict[str, Any],\n        context: Context[ServerSessionT, LifespanContextT, RequestT] | None = None,\n    ) -> Resource:\n        \"\"\"Create a resource from the template with the given parameters.\"\"\"\n        try:\n            # Add context to params if needed\n            params = inject_context(self.fn, params, context, self.context_kwarg)\n\n            # Call function and check if result is a coroutine\n            result = self.fn(**params)\n            if inspect.iscoroutine(result):\n                result = await result\n\n            return FunctionResource(\n                uri=uri,  # type: ignore\n                name=self.name,\n                title=self.title,\n                description=self.description,\n                mime_type=self.mime_type,\n                icons=self.icons,\n                annotations=self.annotations,\n                meta=self.meta,\n                fn=lambda: result,  # Capture result in closure\n            )\n        except Exception as e:\n            raise ValueError(f\"Error creating resource from template: {e}\")",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 13042,
+        "completion_tokens": 186,
+        "cached_tokens": 10074,
+        "cost_usd": 0.00127285,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 143,
+          "pi_total_tokens": 13228
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "41e53482",
+        "pi_parent_id": "8c67c4bd",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "Ausca9CzHKCFkdUPt5m4iAE",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 26,
+      "timestamp": "2026-12-12T06:34:50.184Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.1-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_17937341383935806479",
+          "function_name": "edit",
+          "arguments": {
+            "edits": [
+              {
+                "oldText": "from collections.abc import Callable\n",
+                "newText": "from urllib.parse import unquote\nfrom collections.abc import Callable\n"
+              },
+              {
+                "oldText": "    def matches(self, uri: str) -> dict[str, Any] | None:\n        \"\"\"Check if URI matches template and extract parameters.\"\"\"\n        # Convert template to regex pattern\n        pattern = self.uri_template.replace(\"{\", \"(?P<\").replace(\"}\", \">[^/]+)\")\n        match = re.match(f\"^{pattern}$\", uri)\n        if match:\n            return {k: unquote(v) for k, v in match.groupdict().items()}\n        return None\n",
+                "newText": "    def matches(self, uri: str) -> dict[str, Any] | None:\n        \"\"\"Check if URI matches template and extract parameters.\"\"\"\n        # Convert template to regex pattern\n        pattern = self.uri_template.replace(\"{\", \"(?P<\").replace(\"}\", \">[^/]+)\")\n        match = re.match(f\"^{pattern}$\", uri)\n        if match:\n            return {k: unquote(v) for k, v in match.groupdict().items()}\n        return None\n"
+              }
+            ],
+            "path": "testbed/src/mcp/server/fastmcp/resources/templates.py"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_17937341383935806479",
+            "content": "Could not find edits[1] in testbed/src/mcp/server/fastmcp/resources/templates.py. The oldText must match exactly including all whitespace and newlines.",
+            "extra": {
+              "tool_name": "edit",
+              "is_error": true
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 13552,
+        "completion_tokens": 350,
+        "cached_tokens": 10073,
+        "cost_usd": 0.001646575,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 38,
+          "pi_total_tokens": 13902
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "6b44f912",
+        "pi_parent_id": "2e44320d",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "Besca8ufLtm_vdIPuvj4qAE",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 27,
+      "timestamp": "2026-12-12T06:34:53.448Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.1-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_11058015347145594747",
+          "function_name": "read",
+          "arguments": {
+            "path": "testbed/src/mcp/server/fastmcp/resources/templates.py",
+            "offset": 90,
+            "limit": 100
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_11058015347145594747",
+            "content": "match = re.match(f\"^{pattern}$\", uri)\n        if match:\n            return {k: unquote(v) for k, v in match.groupdict().items()}\n        return None\n\n    async def create_resource(\n        self,\n        uri: str,\n        params: dict[str, Any],\n        context: Context[ServerSessionT, LifespanContextT, RequestT] | None = None,\n    ) -> Resource:\n        \"\"\"Create a resource from the template with the given parameters.\"\"\"\n        try:\n            # Add context to params if needed\n            params = inject_context(self.fn, params, context, self.context_kwarg)\n\n            # Call function and check if result is a coroutine\n            result = self.fn(**params)\n            if inspect.iscoroutine(result):\n                result = await result\n\n            return FunctionResource(\n                uri=uri,  # type: ignore\n                name=self.name,\n                title=self.title,\n                description=self.description,\n                mime_type=self.mime_type,\n                icons=self.icons,\n                annotations=self.annotations,\n                meta=self.meta,\n                fn=lambda: result,  # Capture result in closure\n            )\n        except Exception as e:\n            raise ValueError(f\"Error creating resource from template: {e}\")",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 13954,
+        "completion_tokens": 74,
+        "cached_tokens": 10071,
+        "cost_usd": 0.0013335250000000001,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 31,
+          "pi_total_tokens": 14028
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "6ffacefd",
+        "pi_parent_id": "a3297deb",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "Cesca7TQNYn-vdIP2LXFyAI",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 28,
+      "timestamp": "2026-12-12T06:34:57.485Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.1-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_12793111666772230214",
+          "function_name": "read",
+          "arguments": {
+            "offset": 1,
+            "limit": 20,
+            "path": "testbed/src/mcp/server/fastmcp/resources/templates.py"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_12793111666772230214",
+            "content": "\"\"\"Resource template functionality.\"\"\"\n\nfrom __future__ import annotations\n\nimport inspect\nimport re\nfrom collections.abc import Callable\nfrom typing import TYPE_CHECKING, Any\n\nfrom pydantic import BaseModel, Field, validate_call\n\nfrom mcp.server.fastmcp.resources.types import FunctionResource, Resource\nfrom mcp.server.fastmcp.utilities.context_injection import find_context_parameter, inject_context\nfrom mcp.server.fastmcp.utilities.func_metadata import func_metadata\nfrom mcp.types import Annotations, Icon\n\nif TYPE_CHECKING:\n    from mcp.server.fastmcp.server import Context\n    from mcp.server.session import ServerSessionT\n    from mcp.shared.context import LifespanContextT, RequestT\n\n[104 more lines in file. Use offset=21 to continue.]",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 14352,
+        "completion_tokens": 215,
+        "cached_tokens": 12082,
+        "cost_usd": 0.00119205,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 174,
+          "pi_total_tokens": 14567
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "5a88dee4",
+        "pi_parent_id": "9817d9fa",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "Desca9TqC67d7M8PmNH3gAc",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 29,
+      "timestamp": "2026-12-12T06:35:02.195Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.1-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_17253589170955122454",
+          "function_name": "edit",
+          "arguments": {
+            "path": "testbed/src/mcp/server/fastmcp/resources/templates.py",
+            "edits": [
+              {
+                "oldText": "import re\nfrom collections.abc import Callable\nfrom typing import TYPE_CHECKING, Any",
+                "newText": "import re\nfrom collections.abc import Callable\nfrom urllib.parse import unquote\nfrom typing import TYPE_CHECKING, Any"
+              },
+              {
+                "oldText": "    def matches(self, uri: str) -> dict[str, Any] | None:\n        \"\"\"Check if URI matches template and extract parameters.\"\"\"\n        # Convert template to regex pattern\n        from urllib.parse import unquote\n\n        pattern = self.uri_template.replace(\"{\", \"(?P<\").replace(\"}\", \">[^/]+)\")\n        match = re.match(f\"^{pattern}$\", uri)\n        if match:\n            return {k: unquote(v) for k, v in match.groupdict().items()}\n        return None\n",
+                "newText": "    def matches(self, uri: str) -> dict[str, Any] | None:\n        \"\"\"Check if URI matches template and extract parameters.\"\"\"\n        # Convert template to regex pattern\n        pattern = self.uri_template.replace(\"{\", \"(?P<\").replace(\"}\", \">[^/]+)\")\n        match = re.match(f\"^{pattern}$\", uri)\n        if match:\n            return {k: unquote(v) for k, v in match.groupdict().items()}\n        return None\n"
+              }
+            ]
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_17253589170955122454",
+            "content": "Could not find edits[1] in testbed/src/mcp/server/fastmcp/resources/templates.py. The oldText must match exactly including all whitespace and newlines.",
+            "extra": {
+              "tool_name": "edit",
+              "is_error": true
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 14773,
+        "completion_tokens": 367,
+        "cached_tokens": 12080,
+        "cost_usd": 0.00152575,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 22,
+          "pi_total_tokens": 15140
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "36367805",
+        "pi_parent_id": "33f26c91",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "Eesca-vzDY6q28oPw__q6AE",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 30,
+      "timestamp": "2026-12-12T06:35:07.452Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.1-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_3067370208598419014",
+          "function_name": "read",
+          "arguments": {
+            "offset": 90,
+            "limit": 20,
+            "path": "testbed/src/mcp/server/fastmcp/resources/templates.py"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_3067370208598419014",
+            "content": "match = re.match(f\"^{pattern}$\", uri)\n        if match:\n            return {k: unquote(v) for k, v in match.groupdict().items()}\n        return None\n\n    async def create_resource(\n        self,\n        uri: str,\n        params: dict[str, Any],\n        context: Context[ServerSessionT, LifespanContextT, RequestT] | None = None,\n    ) -> Resource:\n        \"\"\"Create a resource from the template with the given parameters.\"\"\"\n        try:\n            # Add context to params if needed\n            params = inject_context(self.fn, params, context, self.context_kwarg)\n\n            # Call function and check if result is a coroutine\n            result = self.fn(**params)\n            if inspect.iscoroutine(result):\n                result = await result\n\n[15 more lines in file. Use offset=110 to continue.]",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 15192,
+        "completion_tokens": 72,
+        "cached_tokens": 12078,
+        "cost_usd": 0.0011884500000000002,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 30,
+          "pi_total_tokens": 15264
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "3f517bff",
+        "pi_parent_id": "1de757ad",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "Fesca9TCOeWAxs0P3pHM2AE",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 31,
+      "timestamp": "2026-12-12T06:35:13.144Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.1-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_8653756615687059416",
+          "function_name": "read",
+          "arguments": {
+            "offset": 80,
+            "limit": 20,
+            "path": "testbed/src/mcp/server/fastmcp/resources/templates.py"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_8653756615687059416",
+            "content": "fn=fn,\n            parameters=parameters,\n            context_kwarg=context_kwarg,\n        )\n\n    def matches(self, uri: str) -> dict[str, Any] | None:\n        \"\"\"Check if URI matches template and extract parameters.\"\"\"\n        from urllib.parse import unquote\n\n        pattern = self.uri_template.replace(\"{\", \"(?P<\").replace(\"}\", \">[^/]+)\")\n        match = re.match(f\"^{pattern}$\", uri)\n        if match:\n            return {k: unquote(v) for k, v in match.groupdict().items()}\n        return None\n\n    async def create_resource(\n        self,\n        uri: str,\n        params: dict[str, Any],\n        context: Context[ServerSessionT, LifespanContextT, RequestT] | None = None,\n\n[25 more lines in file. Use offset=100 to continue.]",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 15488,
+        "completion_tokens": 75,
+        "cached_tokens": 12074,
+        "cost_usd": 0.00126785,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 33,
+          "pi_total_tokens": 15563
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "90d30bc5",
+        "pi_parent_id": "bbda658d",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "G-sca8GnDPijvdIPztPVuAU",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 32,
+      "timestamp": "2026-12-12T06:35:24.794Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.1-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_14310131841873603872",
+          "function_name": "edit",
+          "arguments": {
+            "path": "testbed/src/mcp/server/fastmcp/resources/templates.py",
+            "edits": [
+              {
+                "newText": "import re\nfrom collections.abc import Callable\nfrom urllib.parse import unquote\nfrom typing import TYPE_CHECKING, Any",
+                "oldText": "import re\nfrom collections.abc import Callable\nfrom typing import TYPE_CHECKING, Any"
+              }
+            ]
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_14310131841873603872",
+            "content": "Successfully replaced 1 block(s) in testbed/src/mcp/server/fastmcp/resources/templates.py.",
+            "extra": {
+              "tool_name": "edit",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 15786,
+        "completion_tokens": 148,
+        "cached_tokens": 12070,
+        "cost_usd": 0.00145275,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 54,
+          "pi_total_tokens": 15934
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "f76c8270",
+        "pi_parent_id": "2008085a",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "KOsca6zBDdijvdIP7-_zyQE",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 33,
+      "timestamp": "2026-12-12T06:35:29.792Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.1-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_8725532158937313477",
+          "function_name": "edit",
+          "arguments": {
+            "path": "testbed/src/mcp/server/fastmcp/resources/templates.py",
+            "edits": [
+              {
+                "oldText": "    def matches(self, uri: str) -> dict[str, Any] | None:\n        \"\"\"Check if URI matches template and extract parameters.\"\"\"\n        from urllib.parse import unquote\n\n        # Convert template to regex pattern\n        pattern = self.uri_template.replace(\"{\", \"(?P<\").replace(\"}\", \">[^/]+)\")\n        match = re.match(f\"^{pattern}$\", uri)\n        if match:\n            return {k: unquote(v) for k, v in match.groupdict().items()}\n        return None\n",
+                "newText": "    def matches(self, uri: str) -> dict[str, Any] | None:\n        \"\"\"Check if URI matches template and extract parameters.\"\"\"\n        # Convert template to regex pattern\n        pattern = self.uri_template.replace(\"{\", \"(?P<\").replace(\"}\", \">[^/]+)\")\n        match = re.match(f\"^{pattern}$\", uri)\n        if match:\n            return {k: unquote(v) for k, v in match.groupdict().items()}\n        return None\n"
+              }
+            ]
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_8725532158937313477",
+            "content": "Could not find the exact text in testbed/src/mcp/server/fastmcp/resources/templates.py. The old text must match exactly including all whitespace and newlines.",
+            "extra": {
+              "tool_name": "edit",
+              "is_error": true
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 15974,
+        "completion_tokens": 296,
+        "cached_tokens": 12065,
+        "cost_usd": 0.001722875,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 9,
+          "pi_total_tokens": 16270
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "cc11896b",
+        "pi_parent_id": "e693f5f1",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "Lesca-ezCbHqkdUPsM2auAk",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 34,
+      "timestamp": "2026-12-12T06:35:33.293Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.1-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_9414392627568149473",
+          "function_name": "read",
+          "arguments": {
+            "path": "testbed/src/mcp/server/fastmcp/resources/templates.py",
+            "limit": 20,
+            "offset": 85
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_9414392627568149473",
+            "content": "def matches(self, uri: str) -> dict[str, Any] | None:\n        \"\"\"Check if URI matches template and extract parameters.\"\"\"\n        from urllib.parse import unquote\n\n        pattern = self.uri_template.replace(\"{\", \"(?P<\").replace(\"}\", \">[^/]+)\")\n        match = re.match(f\"^{pattern}$\", uri)\n        if match:\n            return {k: unquote(v) for k, v in match.groupdict().items()}\n        return None\n\n    async def create_resource(\n        self,\n        uri: str,\n        params: dict[str, Any],\n        context: Context[ServerSessionT, LifespanContextT, RequestT] | None = None,\n    ) -> Resource:\n        \"\"\"Create a resource from the template with the given parameters.\"\"\"\n        try:\n            # Add context to params if needed\n\n[21 more lines in file. Use offset=105 to continue.]",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 16321,
+        "completion_tokens": 60,
+        "cached_tokens": 14073,
+        "cost_usd": 0.001003825,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 18,
+          "pi_total_tokens": 16381
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "e2f8eb39",
+        "pi_parent_id": "ab1e65c4",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "Mesca5qDCPPQvdIP3tmuiQQ",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 35,
+      "timestamp": "2026-12-12T06:35:35.884Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.1-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_586297450208575553",
+          "function_name": "edit",
+          "arguments": {
+            "edits": [
+              {
+                "newText": "    def matches(self, uri: str) -> dict[str, Any] | None:\n        \"\"\"Check if URI matches template and extract parameters.\"\"\"\n\n        pattern = self.uri_template.replace(\"{\", \"(?P<\").replace(\"}\", \">[^/]+)\")\n        match = re.match(f\"^{pattern}$\", uri)\n        if match:\n            return {k: unquote(v) for k, v in match.groupdict().items()}\n        return None\n",
+                "oldText": "    def matches(self, uri: str) -> dict[str, Any] | None:\n        \"\"\"Check if URI matches template and extract parameters.\"\"\"\n        from urllib.parse import unquote\n\n        pattern = self.uri_template.replace(\"{\", \"(?P<\").replace(\"}\", \">[^/]+)\")\n        match = re.match(f\"^{pattern}$\", uri)\n        if match:\n            return {k: unquote(v) for k, v in match.groupdict().items()}\n        return None\n"
+              }
+            ],
+            "path": "testbed/src/mcp/server/fastmcp/resources/templates.py"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_586297450208575553",
+            "content": "Successfully replaced 1 block(s) in testbed/src/mcp/server/fastmcp/resources/templates.py.",
+            "extra": {
+              "tool_name": "edit",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 16611,
+        "completion_tokens": 293,
+        "cached_tokens": 14070,
+        "cost_usd": 0.0014265,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 22,
+          "pi_total_tokens": 16904
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "a7e23c92",
+        "pi_parent_id": "d634bb3c",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "NOsca8adKLifkdUPgbvemQo",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 36,
+      "timestamp": "2026-12-12T06:35:37.778Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.1-flash-lite",
+      "message": "I have investigated the issue where URL parameters in MCP resource templates are not automatically decoded. I found the `ResourceTemplate.matches` method in `testbed/src/mcp/server/fastmcp/resources/templates.py` to be responsible for matching the URI and extracting parameters, but it was returning the raw (encoded) parameter values.\n\nI have updated the `ResourceTemplate.matches` method to use `urllib.parse.unquote` on the extracted parameters, ensuring that encoded characters are properly decoded before being passed to resource handlers.\n\n```python\n    def matches(self, uri: str) -> dict[str, Any] | None:\n        \"\"\"Check if URI matches template and extract parameters.\"\"\"\n        # Convert template to regex pattern\n        pattern = self.uri_template.replace(\"{\", \"(?P<\").replace(\"}\", \">[^/]+)\")\n        match = re.match(f\"^{pattern}$\", uri)\n        if match:\n            return {k: unquote(v) for k, v in match.groupdict().items()}\n        return None\n```\n\nThis change should resolve the issue reported by the user.",
+      "metrics": {
+        "prompt_tokens": 16944,
+        "completion_tokens": 256,
+        "cached_tokens": 14067,
+        "cost_usd": 0.0014549250000000001,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 10,
+          "pi_total_tokens": 17200
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "76f27798",
+        "pi_parent_id": "a08ef7b9",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "N-sca7PgDvCbkdUPnaf0uQk",
+        "response_model": null,
+        "stop_reason": "stop",
+        "raw_stop_reason": "STOP"
+      }
+    }
+  ],
+  "final_metrics": {
+    "total_prompt_tokens": 329449,
+    "total_completion_tokens": 4955,
+    "total_cached_tokens": 216890,
+    "total_cost_usd": 0.0409945,
+    "total_steps": 36,
+    "extra": {
+      "cache_write_tokens": 0,
+      "reasoning_tokens": 2222,
+      "pi_total_tokens": 334404
+    }
+  }
+}

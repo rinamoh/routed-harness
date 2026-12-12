@@ -1,0 +1,486 @@
+{
+    "schema_version": 3,
+    "created_at": "2026-12-12T07:19:27.317715Z",
+    "harbor": {
+        "version": "0.28.0",
+        "is_editable": false
+    },
+    "n_concurrent_trials": 1,
+    "retry": {
+        "max_retries": 2,
+        "include_exceptions": [
+            "NonZeroAgentExitCodeError",
+            "RuntimeError"
+        ],
+        "exclude_exceptions": [
+            "APIResponseValidationError",
+            "AgentAuthenticationError",
+            "AgentSafetyRefusalError",
+            "AgentTimeoutError",
+            "AgentVersionTooOldError",
+            "ApiProviderResourceNotFoundError",
+            "AuthenticationError",
+            "BadRequestError",
+            "BudgetExceededError",
+            "CancelledError",
+            "ContentPolicyViolationError",
+            "ContextLengthExceededError",
+            "ContextWindowExceededError",
+            "DspyImportError",
+            "MissingExtraError",
+            "ModelNotFoundError",
+            "NonZeroAgentExitCodeError",
+            "NotFoundError",
+            "OutputLengthExceededError",
+            "OutputTokenExceededError",
+            "PermissionDeniedError",
+            "RegradeError",
+            "RewardFileEmptyError",
+            "RewardFileNotFoundError",
+            "ServiceOperationsUnsupportedError",
+            "UnprocessableEntityError",
+            "UnsupportedModelParametersError",
+            "UnsupportedParamsError",
+            "VercelScopeError",
+            "VerifierOutputParseError",
+            "VerifierTimeoutError"
+        ],
+        "wait_multiplier": 1.0,
+        "min_wait_sec": 1.0,
+        "max_wait_sec": 60.0
+    },
+    "trials": [
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "swe-rebench/modelcontextprotocol__python-sdk-1864",
+                "type": "package",
+                "digest": "sha256:29c7044241f0fc6efb84818f564f863cec4bdcd51c491025c448dd9e6e2213e6",
+                "source": "swe-rebench/swe-rebench-leaderboard"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent_setup_timeout_multiplier": 3.0,
+            "environment_build_timeout_multiplier": 3.0,
+            "agent": {
+                "name": "harness.routed_pi:RoutedPi",
+                "model_name": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+                "model_api_key_name": "NVIDIA_API_KEY",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {
+                    "version": "1.8.0"
+                },
+                "env": {
+                    "METHOD": "script",
+                    "ROUTER_CONFIG": "E",
+                    "MAX_CALLS": "150",
+                    "PACE_TPM": "230000",
+                    "PACE_RPM": "13",
+                    "GEMINI_API_KEY": "${GEMINI_API_KEY}"
+                },
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "record": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": false,
+                "environment_mode": "shared"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "swe-rebench/narwhals-dev__narwhals-3478",
+                "type": "package",
+                "digest": "sha256:62da98edb67a022f78c4636359b1c24a1f74d7deb1b03d904d3ea07a5742c5bb",
+                "source": "swe-rebench/swe-rebench-leaderboard"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent_setup_timeout_multiplier": 3.0,
+            "environment_build_timeout_multiplier": 3.0,
+            "agent": {
+                "name": "harness.routed_pi:RoutedPi",
+                "model_name": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+                "model_api_key_name": "NVIDIA_API_KEY",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {
+                    "version": "1.8.0"
+                },
+                "env": {
+                    "METHOD": "script",
+                    "ROUTER_CONFIG": "E",
+                    "MAX_CALLS": "150",
+                    "PACE_TPM": "230000",
+                    "PACE_RPM": "13",
+                    "GEMINI_API_KEY": "${GEMINI_API_KEY}"
+                },
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "record": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": false,
+                "environment_mode": "shared"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "swe-rebench/jmcgeheeiv__pyfakefs-1286",
+                "type": "package",
+                "digest": "sha256:88095735fee7699e1b5c6ff0aa8a63a1ff064622b8d9d33b6590968ce9688d91",
+                "source": "swe-rebench/swe-rebench-leaderboard"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent_setup_timeout_multiplier": 3.0,
+            "environment_build_timeout_multiplier": 3.0,
+            "agent": {
+                "name": "harness.routed_pi:RoutedPi",
+                "model_name": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+                "model_api_key_name": "NVIDIA_API_KEY",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {
+                    "version": "1.8.0"
+                },
+                "env": {
+                    "METHOD": "script",
+                    "ROUTER_CONFIG": "E",
+                    "MAX_CALLS": "150",
+                    "PACE_TPM": "230000",
+                    "PACE_RPM": "13",
+                    "GEMINI_API_KEY": "${GEMINI_API_KEY}"
+                },
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "record": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": false,
+                "environment_mode": "shared"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "swe-rebench/run-llama__llama_index-20748_interface",
+                "type": "package",
+                "digest": "sha256:b8bb96314e530be3c341676fba95398cc5bdac5614e78f4ef819f27060603dfb",
+                "source": "swe-rebench/swe-rebench-leaderboard"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent_setup_timeout_multiplier": 3.0,
+            "environment_build_timeout_multiplier": 3.0,
+            "agent": {
+                "name": "harness.routed_pi:RoutedPi",
+                "model_name": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+                "model_api_key_name": "NVIDIA_API_KEY",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {
+                    "version": "1.8.0"
+                },
+                "env": {
+                    "METHOD": "script",
+                    "ROUTER_CONFIG": "E",
+                    "MAX_CALLS": "150",
+                    "PACE_TPM": "230000",
+                    "PACE_RPM": "13",
+                    "GEMINI_API_KEY": "${GEMINI_API_KEY}"
+                },
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "record": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": false,
+                "environment_mode": "shared"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "swe-rebench/opsmill__infrahub-8407",
+                "type": "package",
+                "digest": "sha256:90c5c2dd8fcca6b09b573f6c4cec29a0ba12a6561b5365af44ad67f65232f865",
+                "source": "swe-rebench/swe-rebench-leaderboard"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent_setup_timeout_multiplier": 3.0,
+            "environment_build_timeout_multiplier": 3.0,
+            "agent": {
+                "name": "harness.routed_pi:RoutedPi",
+                "model_name": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+                "model_api_key_name": "NVIDIA_API_KEY",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {
+                    "version": "1.8.0"
+                },
+                "env": {
+                    "METHOD": "script",
+                    "ROUTER_CONFIG": "E",
+                    "MAX_CALLS": "150",
+                    "PACE_TPM": "230000",
+                    "PACE_RPM": "13",
+                    "GEMINI_API_KEY": "${GEMINI_API_KEY}"
+                },
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "record": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": false,
+                "environment_mode": "shared"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "swe-rebench/con__nwb2bids-347_interface",
+                "type": "package",
+                "digest": "sha256:4c3aa29afd5bb9acbd46a648cf75b748be7be9f89ba3398b1bbefea37ac2118b",
+                "source": "swe-rebench/swe-rebench-leaderboard"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent_setup_timeout_multiplier": 3.0,
+            "environment_build_timeout_multiplier": 3.0,
+            "agent": {
+                "name": "harness.routed_pi:RoutedPi",
+                "model_name": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+                "model_api_key_name": "NVIDIA_API_KEY",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {
+                    "version": "1.8.0"
+                },
+                "env": {
+                    "METHOD": "script",
+                    "ROUTER_CONFIG": "E",
+                    "MAX_CALLS": "150",
+                    "PACE_TPM": "230000",
+                    "PACE_RPM": "13",
+                    "GEMINI_API_KEY": "${GEMINI_API_KEY}"
+                },
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "record": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": false,
+                "environment_mode": "shared"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "swe-rebench/strands-agents__sdk-python-1719",
+                "type": "package",
+                "digest": "sha256:0874986adf28e8acaa95d155d02847cb033de3d523aeb5278de2897664b93248",
+                "source": "swe-rebench/swe-rebench-leaderboard"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent_setup_timeout_multiplier": 3.0,
+            "environment_build_timeout_multiplier": 3.0,
+            "agent": {
+                "name": "harness.routed_pi:RoutedPi",
+                "model_name": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+                "model_api_key_name": "NVIDIA_API_KEY",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {
+                    "version": "1.8.0"
+                },
+                "env": {
+                    "METHOD": "script",
+                    "ROUTER_CONFIG": "E",
+                    "MAX_CALLS": "150",
+                    "PACE_TPM": "230000",
+                    "PACE_RPM": "13",
+                    "GEMINI_API_KEY": "${GEMINI_API_KEY}"
+                },
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "record": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": false,
+                "environment_mode": "shared"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "swe-rebench/delgan__loguru-1425",
+                "type": "package",
+                "digest": "sha256:b3dcfd39d8b3173317b77e30ddc7b5c09b3cf8e3262345fc1c60d19abb243d97",
+                "source": "swe-rebench/swe-rebench-leaderboard"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent_setup_timeout_multiplier": 3.0,
+            "environment_build_timeout_multiplier": 3.0,
+            "agent": {
+                "name": "harness.routed_pi:RoutedPi",
+                "model_name": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+                "model_api_key_name": "NVIDIA_API_KEY",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {
+                    "version": "1.8.0"
+                },
+                "env": {
+                    "METHOD": "script",
+                    "ROUTER_CONFIG": "E",
+                    "MAX_CALLS": "150",
+                    "PACE_TPM": "230000",
+                    "PACE_RPM": "13",
+                    "GEMINI_API_KEY": "${GEMINI_API_KEY}"
+                },
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "record": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": false,
+                "environment_mode": "shared"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        }
+    ]
+}

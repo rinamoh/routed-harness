@@ -1,0 +1,9 @@
+JOB runs/D/2026-12-12__08-34-13  trials=7
+task | reward | exception | calls | errors | input(all) cached output | cost_usd(ref) | nvm | last error
+con__nwb2bids-347_interface | 0.0 | None | 19 | 4 | 130444 77626 2058 | 0.00917885 | ? | 429 {"status":429,"title":"Too Many Requests"}
+delgan__loguru-1425 | 1.0 | None | 33 | 2 | 386798 278130 2680 | 0.02814545 | ? | 429 {"status":429,"title":"Too Many Requests"}
+modelcontextprotocol__python-sdk | 1.0 | None | 31 | 2 | 366886 241340 2935 | 0.032695 | ? | 429 {"status":429,"title":"Too Many Requests"}
+narwhals-dev__narwhals-3478 | 0.0 | None | 78 | 6 | 1131583 812725 10466 | 0.095681425 | ? | 429 {"status":429,"title":"Too Many Requests"}
+opsmill__infrahub-8407 | 0.0 | None | 10 | 3 | 71193 37621 2190 | 0.004598625 | ? | 429 {"status":429,"title":"Too Many Requests"}
+run-llama__llama_index-20748_int | 0.0 | None | 18 | 2 | 231733 155441 9512 | 0.029723225 | ? | 429 {"status":429,"title":"Too Many Requests"}
+strands-agents__sdk-python-1719 | 0.0 | None | 18 | 4 | 406892 261286 6342 | 0.026956849999999997 | ? | 429 {"status":429,"title":"Too Many Requests"}

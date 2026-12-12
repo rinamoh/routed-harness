@@ -1,0 +1,5 @@
+JOB runs/A/2026-12-12__08-34-56  trials=3
+task | reward | exception | calls | errors | input(all) cached output | cost_usd(ref) | nvm | last error
+opsmill__infrahub-8407 | 0.0 | None | 13 | 0 | 172220 43051 3107 | 0.038029025 | ? | 
+run-llama__llama_index-20748_int | 0.0 | None | 10 | 0 | 84964 34466 5236 | 0.02134015 | ? | 
+strands-agents__sdk-python-1719 | 0.0 | None | 23 | 1 | 584436 383087 7378 | 0.070981425 | ? | 503
