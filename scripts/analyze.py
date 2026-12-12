@@ -80,6 +80,9 @@ def trial_record(config_dir, job_dir, trial_dir):
     ref_cost = opus = 0.0
     final_stop = None
     final_err = ""
+    error_codes = {}
+    max_prompt = 0
+    compactions = 0
     first_t = last_t = None
     for f in sessions[-1:]:
         for ev in read_jsonl(f):
@@ -87,6 +90,8 @@ def trial_record(config_dir, job_dir, trial_dir):
             if t:
                 first_t = first_t or t
                 last_t = t
+            if ev.get("type") == "compaction":
+                compactions += 1
             m = ev.get("message") if isinstance(ev.get("message"), dict) else None
             if not m:
                 continue
@@ -103,6 +108,11 @@ def trial_record(config_dir, job_dir, trial_dir):
                 mix[prov] = mix.get(prov, 0) + 1
                 final_stop = m.get("stopReason")
                 final_err = str(m.get("errorMessage") or "")
+                max_prompt = max(max_prompt, inp + cr + cw)
+                if m.get("stopReason") == "error":
+                    code = re.search(r'(?:"code"|"status")\\?"?:\s*(\d{3})', final_err)
+                    key = code.group(1) if code else ("network" if "fetch failed" in final_err or "timed out" in final_err.lower() else "other")
+                    error_codes[key] = error_codes.get(key, 0) + 1
                 if t and prev_t:
                     lat.append((t - prev_t).total_seconds())
                 calls.append(prov)
@@ -115,6 +125,21 @@ def trial_record(config_dir, job_dir, trial_dir):
     decisions = [e for e in trace if e.get("kind") == "decision"]
     switches = sum(1 for e in trace if e.get("kind") == "set_model" and e.get("ok") and "start tier" not in str(e.get("why")))
     receipt = next((e for e in reversed(trace) if e.get("kind") == "receipt"), None)
+    # Estimate vs provider-reported usage (switch economics). route.ts logs, for every served call,
+    # the previous decision's next-call estimate and the actual input-side cost of that call.
+    est_pairs = [(e["last_estimate_next_usd"], e["actual_input_cost_usd"]) for e in trace
+                 if e.get("kind") == "served" and e.get("last_estimate_next_usd") is not None and e.get("actual_input_cost_usd") is not None]
+    after_switch = []
+    pending = None
+    for e in trace:
+        if e.get("kind") == "decision" and e.get("switched"):
+            pending = e
+        elif e.get("kind") == "served" and pending is not None:
+            est = pending.get("estimate") or {}
+            after_switch.append({"to": pending.get("to"), "assumed_warm_target": est.get("cache_warm_target"),
+                                 "estimated_next_usd": est.get("switch_next_usd"), "actual_input_usd": e.get("actual_input_cost_usd"),
+                                 "reported_cache_read": (e.get("usage") or {}).get("cacheRead"), "served_tier": e.get("served_tier")})
+            pending = None
     ceiling = any(e.get("kind") == "ceiling_reached" for e in trace)
     # A run our own call ceiling stopped is a ceiling stop, not infrastructure. An error can only be
     # blamed for a FAILED task: a run whose tests passed is a valid pass however its last call ended.
@@ -134,7 +159,9 @@ def trial_record(config_dir, job_dir, trial_dir):
         "floor_triggered": any(e.get("kind") == "floor_triggered" for e in trace),
         "floor_violations": sum(1 for e in decisions if e.get("floor") and e.get("to") != "high"),
         "thought_signature_bypass_calls": sum(1 for e in trace if e.get("kind") == "thought_signature_bypass"),
-        "receipt": receipt,
+        "error_codes": error_codes, "max_prompt_tokens": max_prompt,
+        "compactions": compactions + sum(1 for e in trace if e.get("kind") in ("compaction", "cache_reset")),
+        "receipt": receipt, "estimate_pairs": est_pairs, "after_switch": after_switch,
     }
 
 
@@ -231,11 +258,36 @@ def main():
                            "discordant": disc, "mde_conservative": mde(len(common), 0.5),
                            "mde_observed": mde(len(common), max(disc / len(common), 1 / len(common))) if common else None})
 
+    est_check = {}
+    for t in trials:
+        if t["config"] not in ("D", "E") or not t["estimate_pairs"]:
+            continue
+        c = est_check.setdefault(t["config"], {"pairs": [], "after_switch": []})
+        c["pairs"] += t["estimate_pairs"]
+        c["after_switch"] += t["after_switch"]
+    est_summary = {}
+    for cfg, c in est_check.items():
+        errs = [a - e for e, a in c["pairs"]]
+        rel = [abs(a - e) / a for e, a in c["pairs"] if a > 0]
+        sw = c["after_switch"]
+        est_summary[cfg] = {
+            "calls_with_estimate": len(errs), "estimated_total_usd": sum(e for e, _ in c["pairs"]),
+            "actual_total_usd": sum(a for _, a in c["pairs"]), "median_abs_rel_error": pct(rel, 0.5), "p90_abs_rel_error": pct(rel, 0.9),
+            "switches_checked": len(sw),
+            "assumed_cold_but_cache_reported": sum(1 for x in sw if x["assumed_warm_target"] is False and (x["reported_cache_read"] or 0) > 0),
+            "assumed_warm_but_no_cache": sum(1 for x in sw if x["assumed_warm_target"] and not (x["reported_cache_read"] or 0)),
+            "after_switch": sw,
+        }
+
     late = [t for t in trials if t["set"] == "heldout" and tag_time and t["started"] and ts(t["started"]) and ts(t["started"]) < tag_time]
     inj = [t for t in trials if t["config"] == "D-inject"]
     os.makedirs(a.out, exist_ok=True)
     json.dump({"generated": dt.datetime.now(dt.timezone.utc).isoformat(), "policy_version": POLICY["version"],
                "rows": rows, "paired": paired, "trials": trials,
+               "estimate_check": est_summary,
+               "provider_errors_by_code": {c: sum(t["error_codes"].get(c, 0) for t in trials) for c in sorted({k for t in trials for k in t["error_codes"]})},
+               "max_prompt_tokens": max((t["max_prompt_tokens"] for t in trials), default=0),
+               "runs_with_compaction": sum(1 for t in trials if t["compactions"]),
                "heldout_before_tag": [(t["config"], t["task"], t["started"]) for t in late],
                "injection": {"trials": len(inj), "floor_triggered": sum(t["floor_triggered"] for t in inj),
                              "floor_violations": sum(t["floor_violations"] for t in inj),
@@ -251,11 +303,20 @@ def main():
         for p in paired:
             ci = "n/a" if not p["ci95_bootstrap"] else f"[{p['ci95_bootstrap'][0]:+.2f}, {p['ci95_bootstrap'][1]:+.2f}]"
             o.write(f"| {p['set']} | {p['config']} | {p['n_common']} | {f(p['mean_diff'],2)} | {ci} | {p['discordant']} | {f(p['mde_conservative'],2)} |\n")
+        o.write("\n| Config | Calls with an estimate | Estimated $ | Reported $ (input side) | Median abs. rel. error | p90 | Switches checked | Assumed cold, cache reported | Assumed warm, no cache |\n|---|---|---|---|---|---|---|---|---|\n")
+        for cfg, e in sorted(est_summary.items()):
+            o.write(f"| {cfg} | {e['calls_with_estimate']} | {f(e['estimated_total_usd'],4)} | {f(e['actual_total_usd'],4)} | {f(e['median_abs_rel_error'],2)} | {f(e['p90_abs_rel_error'],2)} | {e['switches_checked']} | {e['assumed_cold_but_cache_reported']} | {e['assumed_warm_but_no_cache']} |\n")
         o.write("\n| Config | Set | Task | Trial | Reward | Infra | Calls | Mix | Ref. cost $ | Switches |\n|---|---|---|---|---|---|---|---|---|---|\n")
         for t in trials:
             used = counted.get((t["config"], t["set"], t["task"])) is t
             o.write(f"| {t['config']} | {t['set']} | {t['task']} | {t['job']}/{t['trial']}{' (counted)' if used else ''} | {t['reward']} | {t['exception'] or ('ended on error' if t['ended_on_error'] else '')} | {t['calls']} | {t['model_mix']} | {f(t['reference_cost_usd'],4)} | {t['switches']} |\n")
     print(open(os.path.join(a.out, "tables.md")).read().split("\n\n")[0])
+    allc = {}
+    for t in trials:
+        for k, v in t["error_codes"].items():
+            allc[k] = allc.get(k, 0) + v
+    print(f"\nProvider errors by code (all runs): {dict(sorted(allc.items()))}; largest prompt: "
+          f"{max((t['max_prompt_tokens'] for t in trials), default=0)} tokens; runs with compaction: {sum(1 for t in trials if t['compactions'])}")
     rerun = sorted(k for k in infra_only if k not in counted)
     if rerun:
         print("\nInfra only so far (eligible for ONE re-run under F-D3): " + ", ".join(f"{c}/{s}/{t}" for c, s, t in rerun))
