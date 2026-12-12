@@ -42,7 +42,7 @@ A tier's cache is assumed warm if it served a call within its cache lifetime (5 
 ## 7. Failure handling (architecture page, tutors' guide)
 - **429:** Pi retries with backoff (6 tries from 10 s, set by the adapter); pacing in `index.ts` prevents most Gemini 429s; NIM paced to 15 requests/minute. Every 429 stays visible in the session log and in `summarize_run.py`.
 - **503 / network:** same retries. A run whose last call ended in an error and failed is counted as infrastructure, re-run once (F-D3), reported separately.
-- **413:** counted in `results/analysis.json` (`provider_errors_by_code`, `max_prompt_tokens`); [FILL from analysis before submit].
+- **413:** none in any run. Provider errors over all runs: 565 × 429, 4 network timeouts, 2 × 503, 1 × 502, 1 × 400 (the thought signature) (`results/analysis.json`, `provider_errors_by_code`). Largest prompt 154,947 tokens, far below both 1M-token windows.
 - **Install/build/setup:** Harbor retries crashed setups twice; setup and build time ×3; agent time unchanged.
 - **Keys:** read from `~/.trp2-keys.env` outside the repo, passed by environment-variable name; `run_config.sh` searches `runs/` for every key after every job.
 - **Reference vs actual spend:** every served call's input cost at published prices is in the trace; `receipt.json` gives actual $0 next to reference cost, the cost if pinned to the strong model, and the Opus 5 estimate.

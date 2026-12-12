@@ -1,0 +1,93 @@
+{
+ "config": "D",
+ "change": [
+  "rules.step_up.turns_without_progress=12"
+ ],
+ "totals": {
+  "decisions": 264,
+  "exact": 82,
+  "changed_exact": 8,
+  "changed_after": 19,
+  "switches_orig": 9,
+  "switches_new_exact": 1
+ },
+ "runs": [
+  {
+   "run": "2026-12-12__08-03-50/jmcgeheeiv__pyfakefs-1286__A6bLkRb",
+   "decisions": 9,
+   "first_divergence": {
+    "turn": 8,
+    "orig": "low->high (engine: 8 turns without progress)",
+    "new": "low->low (no rule)"
+   }
+  },
+  {
+   "run": "2026-12-12__08-14-09/jmcgeheeiv__pyfakefs-1286__Bcg7pwn",
+   "decisions": 48,
+   "first_divergence": {
+    "turn": 8,
+    "orig": "low->high (engine: 8 turns without progress)",
+    "new": "low->low (no rule)"
+   }
+  },
+  {
+   "run": "2026-12-12__08-34-13/con__nwb2bids-347_interface__o83yea7",
+   "decisions": 19,
+   "first_divergence": {
+    "turn": 8,
+    "orig": "low->high (engine: 8 turns without progress)",
+    "new": "low->low (no rule)"
+   }
+  },
+  {
+   "run": "2026-12-12__08-34-13/delgan__loguru-1425__RwfpKPw",
+   "decisions": 33,
+   "first_divergence": {
+    "turn": 8,
+    "orig": "low->high (engine: 8 turns without progress)",
+    "new": "low->low (no rule)"
+   }
+  },
+  {
+   "run": "2026-12-12__08-34-13/modelcontextprotocol__python-sdk__6B5NmXN",
+   "decisions": 31,
+   "first_divergence": {
+    "turn": 8,
+    "orig": "low->high (engine: 8 turns without progress)",
+    "new": "low->low (no rule)"
+   }
+  },
+  {
+   "run": "2026-12-12__08-34-13/narwhals-dev__narwhals-3478__VgvEjPs",
+   "decisions": 78,
+   "first_divergence": {
+    "turn": 8,
+    "orig": "low->high (engine: 8 turns without progress)",
+    "new": "low->low (no rule)"
+   }
+  },
+  {
+   "run": "2026-12-12__08-34-13/opsmill__infrahub-8407__ArckBGj",
+   "decisions": 10,
+   "first_divergence": {
+    "turn": 8,
+    "orig": "low->high (engine: 8 turns without progress)",
+    "new": "low->low (no rule)"
+   }
+  },
+  {
+   "run": "2026-12-12__08-34-13/run-llama__llama_index-20748_int__FDr7SkS",
+   "decisions": 18,
+   "first_divergence": {
+    "turn": 8,
+    "orig": "low->high (engine: 8 turns without progress)",
+    "new": "low->low (no rule)"
+   }
+  },
+  {
+   "run": "2026-12-12__08-34-13/strands-agents__sdk-python-1719__962pV9s",
+   "decisions": 18,
+   "first_divergence": null
+  }
+ ]
+}

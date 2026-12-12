@@ -27,9 +27,13 @@ Every assumption, limit and deviation I know of, disclosed before grading.
 - Infrastructure = Harbor exception, or a failed task whose final call ended in an error. Each infra task gets one re-run (F-D3). **Two corrections to `analyze.py` were made on 12 Dec before choosing the best configuration or running held-out:** (1) Harbor shortens long task names in folder names, which had put 2 tasks outside the tuning set; (2) a stop by our own call ceiling and any passed task are not infrastructure (B's pyfakefs pass had been excluded).
 - D's pyfakefs smoke runs before the thought-signature fix are not counted (plugin failure, listed in FAILURES.md); the counted D pyfakefs run used router v1.0.1.
 
+## Estimates
+- D's next-call estimates total $0.191 against $0.267 computed from reported usage (**28% under**); median error 19%, 90th percentile 61% over 255 calls. E: $0.399 vs $0.384, median 7%, p90 22% over 448 calls (`results/analysis.json`, `estimate_check`). D's under-estimate comes mostly from calls just after a switch and from implicit-cache misses: in 5 of D's 21 checked switches the estimate assumed a warm cache and the provider reported none.
+- The check covers every served call's next-call estimate; the "cache assumed cold but provider reported cache" test covers switch points only (34 in D and E).
+
 ## Not built or not measured
 - **Sub-task routing with a fresh context** (requirement on levels of routing): not built. Only call-level routing exists.
 - Thought-signature bypass: Google warns it may degrade Gemini's performance; not measured separately (no D run without it can reach the strong tier).
 - Injection test v1 (`runs/D-inject/2026-12-12__09-50-40`) never triggered a floor; v2 used 5 tasks outside tuning/held-out whose reference fix touches a floor path (`scripts/select_floor_tasks.py`). Both reported.
-- Compaction: number of runs where it occurred is `runs_with_compaction` in `results/analysis.json` [FILL]; if 0, the cache-reset path is unit-tested only.
+- Compaction occurred in **0** runs (`runs_with_compaction` in `results/analysis.json`), so the cache-reset path is unit-tested only.
 - Step-down after a long pause (cache expired) was not observed live.

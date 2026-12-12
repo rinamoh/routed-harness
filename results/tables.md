@@ -19,6 +19,11 @@
 | tuning | E | 7 | 0.00 | [+0.00, +0.00] | 0 | 0.75 |
 | heldout | B | 0 | n/a | n/a | 0 | n/a |
 
+| Config | Calls with an estimate | Estimated $ | Reported $ (input side) | Median abs. rel. error | p90 | Switches checked | Assumed cold, cache reported | Assumed warm, no cache |
+|---|---|---|---|---|---|---|---|---|
+| D | 255 | 0.1910 | 0.2665 | 0.19 | 0.61 | 21 | 0 | 5 |
+| E | 448 | 0.3987 | 0.3840 | 0.07 | 0.22 | 13 | 0 | 1 |
+
 | Config | Set | Task | Trial | Reward | Infra | Calls | Mix | Ref. cost $ | Switches |
 |---|---|---|---|---|---|---|---|---|---|
 | A | tuning | con__nwb2bids-347_interface | 2026-12-11__23-33-08/con__nwb2bids-347_interface__kHqmpRt (counted) | 0.0 |  | 22 | {'google': 22} | 0.0440 | 0 |
