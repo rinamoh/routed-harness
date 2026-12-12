@@ -27,6 +27,8 @@ flowchart LR
 3. **Cooldown** (line 63): fewer than 3 turns since the last switch → stay.
 4. **Step-down must pay** (line 66): a move high→low happens only if the 5-call horizon is cheaper.
 
+The policy's latency target is **not** one of these checks: it is reported, not enforced (KNOWN_GAPS.md).
+
 An engine **can** propose a tier and give a reason. It **cannot** go below a floor, pass the ceiling, switch inside the cooldown, read the prompt, or change the model itself. Evidence: injection v2, floor triggered 5/5, 0 decisions below the floor (RESULTS.md); unit tests "floor beats injection advice" and "renamed key refuses" (`router/test/router.test.mts`).
 
 ## 3. Levels of routing and what context each gets

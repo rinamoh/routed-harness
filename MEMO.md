@@ -20,4 +20,4 @@ That tells the engineer three things: the router judged the agent stuck, it move
 
 **How to turn it off.** In a session: `/route off` pins the strong model. For everyone: run the agent without the routing extension (configuration A in `scripts/run_config.sh`); nothing else changes.
 
-Evidence: RESULTS.md, CLAIMS.md, KNOWN_GAPS.md, `runs/`.
+Evidence: RESULTS.md (held-out), TUNING_RESULTS.md, CLAIMS.md, KNOWN_GAPS.md, `runs/`.

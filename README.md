@@ -38,7 +38,7 @@ node --experimental-strip-types --test router/test/router.test.mts   # 12 unit c
 ```
 
 ## Repository map
-`router/` plugin and `policy.json` · `harness/` Harbor adapter · `scripts/` run, analysis, replay, task selection · `tasks/` task lists · `runs/` every Harbor run (graded and failed) with traces · `TUNING_SET.md`, `HELDOUT.md` · `RESULTS.md`, `REPLAY.md`, `FAILURES.md`, `CLAIMS.md`, `KNOWN_GAPS.md`, `DESIGN.md`, `POLICY.md`, `MEMO.md` · `PREDICTIONS.md` (frozen at the interim) · `interim/` Sim Hours world and incidents.
+`router/` plugin and `policy.json` · `harness/` Harbor adapter · `scripts/` run, analysis, replay, task selection · `tasks/` task lists · `runs/` every Harbor run (graded and failed) with traces · `TUNING_SET.md`, `HELDOUT.md` · `RESULTS.md` (held-out only), `TUNING_RESULTS.md`, `REPLAY.md`, `FAILURES.md`, `CLAIMS.md`, `KNOWN_GAPS.md`, `DESIGN.md`, `POLICY.md`, `MEMO.md` · `PREDICTIONS.md` (frozen at the interim) · `interim/` Sim Hours world and incidents.
 
 ## Credits
 - **Pi** (Earendil Works) and **Harbor** (harbor-framework): used as installed; no source copied. `harness/routed_pi.py` subclasses `harbor.agents.installed.pi.Pi` and overrides `install`, `configure`, `build_cli_flags`.

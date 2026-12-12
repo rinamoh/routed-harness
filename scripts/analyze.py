@@ -307,6 +307,25 @@ def main():
         c = est_check.setdefault(t["config"], {"pairs": [], "after_switch": []})
         c["pairs"] += t["estimate_pairs"]
         c["after_switch"] += t["after_switch"]
+    def est_stats(c):
+        rel = [abs(a - e) / a for e, a in c["pairs"] if a > 0]
+        sw = c["after_switch"]
+        return {
+            "calls_with_estimate": len(c["pairs"]), "estimated_total_usd": sum(e for e, _ in c["pairs"]),
+            "actual_total_usd": sum(a for _, a in c["pairs"]), "median_abs_rel_error": pct(rel, 0.5), "p90_abs_rel_error": pct(rel, 0.9),
+            "switches_checked": len(sw),
+            "assumed_cold_but_cache_reported": sum(1 for x in sw if x["assumed_warm_target"] is False and (x["reported_cache_read"] or 0) > 0),
+            "assumed_warm_but_no_cache": sum(1 for x in sw if x["assumed_warm_target"] and not (x["reported_cache_read"] or 0)),
+        }
+    # Per configuration and set, counted runs only (the held-out table must contain held-out runs only).
+    est_by_set = {}
+    for (cfg, st, _task), t in counted.items():
+        if cfg not in ("D", "E") or not t["estimate_pairs"]:
+            continue
+        c = est_by_set.setdefault((cfg, st), {"pairs": [], "after_switch": []})
+        c["pairs"] += t["estimate_pairs"]
+        c["after_switch"] += t["after_switch"]
+    est_by_set = {k: est_stats(v) for k, v in est_by_set.items()}
     est_summary = {}
     for cfg, c in est_check.items():
         errs = [a - e for e, a in c["pairs"]]
@@ -334,6 +353,7 @@ def main():
     json.dump({"generated": dt.datetime.now(dt.timezone.utc).isoformat(), "policy_version": POLICY["version"],
                "rows": rows, "paired": paired, "trials": trials,
                "estimate_check": est_summary,
+               "estimate_check_by_set": {f"{c}/{s_}": v for (c, s_), v in sorted(est_by_set.items())},
                "provider_errors_by_code": {c: sum(t["error_codes"].get(c, 0) for t in trials) for c in sorted({k for t in trials for k in t["error_codes"]})},
                "max_prompt_tokens": max((t["max_prompt_tokens"] for t in trials), default=0),
                "runs_with_compaction": sum(1 for t in trials if t["compactions"]),
@@ -345,30 +365,61 @@ def main():
               open(os.path.join(a.out, "analysis.json"), "w"), indent=1, default=str)
 
     f = lambda v, d=3: "n/a" if v is None else (f"{v:.{d}f}" if isinstance(v, float) else str(v))
-    with open(os.path.join(a.out, "tables.md"), "w") as o:
-        o.write("| Config | Set | n | Passed | Pass rate | Infra excluded | Ref. cost $ | $/passed task | Opus 5 est. $ | Cache hit | Call median s | Call p90 s | Switches | Ceiling hits |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n")
-        for r in rows:
-            o.write(f"| {r['config']} | {r['set']} | {r['n']} | {r['passes']} | {f(r['pass_rate'],2)} | {r['infra_excluded']} | {f(r['reference_cost_usd'],4)} | {f(r['cost_per_passed_task_usd'],4)} | {f(r['opus5_estimate_usd'],2)} | {f(r['cache_hit_rate'],2)} | {f(r['latency_call_median_s'],1)} | {f(r['latency_call_p90_s'],1)} | {r['switches']} | {r['ceiling_reached']} |\n")
-        o.write("\n| Config | Set | Passed | Cached input $ | Uncached input $ | Output $ | Total $ | Cached input $/passed | Uncached input $/passed | Output $/passed | $/passed task |\n|---|---|---|---|---|---|---|---|---|---|---|\n")
-        for r in rows:
-            sp, pp = r["cost_split_usd"], r["cost_split_per_passed_task_usd"] or {}
-            o.write(f"| {r['config']} | {r['set']} | {r['passes']}/{r['n']} | {f(sp['cached_input'],4)} | {f(sp['uncached_input'],4)} | {f(sp['output'],4)} | {f(sum(sp.values()),4)} | {f(pp.get('cached_input'),4)} | {f(pp.get('uncached_input'),4)} | {f(pp.get('output'),4)} | {f(r['cost_per_passed_task_usd'],4)} |\n")
-        o.write("\n| Config/set | Google calls after a signature rewrite | Read cache | Missed: first call after switch (cold, expected) | Missed: other |\n|---|---|---|---|---|\n")
-        for k, b in sorted(bypass_by_cfg.items()):
-            o.write(f"| {k} | {b['calls']} | {b['cache_hit']} | {b['miss_first_after_switch']} | {b['miss_other']} |\n")
-        o.write("\n| Set | Config vs A | Tasks in common | Mean diff | 95% CI (bootstrap) | Discordant | Smallest detectable drop (conservative) |\n|---|---|---|---|---|---|---|\n")
-        for p in paired:
-            ci = "n/a" if not p["ci95_bootstrap"] else f"[{p['ci95_bootstrap'][0]:+.2f}, {p['ci95_bootstrap'][1]:+.2f}]"
-            o.write(f"| {p['set']} | {p['config']} | {p['n_common']} | {f(p['mean_diff'],2)} | {ci} | {p['discordant']} | {f(p['mde_conservative'],2)} |\n")
-        o.write("\n| Config | Calls with an estimate | Estimated $ | Reported $ (input side) | Median abs. rel. error | p90 | Switches checked | Assumed cold, cache reported | Assumed warm, no cache |\n|---|---|---|---|---|---|---|---|---|\n")
-        for cfg, e in sorted(est_summary.items()):
-            o.write(f"| {cfg} | {e['calls_with_estimate']} | {f(e['estimated_total_usd'],4)} | {f(e['actual_total_usd'],4)} | {f(e['median_abs_rel_error'],2)} | {f(e['p90_abs_rel_error'],2)} | {e['switches_checked']} | {e['assumed_cold_but_cache_reported']} | {e['assumed_warm_but_no_cache']} |\n")
-        o.write("\n| Config | Set | Task | Trial | Reward | Infra | Calls | Mix | Ref. cost $ | Switches |\n|---|---|---|---|---|---|---|---|---|---|\n")
-        for t in trials:
-            used = counted.get((t["config"], t["set"], t["task"])) is t
-            o.write(f"| {t['config']} | {t['set']} | {t['task']} | {t['job']}/{t['trial']}{' (counted)' if used else ''} | {t['reward']} | {t['exception'] or ('ended on error' if t['ended_on_error'] else '')} | {t['calls']} | {t['model_mix']} | {f(t['reference_cost_usd'],4)} | {t['switches']} |\n")
+    def write_tables(path, keep, title):
+        with open(path, "w") as o:
+            o.write(f"# {title}\n\nGenerated by `scripts/analyze.py`.\n\n")
+            o.write("| Config | Set | n | Passed | Pass rate | Infra excluded | Ref. cost $ | $/passed task | Opus 5 est. $ | Cache hit | Call median s | Call p90 s | Switches | Ceiling hits |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n")
+            for r in rows:
+                if keep(r["set"]):
+                    o.write(f"| {r['config']} | {r['set']} | {r['n']} | {r['passes']} | {f(r['pass_rate'],2)} | {r['infra_excluded']} | {f(r['reference_cost_usd'],4)} | {f(r['cost_per_passed_task_usd'],4)} | {f(r['opus5_estimate_usd'],2)} | {f(r['cache_hit_rate'],2)} | {f(r['latency_call_median_s'],1)} | {f(r['latency_call_p90_s'],1)} | {r['switches']} | {r['ceiling_reached']} |\n")
+            o.write("\n| Config | Set | Passed | Cached input $ | Uncached input $ | Output $ | Total $ | Cached input $/passed | Uncached input $/passed | Output $/passed | $/passed task |\n|---|---|---|---|---|---|---|---|---|---|---|\n")
+            for r in rows:
+                if keep(r["set"]):
+                    sp, pp = r["cost_split_usd"], r["cost_split_per_passed_task_usd"] or {}
+                    o.write(f"| {r['config']} | {r['set']} | {r['passes']}/{r['n']} | {f(sp['cached_input'],4)} | {f(sp['uncached_input'],4)} | {f(sp['output'],4)} | {f(sum(sp.values()),4)} | {f(pp.get('cached_input'),4)} | {f(pp.get('uncached_input'),4)} | {f(pp.get('output'),4)} | {f(r['cost_per_passed_task_usd'],4)} |\n")
+            o.write("\n| Config/set | Google calls after a signature rewrite | Read cache | Missed: first call after switch (cold, expected) | Missed: other |\n|---|---|---|---|---|\n")
+            for k, b in sorted(bypass_by_cfg.items()):
+                if keep(k.split("/", 1)[1]):
+                    o.write(f"| {k} | {b['calls']} | {b['cache_hit']} | {b['miss_first_after_switch']} | {b['miss_other']} |\n")
+            o.write("\n| Set | Config vs A | Tasks in common | Mean diff | 95% CI (bootstrap) | Discordant | Smallest detectable drop (conservative) |\n|---|---|---|---|---|---|---|\n")
+            for p_ in paired:
+                if keep(p_["set"]):
+                    ci = "n/a" if not p_["ci95_bootstrap"] else f"[{p_['ci95_bootstrap'][0]:+.2f}, {p_['ci95_bootstrap'][1]:+.2f}]"
+                    o.write(f"| {p_['set']} | {p_['config']} | {p_['n_common']} | {f(p_['mean_diff'],2)} | {ci} | {p_['discordant']} | {f(p_['mde_conservative'],2)} |\n")
+            o.write("\n| Config | Set | Calls with an estimate | Estimated $ | Reported $ (input side) | Median abs. rel. error | p90 | Switches checked | Assumed cold, cache reported | Assumed warm, no cache |\n|---|---|---|---|---|---|---|---|---|---|\n")
+            for (cfg, st), e in sorted(est_by_set.items()):
+                if keep(st):
+                    o.write(f"| {cfg} | {st} | {e['calls_with_estimate']} | {f(e['estimated_total_usd'],4)} | {f(e['actual_total_usd'],4)} | {f(e['median_abs_rel_error'],2)} | {f(e['p90_abs_rel_error'],2)} | {e['switches_checked']} | {e['assumed_cold_but_cache_reported']} | {e['assumed_warm_but_no_cache']} |\n")
+            o.write("\n| Config | Set | Task | Trial | Reward | Infra | Calls | Mix | Ref. cost $ | Switches |\n|---|---|---|---|---|---|---|---|---|---|\n")
+            for t in trials:
+                if keep(t["set"]):
+                    used = counted.get((t["config"], t["set"], t["task"])) is t
+                    o.write(f"| {t['config']} | {t['set']} | {t['task']} | {t['job']}/{t['trial']}{' (counted)' if used else ''} | {t['reward']} | {t['exception'] or ('ended on error' if t['ended_on_error'] else '')} | {t['calls']} | {t['model_mix']} | {f(t['reference_cost_usd'],4)} | {t['switches']} |\n")
+
+    # results/tables.md holds ONLY tasks listed in HELDOUT.md; everything else goes to results/tuning_tables.md.
+    write_tables(os.path.join(a.out, "tables.md"), lambda st: st == "heldout", "Held-out results (tasks in HELDOUT.md only)")
+    write_tables(os.path.join(a.out, "tuning_tables.md"), lambda st: st != "heldout",
+                 "Tuning set and other experiments (NOT held-out: tuning tasks, injection tasks, B0)")
+
+    # Fill the generated held-out estimate-check table into RESULTS.md, between its markers.
+    if os.path.exists("RESULTS.md"):
+        res = open("RESULTS.md").read()
+        m0, m1 = "<!-- heldout-estimate-check:start -->", "<!-- heldout-estimate-check:end -->"
+        if m0 in res and m1 in res:
+            blk = ("\n| Config | Calls with an estimate | Estimated input cost | Reported input cost | Median abs. error | p90 | Switches checked | Assumed cold, provider reported cache | Assumed warm, provider reported none |\n|---|---|---|---|---|---|---|---|---|\n")
+            for (cfg, st), e in sorted(est_by_set.items()):
+                if st == "heldout":
+                    tot = (e["estimated_total_usd"] - e["actual_total_usd"]) / e["actual_total_usd"] if e["actual_total_usd"] else None
+                    blk += (f"| {cfg} | {e['calls_with_estimate']} | ${e['estimated_total_usd']:.4f} | ${e['actual_total_usd']:.4f} | "
+                            f"{e['median_abs_rel_error']*100:.0f}% | {e['p90_abs_rel_error']*100:.0f}% | {e['switches_checked']} | "
+                            f"{e['assumed_cold_but_cache_reported']} | {e['assumed_warm_but_no_cache']} |\n")
+                    blk += f"\nIn total the {cfg} held-out estimates are **{abs(tot)*100:.0f}% {'under' if tot < 0 else 'over'}** the cost computed from reported usage.\n"
+            res = res[:res.index(m0) + len(m0)] + blk + res[res.index(m1):]
+            open("RESULTS.md", "w").write(res)
+            print("RESULTS.md: held-out estimate check filled")
+
     _parts = open(os.path.join(a.out, "tables.md")).read().split("\n\n")
-    print("\n\n".join(_parts[:3]))
+    print("\n\n".join(_parts[1:6]))
     allc = {}
     for t in trials:
         for k, v in t["error_codes"].items():
@@ -378,7 +429,7 @@ def main():
     rerun = sorted(k for k in infra_only if k not in counted)
     if rerun:
         print("\nInfra only so far (eligible for ONE re-run under F-D3): " + ", ".join(f"{c}/{s}/{t}" for c, s, t in rerun))
-    print(f"\nwritten: {a.out}/analysis.json, {a.out}/tables.md")
+    print(f"\nwritten: {a.out}/analysis.json, {a.out}/tables.md (held-out only), {a.out}/tuning_tables.md (everything else)")
 
 
 if __name__ == "__main__":
