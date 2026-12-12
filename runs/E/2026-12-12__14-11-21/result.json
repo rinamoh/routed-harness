@@ -2,20 +2,39 @@
     "schema_version": 1,
     "id": "3a54cea9-6da7-41fd-9d40-cca345152d8b",
     "started_at": "2026-12-12T14:11:25.226056",
-    "updated_at": "2026-12-12T11:11:25.266018Z",
-    "finished_at": null,
+    "updated_at": "2026-12-12T14:41:57.903933",
+    "finished_at": "2026-12-12T14:41:57.903933",
     "n_total_trials": 1,
     "stats": {
-        "n_completed_trials": 0,
+        "n_completed_trials": 1,
         "n_errored_trials": 0,
-        "n_running_trials": 1,
+        "n_running_trials": 0,
         "n_pending_trials": 0,
         "n_cancelled_trials": 0,
         "n_retries": 0,
-        "evals": {},
-        "n_input_tokens": null,
-        "n_cache_tokens": null,
-        "n_output_tokens": null,
+        "evals": {
+            "pi__nvidia/nvidia/nemotron-3.5-lightning-30b-a3b__swe-rebench/swe-rebench-leaderboard": {
+                "n_trials": 1,
+                "n_errors": 0,
+                "metrics": [
+                    {
+                        "mean": 0.0
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "reward": {
+                        "0.0": [
+                            "run-llama__llama_index-20748_int__zuodqXH"
+                        ]
+                    }
+                },
+                "exception_stats": {}
+            }
+        },
+        "n_input_tokens": 1010634,
+        "n_cache_tokens": 912384,
+        "n_output_tokens": 17724,
         "cost_usd": null
     }
 }

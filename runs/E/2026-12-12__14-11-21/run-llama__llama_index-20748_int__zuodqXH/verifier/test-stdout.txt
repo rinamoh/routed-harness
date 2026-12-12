@@ -1,0 +1,32 @@
+Updated 1 path from 5af4d5de1
+============================= test session starts ==============================
+collecting ... collected 9 items
+
+llama-index-core/tests/node_parser/test_semantic_double_merging_splitter.py::test_number_of_returned_nodes SKIPPED [ 11%]
+llama-index-core/tests/node_parser/test_semantic_double_merging_splitter.py::test_creating_initial_chunks SKIPPED [ 22%]
+llama-index-core/tests/node_parser/test_semantic_double_merging_splitter.py::test_config_models SKIPPED [ 33%]
+llama-index-core/tests/node_parser/test_semantic_double_merging_splitter.py::test_chunk_size_1 SKIPPED [ 44%]
+llama-index-core/tests/node_parser/test_semantic_double_merging_splitter.py::test_chunk_size_2 SKIPPED [ 55%]
+llama-index-core/tests/node_parser/test_semantic_double_merging_splitter.py::test_chunk_size_3 SKIPPED [ 66%]
+llama-index-core/tests/node_parser/test_semantic_double_merging_splitter.py::test_embed_model_path_returns_nodes FAILED [ 77%]
+llama-index-core/tests/node_parser/test_semantic_double_merging_splitter.py::test_embed_model_similarity_in_range PASSED [ 88%]
+llama-index-core/tests/node_parser/test_semantic_double_merging_splitter.py::test_embed_model_single_sentence_document PASSED [100%]
+
+=================================== FAILURES ===================================
+E   AttributeError: 'list' object has no attribute 'similarity'
+/testbed/llama-index-core/llama_index/core/node_parser/text/semantic_double_merging_splitter.py:362: AttributeError: 'list' object has no attribute 'similarity'
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED llama-index-core/tests/node_parser/test_semantic_double_merging_splitter.py::test_embed_model_similarity_in_range
+PASSED llama-index-core/tests/node_parser/test_semantic_double_merging_splitter.py::test_embed_model_single_sentence_document
+SKIPPED [1] llama-index-core/tests/node_parser/test_semantic_double_merging_splitter.py:41: Spacy model not available
+SKIPPED [1] llama-index-core/tests/node_parser/test_semantic_double_merging_splitter.py:48: Spacy model not available
+SKIPPED [1] llama-index-core/tests/node_parser/test_semantic_double_merging_splitter.py:57: Spacy model not available
+SKIPPED [1] llama-index-core/tests/node_parser/test_semantic_double_merging_splitter.py:74: Spacy model not available
+SKIPPED [1] llama-index-core/tests/node_parser/test_semantic_double_merging_splitter.py:96: Spacy model not available
+SKIPPED [1] llama-index-core/tests/node_parser/test_semantic_double_merging_splitter.py:104: Spacy model not available
+FAILED llama-index-core/tests/node_parser/test_semantic_double_merging_splitter.py::test_embed_model_path_returns_nodes
+============== 1 failed, 2 passed, 6 skipped in 138.20s (0:02:18) ==============
+Updated 1 path from 5af4d5de1
+SWE-rebench results:
+FAILED

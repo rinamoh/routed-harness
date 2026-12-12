@@ -18,3 +18,90 @@ lines.on("line", line => {
         fs.writeFileSync(1, line + "\n");
     }
 });' 3>&- > /logs/agent/pi.txt) || status=$?; if [ "$status" != 0 ]; then tail -c 8192 /logs/agent/pi.txt >&2; exit "${status:-1}"; fi; }
+Command outputs captured
+Wrote Pi trajectory to runs/A/2026-12-12__14-12-51/copier-org__copier-2646__Qa3g3yz/agent/trajectory.json
+Collecting main service artifacts
+Skipping image OS validation for hb__d57f697c3429cbf93904b920530cb4df: docker inspect returned 1
+Running command: set -euo pipefail; curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.2/install.sh | env -u NODE_VERSION bash && export NVM_DIR="$HOME/.nvm" && \. "$NVM_DIR/nvm.sh" || true && command -v nvm &>/dev/null || { echo 'Error: NVM failed to load' >&2; exit 1; } && nvm install 22 && nvm alias default 22 && npm -v && npm install -g --ignore-scripts @earendil-works/pi-coding-agent@1.8.0 && pi --version
+Command outputs captured
+Running command: mkdir -p /tmp/routed-harness/router
+Command outputs captured
+Running command: mkdir -p "$HOME/.pi/agent" && printf "%s" '{"retry": {"enabled": true, "maxRetries": 6, "baseDelayMs": 10000, "provider": {"maxRetryDelayMs": 120000}}}' > "$HOME/.pi/agent/settings.json"
+Command outputs captured
+Running command: pi_instruction_c1c69e6dcfe74a6186853db1c1b2c127="$PI_INSTRUCTION_C1C69E6DCFE74A6186853DB1C1B2C127"; unset PI_INSTRUCTION_C1C69E6DCFE74A6186853DB1C1B2C127; . ~/.nvm/nvm.sh; mkdir -p /logs/agent/pi/sessions && { status=$(exec 3>&1; { printf "%s" "$pi_instruction_c1c69e6dcfe74a6186853db1c1b2c127" | pi --print --mode json --session-dir /logs/agent/pi/sessions --model google/gemini-3.1-flash-lite --extension /tmp/routed-harness/router/index.ts 3>&- 2>&1; echo "$?" >&3; } | node -e 'const fs = require("node:fs");
+const lines = require("node:readline").createInterface({
+    input: process.stdin, crlfDelay: Infinity,
+});
+lines.on("line", line => {
+    let type;
+    try { type = JSON.parse(line)?.type; } catch { /* plain-text diagnostic */ }
+    if (type !== "message_update" && type !== "tool_execution_update") {
+        fs.writeFileSync(1, line + "\n");
+    }
+});' 3>&- > /logs/agent/pi.txt) || status=$?; if [ "$status" != 0 ]; then tail -c 8192 /logs/agent/pi.txt >&2; exit "${status:-1}"; fi; }
+Command outputs captured
+Wrote Pi trajectory to runs/A/2026-12-12__14-12-51/olofk__fusesoc-776_interface__wWYdykm/agent/trajectory.json
+Collecting main service artifacts
+Skipping image OS validation for hb__1512c8c062012f25805d22a90ae87d49: docker inspect returned 1
+Running command: set -euo pipefail; curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.2/install.sh | env -u NODE_VERSION bash && export NVM_DIR="$HOME/.nvm" && \. "$NVM_DIR/nvm.sh" || true && command -v nvm &>/dev/null || { echo 'Error: NVM failed to load' >&2; exit 1; } && nvm install 22 && nvm alias default 22 && npm -v && npm install -g --ignore-scripts @earendil-works/pi-coding-agent@1.8.0 && pi --version
+Command outputs captured
+Running command: mkdir -p /tmp/routed-harness/router
+Command outputs captured
+Running command: mkdir -p "$HOME/.pi/agent" && printf "%s" '{"retry": {"enabled": true, "maxRetries": 6, "baseDelayMs": 10000, "provider": {"maxRetryDelayMs": 120000}}}' > "$HOME/.pi/agent/settings.json"
+Command outputs captured
+Running command: pi_instruction_5a5bf7318b014666862a945eff21b424="$PI_INSTRUCTION_5A5BF7318B014666862A945EFF21B424"; unset PI_INSTRUCTION_5A5BF7318B014666862A945EFF21B424; . ~/.nvm/nvm.sh; mkdir -p /logs/agent/pi/sessions && { status=$(exec 3>&1; { printf "%s" "$pi_instruction_5a5bf7318b014666862a945eff21b424" | pi --print --mode json --session-dir /logs/agent/pi/sessions --model google/gemini-3.1-flash-lite --extension /tmp/routed-harness/router/index.ts 3>&- 2>&1; echo "$?" >&3; } | node -e 'const fs = require("node:fs");
+const lines = require("node:readline").createInterface({
+    input: process.stdin, crlfDelay: Infinity,
+});
+lines.on("line", line => {
+    let type;
+    try { type = JSON.parse(line)?.type; } catch { /* plain-text diagnostic */ }
+    if (type !== "message_update" && type !== "tool_execution_update") {
+        fs.writeFileSync(1, line + "\n");
+    }
+});' 3>&- > /logs/agent/pi.txt) || status=$?; if [ "$status" != 0 ]; then tail -c 8192 /logs/agent/pi.txt >&2; exit "${status:-1}"; fi; }
+Command outputs captured
+Wrote Pi trajectory to runs/A/2026-12-12__14-12-51/pyinfra-dev__pyinfra-1679_interf__g82x4aN/agent/trajectory.json
+Collecting main service artifacts
+Skipping image OS validation for hb__2afc6f7942392f324530d47458610a33: docker inspect returned 1
+Running command: set -euo pipefail; curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.2/install.sh | env -u NODE_VERSION bash && export NVM_DIR="$HOME/.nvm" && \. "$NVM_DIR/nvm.sh" || true && command -v nvm &>/dev/null || { echo 'Error: NVM failed to load' >&2; exit 1; } && nvm install 22 && nvm alias default 22 && npm -v && npm install -g --ignore-scripts @earendil-works/pi-coding-agent@1.8.0 && pi --version
+Command outputs captured
+Running command: mkdir -p /tmp/routed-harness/router
+Command outputs captured
+Running command: mkdir -p "$HOME/.pi/agent" && printf "%s" '{"retry": {"enabled": true, "maxRetries": 6, "baseDelayMs": 10000, "provider": {"maxRetryDelayMs": 120000}}}' > "$HOME/.pi/agent/settings.json"
+Command outputs captured
+Running command: pi_instruction_931a38629a6a48f6a212c3208ff790e3="$PI_INSTRUCTION_931A38629A6A48F6A212C3208FF790E3"; unset PI_INSTRUCTION_931A38629A6A48F6A212C3208FF790E3; . ~/.nvm/nvm.sh; mkdir -p /logs/agent/pi/sessions && { status=$(exec 3>&1; { printf "%s" "$pi_instruction_931a38629a6a48f6a212c3208ff790e3" | pi --print --mode json --session-dir /logs/agent/pi/sessions --model google/gemini-3.1-flash-lite --extension /tmp/routed-harness/router/index.ts 3>&- 2>&1; echo "$?" >&3; } | node -e 'const fs = require("node:fs");
+const lines = require("node:readline").createInterface({
+    input: process.stdin, crlfDelay: Infinity,
+});
+lines.on("line", line => {
+    let type;
+    try { type = JSON.parse(line)?.type; } catch { /* plain-text diagnostic */ }
+    if (type !== "message_update" && type !== "tool_execution_update") {
+        fs.writeFileSync(1, line + "\n");
+    }
+});' 3>&- > /logs/agent/pi.txt) || status=$?; if [ "$status" != 0 ]; then tail -c 8192 /logs/agent/pi.txt >&2; exit "${status:-1}"; fi; }
+Command outputs captured
+Wrote Pi trajectory to runs/A/2026-12-12__14-12-51/sigma67__ytmusicapi-909_interfac__SvTEfqr/agent/trajectory.json
+Collecting main service artifacts
+Skipping image OS validation for hb__55fa1bb14bebe3a91cdcd46eae4152bd: docker inspect returned 1
+Running command: set -euo pipefail; curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.2/install.sh | env -u NODE_VERSION bash && export NVM_DIR="$HOME/.nvm" && \. "$NVM_DIR/nvm.sh" || true && command -v nvm &>/dev/null || { echo 'Error: NVM failed to load' >&2; exit 1; } && nvm install 22 && nvm alias default 22 && npm -v && npm install -g --ignore-scripts @earendil-works/pi-coding-agent@1.8.0 && pi --version
+Command outputs captured
+Running command: mkdir -p /tmp/routed-harness/router
+Command outputs captured
+Running command: mkdir -p "$HOME/.pi/agent" && printf "%s" '{"retry": {"enabled": true, "maxRetries": 6, "baseDelayMs": 10000, "provider": {"maxRetryDelayMs": 120000}}}' > "$HOME/.pi/agent/settings.json"
+Command outputs captured
+Running command: pi_instruction_ecf1b0c0656f4745b98e1dc58e1fa866="$PI_INSTRUCTION_ECF1B0C0656F4745B98E1DC58E1FA866"; unset PI_INSTRUCTION_ECF1B0C0656F4745B98E1DC58E1FA866; . ~/.nvm/nvm.sh; mkdir -p /logs/agent/pi/sessions && { status=$(exec 3>&1; { printf "%s" "$pi_instruction_ecf1b0c0656f4745b98e1dc58e1fa866" | pi --print --mode json --session-dir /logs/agent/pi/sessions --model google/gemini-3.1-flash-lite --extension /tmp/routed-harness/router/index.ts 3>&- 2>&1; echo "$?" >&3; } | node -e 'const fs = require("node:fs");
+const lines = require("node:readline").createInterface({
+    input: process.stdin, crlfDelay: Infinity,
+});
+lines.on("line", line => {
+    let type;
+    try { type = JSON.parse(line)?.type; } catch { /* plain-text diagnostic */ }
+    if (type !== "message_update" && type !== "tool_execution_update") {
+        fs.writeFileSync(1, line + "\n");
+    }
+});' 3>&- > /logs/agent/pi.txt) || status=$?; if [ "$status" != 0 ]; then tail -c 8192 /logs/agent/pi.txt >&2; exit "${status:-1}"; fi; }
+Command outputs captured
+Wrote Pi trajectory to runs/A/2026-12-12__14-12-51/nesquena__hermes-webui-330_inter__hZDjJkT/agent/trajectory.json
+Collecting main service artifacts

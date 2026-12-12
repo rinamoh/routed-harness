@@ -16,3 +16,6 @@ lines.on("line", line => {
         fs.writeFileSync(1, line + "\n");
     }
 });' 3>&- > /logs/agent/pi.txt) || status=$?; if [ "$status" != 0 ]; then tail -c 8192 /logs/agent/pi.txt >&2; exit "${status:-1}"; fi; }
+Command outputs captured
+Wrote Pi trajectory to runs/A/2026-12-12__14-12-51/copier-org__copier-2646__Qa3g3yz/agent/trajectory.json
+Collecting main service artifacts

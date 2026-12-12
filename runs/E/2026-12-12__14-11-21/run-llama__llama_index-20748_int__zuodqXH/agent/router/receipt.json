@@ -1,0 +1,27 @@
+{
+  "config": "E",
+  "engine": "score",
+  "policy_version": "1.0.0",
+  "calls": 44,
+  "model_mix": {
+    "low": 44,
+    "high": 0
+  },
+  "switches": 0,
+  "thought_signature_bypass_calls": 0,
+  "floor_triggered": null,
+  "routing_off": false,
+  "tokens": {
+    "input": 98250,
+    "cacheRead": 912384,
+    "cacheWrite": 0,
+    "output": 17724
+  },
+  "cache_hit_rate": 0.9027837971016214,
+  "actual_spend_usd": 0,
+  "reference_cost_usd_at_published_prices": 0.027392730000000007,
+  "estimate_if_pinned_to_high_usd": 0.0739581,
+  "estimate_on_reference_model_usd": 1.3905420000000002,
+  "reference_model": "Claude Opus 5",
+  "label": "Costs other than actual_spend are estimates: reported tokens x published prices (dates in policy.json)."
+}
