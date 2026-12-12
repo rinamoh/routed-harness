@@ -2,33 +2,46 @@
     "schema_version": 1,
     "id": "eed6c9fe-1896-4ef5-ac8d-d25c8bce5387",
     "started_at": "2026-12-12T17:32:12.673218",
-    "updated_at": "2026-12-12T14:50:22.664444Z",
-    "finished_at": null,
+    "updated_at": "2026-12-12T18:59:03.373188",
+    "finished_at": "2026-12-12T18:59:03.373188",
     "n_total_trials": 5,
     "stats": {
-        "n_completed_trials": 1,
-        "n_errored_trials": 1,
-        "n_running_trials": 1,
-        "n_pending_trials": 3,
+        "n_completed_trials": 5,
+        "n_errored_trials": 3,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
         "n_cancelled_trials": 0,
         "n_retries": 0,
         "evals": {
             "mini-swe-agent__gemini-3.1-flash-lite__swe-rebench/swe-rebench-leaderboard": {
-                "n_trials": 0,
-                "n_errors": 1,
-                "metrics": [],
+                "n_trials": 2,
+                "n_errors": 3,
+                "metrics": [
+                    {
+                        "mean": 1.0
+                    }
+                ],
                 "pass_at_k": {},
-                "reward_stats": {},
+                "reward_stats": {
+                    "reward": {
+                        "1.0": [
+                            "jmcgeheeiv__pyfakefs-1286__LfpUWmo",
+                            "delgan__loguru-1425__zPrpWqq"
+                        ]
+                    }
+                },
                 "exception_stats": {
                     "AgentSetupTimeoutError": [
-                        "modelcontextprotocol__python-sdk__yrWHUDp"
+                        "modelcontextprotocol__python-sdk__yrWHUDp",
+                        "narwhals-dev__narwhals-3478__hMbbAmR",
+                        "run-llama__llama_index-20748_int__btq2mC5"
                     ]
                 }
             }
         },
-        "n_input_tokens": null,
-        "n_cache_tokens": null,
-        "n_output_tokens": null,
-        "cost_usd": null
+        "n_input_tokens": 494830,
+        "n_cache_tokens": 302881,
+        "n_output_tokens": 8466,
+        "cost_usd": 0.06825827500000001
     }
 }

@@ -11,7 +11,7 @@
 | D-inject | other | 5 | 3 | 0.60 | 0 | 0.1190 | 0.0397 | 2.48 | 0.50 | 1.9 | 16.5 | 5 | 4 |
 | D-inject | tuning | 5 | 1 | 0.20 | 0 | 0.1118 | 0.1118 | 2.90 | 0.64 | 2.1 | 12.8 | 9 | 5 |
 | E | tuning | 8 | 3 | 0.38 | 0 | 0.4244 | 0.1415 | 13.38 | 0.89 | 2.8 | 17.7 | 13 | 0 |
-| F | tuning | 3 | 0 | 0.00 | 5 | 0.1645 | n/a | 3.20 | 0.77 | n/a | n/a | 0 | 0 |
+| F | tuning | 5 | 2 | 0.40 | 3 | 0.2327 | 0.1164 | 4.52 | 0.73 | n/a | n/a | 0 | 0 |
 
 | Set | Config vs A | Tasks in common | Mean diff | 95% CI (bootstrap) | Discordant | Smallest detectable drop (conservative) |
 |---|---|---|---|---|---|---|
@@ -20,7 +20,7 @@
 | tuning | D | 8 | 0.00 | [+0.00, +0.00] | 0 | 0.70 |
 | tuning | D-inject | 5 | -0.20 | [-0.60, +0.00] | 1 | 0.89 |
 | tuning | E | 8 | 0.00 | [+0.00, +0.00] | 0 | 0.70 |
-| tuning | F | 3 | 0.00 | [+0.00, +0.00] | 0 | 1.00 |
+| tuning | F | 5 | 0.00 | [+0.00, +0.00] | 0 | 0.89 |
 | heldout | B | 5 | 0.00 | [+0.00, +0.00] | 0 | 0.89 |
 | heldout | D | 5 | 0.20 | [+0.00, +0.60] | 1 | 0.89 |
 
@@ -120,9 +120,14 @@
 | E | tuning | strands-agents__sdk-python-1719 | 2026-12-12__10-19-21/strands-agents__sdk-python-1719__HcV8gZA (counted) | 0.0 |  | 62 | {'nvidia': 56, 'google': 6} | 0.1297 | 4 |
 | F | tuning | con__nwb2bids-347_interface | 2026-12-12__15-15-42/con__nwb2bids-347_interface__m3WEGmk (counted) | 0.0 |  | 0 | {'google (Harbor token counts)': None} | 0.0509 | 0 |
 | F | tuning | delgan__loguru-1425 | 2026-12-12__15-15-42/delgan__loguru-1425__5YNTK8g | None | AgentSetupTimeoutError | 0 | {} | 0.0000 | 0 |
+| F | tuning | delgan__loguru-1425 | 2026-12-12__17-32-05/delgan__loguru-1425__zPrpWqq (counted) | 1.0 |  | 0 | {'google (Harbor token counts)': None} | 0.0277 | 0 |
 | F | tuning | jmcgeheeiv__pyfakefs-1286 | 2026-12-12__15-15-42/jmcgeheeiv__pyfakefs-1286__uWUGBJ5 | None | AgentSetupTimeoutError | 0 | {} | 0.0000 | 0 |
+| F | tuning | jmcgeheeiv__pyfakefs-1286 | 2026-12-12__17-32-05/jmcgeheeiv__pyfakefs-1286__LfpUWmo (counted) | 1.0 |  | 0 | {'google (Harbor token counts)': None} | 0.0405 | 0 |
 | F | tuning | modelcontextprotocol__python-sdk-1864 | 2026-12-12__15-15-42/modelcontextprotocol__python-sdk__kSmF7oh | None | NonZeroAgentExitCodeError | 0 | {} | 0.0000 | 0 |
+| F | tuning | modelcontextprotocol__python-sdk-1864 | 2026-12-12__17-32-05/modelcontextprotocol__python-sdk__yrWHUDp | None | AgentSetupTimeoutError | 0 | {} | 0.0000 | 0 |
 | F | tuning | narwhals-dev__narwhals-3478 | 2026-12-12__15-15-42/narwhals-dev__narwhals-3478__j8Fypkm | None | AgentSetupTimeoutError | 0 | {} | 0.0000 | 0 |
+| F | tuning | narwhals-dev__narwhals-3478 | 2026-12-12__17-32-05/narwhals-dev__narwhals-3478__hMbbAmR | None | AgentSetupTimeoutError | 0 | {} | 0.0000 | 0 |
 | F | tuning | opsmill__infrahub-8407 | 2026-12-12__15-15-42/opsmill__infrahub-8407__5M95V7C (counted) | 0.0 |  | 0 | {'google (Harbor token counts)': None} | 0.0303 | 0 |
 | F | tuning | run-llama__llama_index-20748_interface | 2026-12-12__15-15-42/run-llama__llama_index-20748_int__sK676nQ | None | AgentSetupTimeoutError | 0 | {} | 0.0000 | 0 |
+| F | tuning | run-llama__llama_index-20748_interface | 2026-12-12__17-32-05/run-llama__llama_index-20748_int__btq2mC5 | None | AgentSetupTimeoutError | 0 | {} | 0.0000 | 0 |
 | F | tuning | strands-agents__sdk-python-1719 | 2026-12-12__15-15-42/strands-agents__sdk-python-1719__itrpdog (counted) | 0.0 |  | 0 | {'google (Harbor token counts)': None} | 0.0834 | 0 |

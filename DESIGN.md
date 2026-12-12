@@ -15,7 +15,7 @@ flowchart LR
   RT --> RC[(receipt.json)]
 ```
 - **Adapter** (`harness/routed_pi.py`): Harbor's Pi adapter has no option for extra extensions, so a 40-line subclass uploads `router/` into the container, adds `--extension` flags, sets Pi's retry backoff (6 tries from 10 s; Pi's default 2/4/8 s is too short for free-tier limits) and retries the Pi install inside the container. It imports Harbor's class; no Pi or Harbor source is copied.
-- **Part 1, every configuration** (`index.ts`): before each call, waits if the last 60 s would exceed the free-tier limit (Gemini counts cached tokens toward its 250K tokens/minute, found 11 Dec), logs request and reported usage, stops a task at 150 calls. Identical for A, B, D, E (tag `baseline-harness-v0.1.1`).
+- **Part 1, every configuration** (`index.ts`): before each call, waits if the last 60 s would exceed the free-tier limit (Gemini counts cached tokens toward its 250K tokens/minute, found 11 Dec), logs request and reported usage, stops a task at 150 calls. Identical for A, B, D, E (unchanged since the commit "Adapter + extension v0.1.1").
 - **Part 2, D and E** (`route.ts`, `engines.ts`, `decide.ts`, `policy.ts`): routing.
 
 ## 2. Engines and their shared interface

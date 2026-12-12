@@ -1,0 +1,7 @@
+JOB runs/F/2026-12-12__17-32-05  trials=5
+task | reward | exception | calls | errors | input(all) cached output | cost_usd(ref) | nvm | last error
+delgan__loguru-1425 | 1.0 | None | 0 | 0 | 170784 91548 3760 | 0.027737699999999997 | ? | 
+jmcgeheeiv__pyfakefs-1286 | 1.0 | None | 0 | 0 | 324046 211333 4706 | 0.04052057500000001 | ? | 
+modelcontextprotocol__python-sdk | None | AgentSetupTimeoutError | 0 | 0 | None None None | None | ? | 
+narwhals-dev__narwhals-3478 | None | AgentSetupTimeoutError | 0 | 0 | None None None | None | ? | 
+run-llama__llama_index-20748_int | None | AgentSetupTimeoutError | 0 | 0 | None None None | None | ? | 

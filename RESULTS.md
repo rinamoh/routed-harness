@@ -13,7 +13,9 @@ Every number below is produced by `python3 scripts/analyze.py --tag-time "$(git 
 | B: Pi, always Nemotron 3.5 Lightning | 3 / 8 | $0.3153 | $0.1051 | $12.21 | 0.94 | 3.5 / 21.5 | 0 | 2 |
 | **D: routed, rules engine (best)** | 3 / 8 | **$0.3069** | **$0.1023** | $7.54 | 0.68 | 2.1 / 11.3 | 20 | 0 |
 | E: routed, score engine | 3 / 8 | $0.4244 | $0.1415 | $13.38 | 0.89 | 2.8 / 17.7 | 13 | 0 |
-| F: A's model in mini-swe-agent | [FILL after F re-run] | | | | | | – | – |
+| F: A's model in mini-swe-agent | 2 / 5 counted (3 never installed, twice) | $0.2327 (5 tasks) | $0.1164 | $4.52 | 0.73 | n/a (no per-call log) | – | – |
+
+**F** (option "when to leave Pi"): on the 5 tasks where mini-swe-agent installed, it passed loguru-1425 and pyfakefs-1286, exactly A's outcome on those 5, for $0.2327 against A's $0.3130 on the same 5 tasks (−26%, Harbor token counts; F has no per-call log, so no latency or estimate check). The other 3 tasks failed to install mini-swe-agent within the (tripled) setup time on two attempts and are reported as infrastructure (`runs/F/2026-12-12__15-15-42`, `runs/F/2026-12-12__17-32-05`).
 
 All of A, B, D and E solved the **same three tasks** (loguru-1425, pyfakefs-1286, python-sdk-1864). Latency excludes the router's own pacing waits but includes provider retry waits after 429s (565 rate-limit errors over all runs, almost all on NVIDIA NIM), which is why B and E have long p90s.
 

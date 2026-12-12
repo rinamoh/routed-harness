@@ -20,6 +20,8 @@ Every assumption, limit and deviation I know of, disclosed before grading.
 ## Harness deviations (same for A, B, D, E)
 - Custom Harbor adapter (subclass) instead of the stock Pi adapter: uploads the plugin, longer Pi retry backoff, Pi install retried in-container.
 - 150-call ceiling per task (added after B's strands-agents run used 506 calls). B's first tuning runs (`runs/B/2026-12-11__14-57-02`, stock adapter, no ceiling) are reported as **B0**, not B.
+- The planned tag `baseline-harness-v0.1.1` was never created (the tag command did not run); the harness version used by the baseline runs is identified by its commit message "Adapter + extension v0.1.1".
+- F (mini-swe-agent) failed to install within the tripled setup time on 3 of 8 tuning tasks, on both attempts; F is compared with A on the remaining 5 only.
 - From 12 Dec: Harbor `--agent-setup-timeout-multiplier 3 --environment-build-timeout-multiplier 3` (setup and image builds only; agent time unchanged). Runs before that include setup timeouts, counted as infrastructure.
 - `run_config.sh` was replaced while D's tuning job was running; the job finished, its leak check and summary were run by hand. Harbor arguments for D were identical in both script versions.
 
@@ -32,7 +34,7 @@ Every assumption, limit and deviation I know of, disclosed before grading.
 - The "cache assumed cold but provider reported cache" test covers switch points only (49 in D and E); stay estimates are not separately checked in that direction.
 
 ## Held-out timing
-- D's (best) held-out runs all started after `frozen-v1`. A's held-out runs (`runs/A/2026-12-12__14-12-51`, 11:12–11:47 UTC) and B's (`runs/B/2026-12-11__23-34-11` for hermes-webui and ytmusicapi, `runs/B/2026-12-12__16-23-14` for the other three) started after the held-out list was posted (11 Dec) but before the tag. They load no routing code; `router/index.ts` and `harness/routed_pi.py` are identical at their start and at `frozen-v1` ([FILL: output of the git diff check]).
+- D's (best) held-out runs all started after `frozen-v1`. A's held-out runs (`runs/A/2026-12-12__14-12-51`, 11:12–11:47 UTC) and B's counted runs for hermes-webui and ytmusicapi (`runs/B/2026-12-11__23-34-11`, overnight) started after the held-out list was posted (11 Dec) but before the tag; B's other three (`runs/B/2026-12-12__16-23-14`) started after it. They load no routing code. Between the commit "Adapter + extension v0.1.1" and `frozen-v1`, `router/index.ts` is unchanged and `harness/routed_pi.py` changed in 10 lines (7 added, 3 removed: the docstring and `build_cli_flags`, which adds `route.ts` only when `ROUTER_CONFIG` is D or E), so A's and B's start command is the same in both versions (`git diff --stat`, 12 Dec).
 - For hermes-webui and ytmusicapi, B's counted held-out runs are the overnight ones (paced at 30 requests/min, before the change to 15); the 12 Dec re-runs of those two tasks also failed, so B's count is the same either way.
 
 ## Not built or not measured

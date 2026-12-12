@@ -17,6 +17,6 @@ Each claim, how confident I am, and where the evidence is. "Tables" = `results/t
 | 11 | Gemini's free tier counts cached tokens toward its 250K input-tokens/minute limit | Medium (inferred from one run's numbers, not documented) | `runs/2026-12-11__11-53-42`: 429 `GenerateContentInputTokensPerModelPerMinute` while uncached input over the whole run was 136,657 |
 | 12 | Switching from an NVIDIA model to Gemini 3.x breaks the request (HTTP 400) unless earlier function calls get a thought signature; Google's documented bypass fixes it | High | `runs/D/2026-12-12__08-03-50` call 9; `runs/D/2026-12-12__08-14-09` (29 calls with the bypass, task passed) |
 | 13 | Without a call ceiling, one free-tier run can consume tens of millions of tokens | High | `runs/B/2026-12-11__14-57-02`, strands-agents: 506 calls, 42.9M input tokens |
-| 14 | Configuration F (mini-swe-agent) gives no conclusion about leaving Pi | High | [FILL after F re-run: runs/F/…] |
+| 14 | Moving A's model from Pi to mini-swe-agent gave the same outcomes at 26% lower reference cost on the 5 tasks where mini-swe-agent installed; this does **not** show that leaving Pi is better (5 tasks, 3 more never ran) | Low | RESULTS.md §1; `runs/F/2026-12-12__15-15-42`, `runs/F/2026-12-12__17-32-05`; A's runs on the same 5 tasks |
 
 **Weakest claim:** 5 (the 25% saving). It rests on 8 tasks, one run each, and the held-out set reverses the sign on total cost.
