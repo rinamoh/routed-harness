@@ -45,3 +45,5 @@ node --experimental-strip-types --test router/test/router.test.mts   # 12 unit c
 - Thought-signature handling follows Google's documented `skip_thought_signature_validator` value.
 - Free-tier routing guardrails (start low, escalate on need or failure, log every switch, keys out of the repo) follow the tutors' guide "Free API keys for your assignment".
 - **Own code:** everything in `router/`, `harness/`, `scripts/`, `templates/`.
+
+> **Where the policy lives:** the policy in force is `router/policy.json` (version 1.0.0, frozen in `frozen-v1`). The `policy/` folder is the placeholder from the repository skeleton (10 Dec) and is not read by the plugin.

@@ -33,3 +33,5 @@ Two engines give advice; neither can override the rules above. **Rules** (config
 
 ## Turning it off
 In a Pi session: `/route off` pins the strong model for the rest of the session. For a whole run: run configuration A (`scripts/run_config.sh A …`), which loads no routing.
+
+> **Where the policy lives:** the policy in force is `router/policy.json` (version 1.0.0, frozen in `frozen-v1`). The `policy/` folder is the placeholder from the repository skeleton (10 Dec) and is not read by the plugin.
