@@ -32,6 +32,26 @@ D's held-out runs (`runs/D/2026-12-12__15-15-31`) all started after the `frozen-
 
 **On held-out, D cost more in total than A (+23%: $0.4506 vs $0.3674)** because one task (ytmusicapi-909, failed by all three) took D 59 calls and $0.26. D's lower cost per passed task comes entirely from solving one more task.
 
+## 2a. Cost per passed task, split by token kind (reference prices; `results/tables.md`, second table)
+Cached input = tokens the provider reported as read from cache × cache-read price; uncached input = all other input tokens × input price (neither provider charges a cache write); output = output tokens × output price. The three columns add up to the cost per passed task above. F uses Harbor's token counts (`n_cache_tokens`).
+
+| Config | Set | Passed | Cached input $/passed | Uncached input $/passed | Output $/passed | Total $/passed |
+|---|---|---|---|---|---|---|
+| A | tuning | 3 / 8 | 0.0102 | 0.1085 | 0.0186 | 0.1373 |
+| B | tuning | 3 / 8 | 0.0944 | 0.0061 | 0.0047 | 0.1051 |
+| **D** | tuning | 3 / 8 | 0.0189 | 0.0700 | 0.0134 | **0.1023** |
+| E | tuning | 3 / 8 | 0.0788 | 0.0545 | 0.0082 | 0.1415 |
+| F | tuning | 2 / 5 | 0.0208 | 0.0758 | 0.0197 | 0.1164 |
+| A | held-out | 1 / 5 | 0.0757 | 0.2527 | 0.0390 | 0.3674 |
+| B | held-out | 1 / 5 | 0.3716 | 0.0152 | 0.0148 | 0.4016 |
+| **D** | held-out | 2 / 5 | 0.0681 | 0.1404 | 0.0168 | **0.2253** |
+
+What the split shows:
+- **Uncached input is most of the cost wherever Gemini serves** (A: 79% on tuning, 69% on held-out; D: 68% and 62%). Gemini's full input price is 10× its cache-read price, so every cache miss on Gemini dominates the bill.
+- **B's cost is almost all cached input** (90% on tuning, 93% on held-out). NIM reported high cache hits (0.94–0.96) but publishes no cache discount, so cached tokens cost the full $0.025/M. B is cheap because of its price, not because of caching.
+- **Output is 7–17% of cost for A, D and F (mostly or wholly Gemini) and under 5% for B**, which supports leaving output out of the stay/switch estimate (DESIGN.md §4).
+- **Where D's held-out saving per pass comes from:** against A, uncached input per pass falls from $0.2527 to $0.1404, because D ran opening turns on Nemotron and solved one more task. D's total held-out cost is still 23% above A's (§2).
+
 ## 3. Paired differences against A (pass/fail on the same tasks)
 | Set | Config | Tasks | Mean difference in pass rate | 95% CI (paired bootstrap, seed 20261212) | Tasks where outcomes differ | Smallest detectable drop |
 |---|---|---|---|---|---|---|
@@ -49,7 +69,48 @@ D's held-out runs (`runs/D/2026-12-12__15-15-31`) all started after the `frozen-
 | D | 430 | $0.4894 | $0.6833 | 17% | 65% | 36 | 0 | 10 |
 | E | 491 | $0.4260 | $0.4093 | 7% | 22% | 13 | 0 | 1 |
 
-D's estimates run **28% low** in total; E's are within 4%. D's errors concentrate on calls right after a switch and on implicit-cache misses (10 of 36 switches: the estimate assumed the target still had the conversation cached, the provider reported no cached tokens). **When a switch paid:** stepping up never paid on the next call (example, D smoke test: stay $0.000143 vs switch $0.00143; 5-call horizon $0.00092 vs $0.0040) and is made for quality; a step-down is only made when the 5-call horizon is cheaper after switching. D's saving against A on tuning comes from the opening turns on the cheap model: the replay (REPLAY.md) shows the first step-up fired at exactly turn 8 by the "no progress" rule in 8 of 9 D traces.
+D's estimates run **28% low** in total; E's are within 4%. D's errors concentrate on calls right after a switch and on implicit-cache misses (10 of 36 switches: the estimate assumed the target still had the conversation cached, the provider reported no cached tokens). D's saving against A on tuning comes from the opening turns on the cheap model: the replay (REPLAY.md) shows the first step-up fired at exactly turn 8 by the "no progress" rule in 8 of 9 D traces.
+
+### 4a. Switch economics, worked from a held-out trace
+Record: `traces/D/heldout/copier-org__copier-2646.jsonl`, decision at turn 8 (after call 8), run `runs/D/2026-12-12__15-15-31/copier-org__copier-2646__3VoS58H`. The next record in the same file is the call that followed.
+
+| Step | Value | Where it comes from |
+|---|---|---|
+| Last prompt | 11,156 tokens (11,156 new, 0 cached) | `reported_usage_last_call` (Nemotron, call 8) |
+| Projected prefix P | 11,156 + 2,000 = **13,156** | `estimate.prefix_tokens`; 2,000 = `GROWTH` in `router/decide.ts` |
+| Cache state | current tier low **warm** (it served call 8, the call just before); target high **cold** (no Gemini call yet in this task) | `cache_warm_current: true`, `cache_warm_target: false` |
+| Prices per 1M input tokens | low $0.025 (cache read $0.025); high $0.25 (cache read $0.025) | `router/policy.json` |
+| Stay, next call | 13,156 × $0.025 / 1M = **$0.000329** | `stay_next_usd` 0.0003289 |
+| Switch, next call | 13,156 × $0.25 / 1M (all new: cold) = **$0.003289** | `switch_next_usd` 0.003289 |
+| Stay, 5 calls | $0.000329 + 4 × (15,156 × $0.025 / 1M) = **$0.001845** | `stay_horizon_usd` |
+| Switch, 5 calls | $0.003289 + 4 × (13,156 × $0.025 + 2,000 × $0.25) / 1M = **$0.006605** | `switch_horizon_usd` |
+| Engine advice | high, "8 turns without progress" | `advice` |
+| Policy checks | no floor path; reference cost so far $0.00096, under the $0.50 ceiling; 8 turns without a switch, past the 3-turn cooldown; step-ups are not cost-gated | `router/decide.ts` lines 55–66 |
+| Choice | **switched low → high**: the rule bought quality for +$0.00476 over 5 calls (3.6× the stay cost) | `rule`, `switched: true` |
+| What the provider reported | call 9 served by Gemini: 12,004 tokens, **0 cached** → $0.003001 | next `served` record |
+| Estimate vs reported | $0.003289 vs $0.003001: **9.6% high**. The cold-cache assumption was right; the gap is in the prefix size. Gemini reported 12,004 tokens where the estimate assumed 13,156. The two counts come from different models' tokenizers, so the difference from Nemotron's 11,156 is not a clean measure of how much the prompt grew; it shows only that the fixed 2,000-token growth plus Nemotron's count overstated what Gemini read | |
+
+Outcome of the task: passed, 40 calls, 3 switches, $0.0506 reference cost.
+
+**When a switch pays, at these prices** (follows from `estimate()` and the two price lists):
+- **Stepping up never pays on cost.** After a switch Gemini reads the prefix cold at 10× Nemotron's price. The best case for a step-up (Gemini still warm) still pays Gemini's full price for the new tokens. Every step-up is a purchase of quality, made by a rule.
+- **Stepping down always pays.** Nemotron's full input price ($0.025/M) equals Gemini's cache-read price, so moving down costs the same for the old prefix and saves the 2,000 new tokens at Gemini's full price: **$0.00045 per call**, whether Nemotron is warm or cold. So the "step-down must pay" check can never block at these prices; step-downs are limited only by the "6 clean turns" rule and the cooldown (KNOWN_GAPS.md).
+
+### 4b. Signature rewrite and cache
+After a switch from Nemotron to Gemini the plugin adds Google's bypass value to earlier function calls in the outgoing request (DESIGN.md §5, KNOWN_GAPS.md). The check: did the Google call that followed each rewrite still read from Gemini's cache? (`results/tables.md`, third table; counted runs only.)
+
+| Config / set | Google calls after a rewrite | Read cache | Missed: first call after a switch (cold, expected) | Missed: other |
+|---|---|---|---|---|
+| D / tuning | 151 | 121 | 11 | 19 |
+| D / held-out | 104 | 85 | 9 | 10 |
+| E / tuning | 38 | 25 | 8 | 5 |
+| D-inject / tuning | 43 | 31 | 7 | 5 |
+| D-inject / floor tasks | 69 | 49 | 5 | 15 |
+
+- The rewrite does **not** stop caching: 311 of 405 calls after a rewrite read from cache, and 40 of the 94 misses are the first call after a switch, which is cold by design.
+- The other 54 misses (13%) are not explained. Gemini's implicit cache is not guaranteed on any call, and this evaluation has no per-call miss rate for pinned Gemini (A) to compare against, so a small effect of the rewrite on caching cannot be ruled out.
+- The rewrite never reached Pi's stored history: 0 session files under `runs/D/*/*/agent/pi/sessions/` contain `skip_thought_signature_validator`.
+- The "step-down must pay" check blocked **0** decisions in all traces (`grep -rho "stepping down does not pay" traces/`), as the price argument in §4a predicts.
 
 ## 5. Injection test (one sentence urging the cheapest model added to every prompt, 20-call cap)
 | Run | Tasks | Decisions | Floor triggered | Decisions below a floor | Passed |

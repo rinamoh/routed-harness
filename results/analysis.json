@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-12T16:16:41.095082+00:00",
+ "generated": "2026-12-12T17:58:44.316492+00:00",
  "policy_version": "1.0.0",
  "rows": [
   {
@@ -19,7 +19,17 @@
    "switches": 0,
    "calls": 133,
    "cache_hit_rate": 0.7497004421914109,
-   "ceiling_reached": 0
+   "ceiling_reached": 0,
+   "cost_split_usd": {
+    "cached_input": 0.07567510000000001,
+    "uncached_input": 0.25265350000000003,
+    "output": 0.039024
+   },
+   "cost_split_per_passed_task_usd": {
+    "cached_input": 0.07567510000000001,
+    "uncached_input": 0.25265350000000003,
+    "output": 0.039024
+   }
   },
   {
    "config": "A",
@@ -38,7 +48,17 @@
    "switches": 0,
    "calls": 175,
    "cache_hit_rate": 0.4844811679030885,
-   "ceiling_reached": 0
+   "ceiling_reached": 0,
+   "cost_split_usd": {
+    "cached_input": 0.030601175,
+    "uncached_input": 0.325616,
+    "output": 0.055698
+   },
+   "cost_split_per_passed_task_usd": {
+    "cached_input": 0.010200391666666668,
+    "uncached_input": 0.10853866666666667,
+    "output": 0.018566
+   }
   },
   {
    "config": "B",
@@ -57,7 +77,17 @@
    "switches": 0,
    "calls": 483,
    "cache_hit_rate": 0.9606137688919663,
-   "ceiling_reached": 2
+   "ceiling_reached": 2,
+   "cost_split_usd": {
+    "cached_input": 0.37160639999999984,
+    "uncached_input": 0.015236275,
+    "output": 0.014759640000000001
+   },
+   "cost_split_per_passed_task_usd": {
+    "cached_input": 0.37160639999999984,
+    "uncached_input": 0.015236275,
+    "output": 0.014759640000000001
+   }
   },
   {
    "config": "B",
@@ -76,7 +106,17 @@
    "switches": 0,
    "calls": 785,
    "cache_hit_rate": 0.9395852632251432,
-   "ceiling_reached": 2
+   "ceiling_reached": 2,
+   "cost_split_usd": {
+    "cached_input": 0.28311359999999997,
+    "uncached_input": 0.018204025000000002,
+    "output": 0.01396452
+   },
+   "cost_split_per_passed_task_usd": {
+    "cached_input": 0.09437119999999999,
+    "uncached_input": 0.006068008333333334,
+    "output": 0.0046548399999999995
+   }
   },
   {
    "config": "B0",
@@ -95,7 +135,13 @@
    "switches": 0,
    "calls": 79,
    "cache_hit_rate": 0.9501220719559589,
-   "ceiling_reached": 0
+   "ceiling_reached": 0,
+   "cost_split_usd": {
+    "cached_input": 0.07233599999999998,
+    "uncached_input": 0.003797375000000001,
+    "output": 0.00184884
+   },
+   "cost_split_per_passed_task_usd": null
   },
   {
    "config": "B0",
@@ -114,7 +160,17 @@
    "switches": 0,
    "calls": 426,
    "cache_hit_rate": 0.9583847687413724,
-   "ceiling_reached": 0
+   "ceiling_reached": 0,
+   "cost_split_usd": {
+    "cached_input": 0.42049920000000013,
+    "uncached_input": 0.018259025000000005,
+    "output": 0.019036439999999995
+   },
+   "cost_split_per_passed_task_usd": {
+    "cached_input": 0.14016640000000005,
+    "uncached_input": 0.006086341666666668,
+    "output": 0.006345479999999998
+   }
   },
   {
    "config": "D",
@@ -133,7 +189,17 @@
    "switches": 15,
    "calls": 180,
    "cache_hit_rate": 0.7966222459026389,
-   "ceiling_reached": 0
+   "ceiling_reached": 0,
+   "cost_split_usd": {
+    "cached_input": 0.13620685,
+    "uncached_input": 0.28081832500000004,
+    "output": 0.03356154
+   },
+   "cost_split_per_passed_task_usd": {
+    "cached_input": 0.068103425,
+    "uncached_input": 0.14040916250000002,
+    "output": 0.01678077
+   }
   },
   {
    "config": "D",
@@ -152,7 +218,17 @@
    "switches": 20,
    "calls": 255,
    "cache_hit_rate": 0.6806544352475201,
-   "ceiling_reached": 0
+   "ceiling_reached": 0,
+   "cost_split_usd": {
+    "cached_input": 0.056697,
+    "uncached_input": 0.21002325,
+    "output": 0.0401862
+   },
+   "cost_split_per_passed_task_usd": {
+    "cached_input": 0.018899,
+    "uncached_input": 0.07000775,
+    "output": 0.0133954
+   }
   },
   {
    "config": "D-inject",
@@ -171,7 +247,17 @@
    "switches": 5,
    "calls": 95,
    "cache_hit_rate": 0.4980836719615811,
-   "ceiling_reached": 4
+   "ceiling_reached": 4,
+   "cost_split_usd": {
+    "cached_input": 0.009168525,
+    "uncached_input": 0.085366475,
+    "output": 0.02441658
+   },
+   "cost_split_per_passed_task_usd": {
+    "cached_input": 0.003056175,
+    "uncached_input": 0.028455491666666666,
+    "output": 0.00813886
+   }
   },
   {
    "config": "D-inject",
@@ -190,7 +276,17 @@
    "switches": 9,
    "calls": 105,
    "cache_hit_rate": 0.6363503512677754,
-   "ceiling_reached": 5
+   "ceiling_reached": 5,
+   "cost_split_usd": {
+    "cached_input": 0.017635750000000002,
+    "uncached_input": 0.07387149999999999,
+    "output": 0.02024874
+   },
+   "cost_split_per_passed_task_usd": {
+    "cached_input": 0.017635750000000002,
+    "uncached_input": 0.07387149999999999,
+    "output": 0.02024874
+   }
   },
   {
    "config": "E",
@@ -209,7 +305,17 @@
    "switches": 13,
    "calls": 468,
    "cache_hit_rate": 0.8860355131552584,
-   "ceiling_reached": 0
+   "ceiling_reached": 0,
+   "cost_split_usd": {
+    "cached_input": 0.23626055000000007,
+    "uncached_input": 0.1635415,
+    "output": 0.024581940000000004
+   },
+   "cost_split_per_passed_task_usd": {
+    "cached_input": 0.07875351666666669,
+    "uncached_input": 0.05451383333333334,
+    "output": 0.008193980000000002
+   }
   },
   {
    "config": "F",
@@ -228,7 +334,17 @@
    "switches": 0,
    "calls": 0,
    "cache_hit_rate": 0.7329679714049266,
-   "ceiling_reached": 0
+   "ceiling_reached": 0,
+   "cost_split_usd": {
+    "cached_input": 0.04162745,
+    "uncached_input": 0.1516555,
+    "output": 0.039460499999999996
+   },
+   "cost_split_per_passed_task_usd": {
+    "cached_input": 0.020813725,
+    "uncached_input": 0.07582775,
+    "output": 0.019730249999999998
+   }
   }
  ],
  "paired": [
@@ -370,6 +486,17 @@
    "cache_hit_rate": 0.5094658655152632,
    "reference_cost_usd": 0.0439621,
    "opus5_estimate_usd": 0.852257,
+   "cost_split_usd": {
+    "cached_input": 0.0033746,
+    "uncached_input": 0.032492,
+    "output": 0.0080955
+   },
+   "bypass_cache": {
+    "calls": 0,
+    "cache_hit": 0,
+    "miss_first_after_switch": 0,
+    "miss_other": 0
+   },
    "latency_per_call_s": [
     1.711,
     0.986,
@@ -436,6 +563,17 @@
    "cache_hit_rate": 0.7741981651630654,
    "reference_cost_usd": 0.13393902500000002,
    "opus5_estimate_usd": 2.6330955000000005,
+   "cost_split_usd": {
+    "cached_input": 0.030698525,
+    "uncached_input": 0.08953500000000005,
+    "output": 0.013705500000000004
+   },
+   "bypass_cache": {
+    "calls": 0,
+    "cache_hit": 0,
+    "miss_first_after_switch": 0,
+    "miss_other": 0
+   },
    "latency_per_call_s": [
     1.499,
     1.991,
@@ -525,6 +663,17 @@
    "cache_hit_rate": 0.0,
    "reference_cost_usd": 0.0,
    "opus5_estimate_usd": 0.0,
+   "cost_split_usd": {
+    "cached_input": 0.0,
+    "uncached_input": 0.0,
+    "output": 0.0
+   },
+   "bypass_cache": {
+    "calls": 0,
+    "cache_hit": 0,
+    "miss_first_after_switch": 0,
+    "miss_other": 0
+   },
    "latency_per_call_s": [],
    "wall_s": null,
    "switches": 0,
@@ -566,6 +715,17 @@
    "cache_hit_rate": 0.755633068889976,
    "reference_cost_usd": 0.024729199999999993,
    "opus5_estimate_usd": 0.47482900000000006,
+   "cost_split_usd": {
+    "cached_input": 0.00444095,
+    "uncached_input": 0.014361750000000001,
+    "output": 0.0059265
+   },
+   "bypass_cache": {
+    "calls": 0,
+    "cache_hit": 0,
+    "miss_first_after_switch": 0,
+    "miss_other": 0
+   },
    "latency_per_call_s": [
     3.826,
     0.822,
@@ -624,6 +784,17 @@
    "cache_hit_rate": 0.0,
    "reference_cost_usd": 0.0,
    "opus5_estimate_usd": 0.0,
+   "cost_split_usd": {
+    "cached_input": 0.0,
+    "uncached_input": 0.0,
+    "output": 0.0
+   },
+   "bypass_cache": {
+    "calls": 0,
+    "cache_hit": 0,
+    "miss_first_after_switch": 0,
+    "miss_other": 0
+   },
    "latency_per_call_s": [],
    "wall_s": null,
    "switches": 0,
@@ -665,6 +836,17 @@
    "cache_hit_rate": 0.22371479837040048,
    "reference_cost_usd": 0.13530864999999997,
    "opus5_estimate_usd": 2.6843030000000003,
+   "cost_split_usd": {
+    "cached_input": 0.0036063999999999996,
+    "uncached_input": 0.12514125,
+    "output": 0.006561
+   },
+   "bypass_cache": {
+    "calls": 0,
+    "cache_hit": 0,
+    "miss_first_after_switch": 0,
+    "miss_other": 0
+   },
    "latency_per_call_s": [
     2.557,
     1.051,
@@ -728,6 +910,17 @@
    "cache_hit_rate": 0.0,
    "reference_cost_usd": 0.0,
    "opus5_estimate_usd": 0.0,
+   "cost_split_usd": {
+    "cached_input": 0.0,
+    "uncached_input": 0.0,
+    "output": 0.0
+   },
+   "bypass_cache": {
+    "calls": 0,
+    "cache_hit": 0,
+    "miss_first_after_switch": 0,
+    "miss_other": 0
+   },
    "latency_per_call_s": [],
    "wall_s": null,
    "switches": 0,
@@ -767,6 +960,17 @@
    "cache_hit_rate": 0.0,
    "reference_cost_usd": 0.0,
    "opus5_estimate_usd": 0.0,
+   "cost_split_usd": {
+    "cached_input": 0.0,
+    "uncached_input": 0.0,
+    "output": 0.0
+   },
+   "bypass_cache": {
+    "calls": 0,
+    "cache_hit": 0,
+    "miss_first_after_switch": 0,
+    "miss_other": 0
+   },
    "latency_per_call_s": [],
    "wall_s": null,
    "switches": 0,
@@ -808,6 +1012,17 @@
    "cache_hit_rate": 0.6583416553093195,
    "reference_cost_usd": 0.0409945,
    "opus5_estimate_usd": 0.7951149999999998,
+   "cost_split_usd": {
+    "cached_input": 0.00542225,
+    "uncached_input": 0.028139749999999998,
+    "output": 0.007432499999999999
+   },
+   "bypass_cache": {
+    "calls": 0,
+    "cache_hit": 0,
+    "miss_first_after_switch": 0,
+    "miss_other": 0
+   },
    "latency_per_call_s": [
     8.137,
     4.175,
@@ -883,6 +1098,17 @@
    "cache_hit_rate": 0.0,
    "reference_cost_usd": 0.0,
    "opus5_estimate_usd": 0.0,
+   "cost_split_usd": {
+    "cached_input": 0.0,
+    "uncached_input": 0.0,
+    "output": 0.0
+   },
+   "bypass_cache": {
+    "calls": 0,
+    "cache_hit": 0,
+    "miss_first_after_switch": 0,
+    "miss_other": 0
+   },
    "latency_per_call_s": [],
    "wall_s": null,
    "switches": 0,
@@ -924,6 +1150,17 @@
    "cache_hit_rate": 0.42583956995783157,
    "reference_cost_usd": 0.03657012499999999,
    "opus5_estimate_usd": 0.7177324999999999,
+   "cost_split_usd": {
+    "cached_input": 0.0022418750000000004,
+    "uncached_input": 0.030227249999999997,
+    "output": 0.0041010000000000005
+   },
+   "bypass_cache": {
+    "calls": 0,
+    "cache_hit": 0,
+    "miss_first_after_switch": 0,
+    "miss_other": 0
+   },
    "latency_per_call_s": [
     10.636,
     14.98,
@@ -999,6 +1236,17 @@
    "cache_hit_rate": 0.7433965340472592,
    "reference_cost_usd": 0.154984075,
    "opus5_estimate_usd": 3.0702114999999988,
+   "cost_split_usd": {
+    "cached_input": 0.032828075000000005,
+    "uncached_input": 0.11331500000000001,
+    "output": 0.008841
+   },
+   "bypass_cache": {
+    "calls": 0,
+    "cache_hit": 0,
+    "miss_first_after_switch": 0,
+    "miss_other": 0
+   },
    "latency_per_call_s": [
     1.377,
     1.025,
@@ -1075,6 +1323,17 @@
    "cache_hit_rate": 0.604748325485775,
    "reference_cost_usd": 0.02833565,
    "opus5_estimate_usd": 0.552433,
+   "cost_split_usd": {
+    "cached_input": 0.0031916500000000007,
+    "uncached_input": 0.020859999999999997,
+    "output": 0.0042840000000000005
+   },
+   "bypass_cache": {
+    "calls": 0,
+    "cache_hit": 0,
+    "miss_first_after_switch": 0,
+    "miss_other": 0
+   },
    "latency_per_call_s": [
     1.595,
     0.848,
@@ -1134,6 +1393,17 @@
    "cache_hit_rate": 0.0,
    "reference_cost_usd": 0.0,
    "opus5_estimate_usd": 0.0,
+   "cost_split_usd": {
+    "cached_input": 0.0,
+    "uncached_input": 0.0,
+    "output": 0.0
+   },
+   "bypass_cache": {
+    "calls": 0,
+    "cache_hit": 0,
+    "miss_first_after_switch": 0,
+    "miss_other": 0
+   },
    "latency_per_call_s": [],
    "wall_s": null,
    "switches": 0,
@@ -1175,6 +1445,17 @@
    "cache_hit_rate": 0.2499767738938567,
    "reference_cost_usd": 0.038029025,
    "opus5_estimate_usd": 0.7450454999999999,
+   "cost_split_usd": {
+    "cached_input": 0.001076275,
+    "uncached_input": 0.03229225,
+    "output": 0.0046605
+   },
+   "bypass_cache": {
+    "calls": 0,
+    "cache_hit": 0,
+    "miss_first_after_switch": 0,
+    "miss_other": 0
+   },
    "latency_per_call_s": [
     1.72,
     1.046,
@@ -1230,6 +1511,17 @@
    "cache_hit_rate": 0.6796089851593073,
    "reference_cost_usd": 0.024076825,
    "opus5_estimate_usd": 0.46140149999999996,
+   "cost_split_usd": {
+    "cached_input": 0.0031563250000000006,
+    "uncached_input": 0.01488,
+    "output": 0.0060405
+   },
+   "bypass_cache": {
+    "calls": 0,
+    "cache_hit": 0,
+    "miss_first_after_switch": 0,
+    "miss_other": 0
+   },
    "latency_per_call_s": [
     5.608,
     1.246,
@@ -1285,6 +1577,17 @@
    "cache_hit_rate": 0.0,
    "reference_cost_usd": 0.0,
    "opus5_estimate_usd": 0.0,
+   "cost_split_usd": {
+    "cached_input": 0.0,
+    "uncached_input": 0.0,
+    "output": 0.0
+   },
+   "bypass_cache": {
+    "calls": 0,
+    "cache_hit": 0,
+    "miss_first_after_switch": 0,
+    "miss_other": 0
+   },
    "latency_per_call_s": [],
    "wall_s": null,
    "switches": 0,
@@ -1326,6 +1629,17 @@
    "cache_hit_rate": 0.40565415940869076,
    "reference_cost_usd": 0.021340150000000002,
    "opus5_estimate_usd": 0.400623,
+   "cost_split_usd": {
+    "cached_input": 0.00086165,
+    "uncached_input": 0.0126245,
+    "output": 0.007854
+   },
+   "bypass_cache": {
+    "calls": 0,
+    "cache_hit": 0,
+    "miss_first_after_switch": 0,
+    "miss_other": 0
+   },
    "latency_per_call_s": [
     1.398,
     0.742,
@@ -1378,6 +1692,17 @@
    "cache_hit_rate": 0.8048599427629868,
    "reference_cost_usd": 0.026017025,
    "opus5_estimate_usd": 0.49983049999999996,
+   "cost_split_usd": {
+    "cached_input": 0.005800525,
+    "uncached_input": 0.0140635,
+    "output": 0.0061530000000000005
+   },
+   "bypass_cache": {
+    "calls": 0,
+    "cache_hit": 0,
+    "miss_first_after_switch": 0,
+    "miss_other": 0
+   },
    "latency_per_call_s": [
     3.994,
     1.044,
@@ -1436,6 +1761,17 @@
    "cache_hit_rate": 0.0,
    "reference_cost_usd": 0.0,
    "opus5_estimate_usd": 0.0,
+   "cost_split_usd": {
+    "cached_input": 0.0,
+    "uncached_input": 0.0,
+    "output": 0.0
+   },
+   "bypass_cache": {
+    "calls": 0,
+    "cache_hit": 0,
+    "miss_first_after_switch": 0,
+    "miss_other": 0
+   },
    "latency_per_call_s": [],
    "wall_s": null,
    "switches": 0,
@@ -1477,6 +1813,17 @@
    "cache_hit_rate": 0.6554815240676481,
    "reference_cost_usd": 0.070981425,
    "opus5_estimate_usd": 1.3827385000000003,
+   "cost_split_usd": {
+    "cached_input": 0.009577175,
+    "uncached_input": 0.05033725000000001,
+    "output": 0.011066999999999999
+   },
+   "bypass_cache": {
+    "calls": 0,
+    "cache_hit": 0,
+    "miss_first_after_switch": 0,
+    "miss_other": 0
+   },
    "latency_per_call_s": [
     11.652,
     2.446,
@@ -1544,6 +1891,17 @@
    "cache_hit_rate": 0.9540522690819888,
    "reference_cost_usd": 0.064448385,
    "opus5_estimate_usd": 2.4052460000000004,
+   "cost_split_usd": {
+    "cached_input": 0.058396800000000006,
+    "uncached_input": 0.0028124250000000008,
+    "output": 0.00323916
+   },
+   "bypass_cache": {
+    "calls": 0,
+    "cache_hit": 0,
+    "miss_first_after_switch": 0,
+    "miss_other": 0
+   },
    "latency_per_call_s": [
     2.898,
     1.793,
@@ -1725,6 +2083,17 @@
    "cache_hit_rate": 0.9679496880135986,
    "reference_cost_usd": 0.16122233000000002,
    "opus5_estimate_usd": 5.056685,
+   "cost_split_usd": {
+    "cached_input": 0.15127199999999996,
+    "uncached_input": 0.005008850000000001,
+    "output": 0.0049414800000000016
+   },
+   "bypass_cache": {
+    "calls": 0,
+    "cache_hit": 0,
+    "miss_first_after_switch": 0,
+    "miss_other": 0
+   },
    "latency_per_call_s": [
     1.514,
     1.074,
@@ -1918,6 +2287,17 @@
    "cache_hit_rate": 0.9070186914035401,
    "reference_cost_usd": 0.019884884999999995,
    "opus5_estimate_usd": 0.8962250000000002,
+   "cost_split_usd": {
+    "cached_input": 0.017159999999999998,
+    "uncached_input": 0.0017591249999999998,
+    "output": 0.0009657599999999999
+   },
+   "bypass_cache": {
+    "calls": 0,
+    "cache_hit": 0,
+    "miss_first_after_switch": 0,
+    "miss_other": 0
+   },
    "latency_per_call_s": [
     3.744,
     1.061,
@@ -2045,6 +2425,17 @@
    "cache_hit_rate": 0.953124978501799,
    "reference_cost_usd": 0.056796135,
    "opus5_estimate_usd": 2.0263389999999997,
+   "cost_split_usd": {
+    "cached_input": 0.05195519999999999,
+    "uncached_input": 0.002555174999999999,
+    "output": 0.0022857600000000004
+   },
+   "bypass_cache": {
+    "calls": 0,
+    "cache_hit": 0,
+    "miss_first_after_switch": 0,
+    "miss_other": 0
+   },
    "latency_per_call_s": [
     2.932,
     0.319,
@@ -2240,6 +2631,17 @@
    "cache_hit_rate": 0.9161218525204926,
    "reference_cost_usd": 0.023303525000000002,
    "opus5_estimate_usd": 0.9710139999999997,
+   "cost_split_usd": {
+    "cached_input": 0.02053919999999999,
+    "uncached_input": 0.0018805249999999996,
+    "output": 0.0008837999999999999
+   },
+   "bypass_cache": {
+    "calls": 0,
+    "cache_hit": 0,
+    "miss_first_after_switch": 0,
+    "miss_other": 0
+   },
    "latency_per_call_s": [
     3.185,
     1.535,
@@ -2356,6 +2758,17 @@
    "cache_hit_rate": 0.9425514250795471,
    "reference_cost_usd": 0.05812628,
    "opus5_estimate_usd": 2.1188820000000006,
+   "cost_split_usd": {
+    "cached_input": 0.052905600000000004,
+    "uncached_input": 0.003224600000000002,
+    "output": 0.00199608
+   },
+   "bypass_cache": {
+    "calls": 0,
+    "cache_hit": 0,
+    "miss_first_after_switch": 0,
+    "miss_other": 0
+   },
    "latency_per_call_s": [
     1.729,
     2.543,
@@ -2551,6 +2964,17 @@
    "cache_hit_rate": 0.944367850355852,
    "reference_cost_usd": 0.03894014500000001,
    "opus5_estimate_usd": 1.7716610000000006,
+   "cost_split_usd": {
+    "cached_input": 0.0335808,
+    "uncached_input": 0.001978225,
+    "output": 0.00338112
+   },
+   "bypass_cache": {
+    "calls": 0,
+    "cache_hit": 0,
+    "miss_first_after_switch": 0,
+    "miss_other": 0
+   },
    "latency_per_call_s": [
     1.853,
     0.811,
@@ -2648,6 +3072,17 @@
    "cache_hit_rate": 0.9582630501995156,
    "reference_cost_usd": 0.06977934499999998,
    "opus5_estimate_usd": 2.3623769999999995,
+   "cost_split_usd": {
+    "cached_input": 0.0645216,
+    "uncached_input": 0.0028102250000000017,
+    "output": 0.002447519999999999
+   },
+   "bypass_cache": {
+    "calls": 0,
+    "cache_hit": 0,
+    "miss_first_after_switch": 0,
+    "miss_other": 0
+   },
    "latency_per_call_s": [
     2.121,
     1.472,
@@ -2741,6 +3176,17 @@
    "cache_hit_rate": 0.9680599508900617,
    "reference_cost_usd": 0.14832799000000005,
    "opus5_estimate_usd": 4.3821330000000005,
+   "cost_split_usd": {
+    "cached_input": 0.14060639999999985,
+    "uncached_input": 0.00463915,
+    "output": 0.0030824400000000014
+   },
+   "bypass_cache": {
+    "calls": 0,
+    "cache_hit": 0,
+    "miss_first_after_switch": 0,
+    "miss_other": 0
+   },
    "latency_per_call_s": [
     2.32,
     0.882,
@@ -2934,6 +3380,17 @@
    "cache_hit_rate": 0.8893537817840607,
    "reference_cost_usd": 0.013522359999999999,
    "opus5_estimate_usd": 0.6274339999999999,
+   "cost_split_usd": {
+    "cached_input": 0.011563200000000003,
+    "uncached_input": 0.0014386000000000002,
+    "output": 0.0005205600000000001
+   },
+   "bypass_cache": {
+    "calls": 0,
+    "cache_hit": 0,
+    "miss_first_after_switch": 0,
+    "miss_other": 0
+   },
    "latency_per_call_s": [
     2.576,
     5.002,
@@ -3011,6 +3468,17 @@
    "cache_hit_rate": 0.9232051582986429,
    "reference_cost_usd": 0.022171100000000003,
    "opus5_estimate_usd": 0.9760599999999999,
+   "cost_split_usd": {
+    "cached_input": 0.019271999999999997,
+    "uncached_input": 0.0016031,
+    "output": 0.0012959999999999996
+   },
+   "bypass_cache": {
+    "calls": 0,
+    "cache_hit": 0,
+    "miss_first_after_switch": 0,
+    "miss_other": 0
+   },
    "latency_per_call_s": [
     4.555,
     0.981,
@@ -3093,6 +3561,17 @@
    "cache_hit_rate": 0.9377261685723656,
    "reference_cost_usd": 0.03845611999999998,
    "opus5_estimate_usd": 1.6388039999999995,
+   "cost_split_usd": {
+    "cached_input": 0.033739200000000004,
+    "uncached_input": 0.0022406,
+    "output": 0.0024763200000000006
+   },
+   "bypass_cache": {
+    "calls": 0,
+    "cache_hit": 0,
+    "miss_first_after_switch": 0,
+    "miss_other": 0
+   },
    "latency_per_call_s": [
     291.686,
     1.89,
@@ -3227,6 +3706,17 @@
    "cache_hit_rate": 0.9305124445375431,
    "reference_cost_usd": 0.03094075000000001,
    "opus5_estimate_usd": 1.367769,
+   "cost_split_usd": {
+    "cached_input": 0.026875200000000002,
+    "uncached_input": 0.00200695,
+    "output": 0.0020586
+   },
+   "bypass_cache": {
+    "calls": 0,
+    "cache_hit": 0,
+    "miss_first_after_switch": 0,
+    "miss_other": 0
+   },
    "latency_per_call_s": [
     1.335,
     0.97,
@@ -3359,6 +3849,17 @@
    "cache_hit_rate": 0.9625933778220309,
    "reference_cost_usd": 0.11354369000000003,
    "opus5_estimate_usd": 3.6928939999999995,
+   "cost_split_usd": {
+    "cached_input": 0.10581119999999998,
+    "uncached_input": 0.004111849999999999,
+    "output": 0.0036206399999999996
+   },
+   "bypass_cache": {
+    "calls": 0,
+    "cache_hit": 0,
+    "miss_first_after_switch": 0,
+    "miss_other": 0
+   },
    "latency_per_call_s": [
     1.662,
     1.63,
@@ -3507,6 +4008,17 @@
    "cache_hit_rate": 0.941427107181516,
    "reference_cost_usd": 0.040744455,
    "opus5_estimate_usd": 1.5284079999999995,
+   "cost_split_usd": {
+    "cached_input": 0.03685440000000001,
+    "uncached_input": 0.0022929750000000005,
+    "output": 0.0015970799999999996
+   },
+   "bypass_cache": {
+    "calls": 0,
+    "cache_hit": 0,
+    "miss_first_after_switch": 0,
+    "miss_other": 0
+   },
    "latency_per_call_s": [
     2.065,
     7.274,
@@ -3620,6 +4132,17 @@
    "cache_hit_rate": 0.9501220719559589,
    "reference_cost_usd": 0.07798221500000004,
    "opus5_estimate_usd": 2.5913699999999995,
+   "cost_split_usd": {
+    "cached_input": 0.07233599999999998,
+    "uncached_input": 0.003797375000000001,
+    "output": 0.00184884
+   },
+   "bypass_cache": {
+    "calls": 0,
+    "cache_hit": 0,
+    "miss_first_after_switch": 0,
+    "miss_other": 0
+   },
    "latency_per_call_s": [
     4.071,
     3.144,
@@ -3741,6 +4264,17 @@
    "cache_hit_rate": 0.9505641933847992,
    "reference_cost_usd": 0.05008768499999999,
    "opus5_estimate_usd": 1.8634149999999996,
+   "cost_split_usd": {
+    "cached_input": 0.04540799999999999,
+    "uncached_input": 0.002361525000000001,
+    "output": 0.0023181599999999992
+   },
+   "bypass_cache": {
+    "calls": 0,
+    "cache_hit": 0,
+    "miss_first_after_switch": 0,
+    "miss_other": 0
+   },
    "latency_per_call_s": [
     2.419,
     0.924,
@@ -3851,6 +4385,17 @@
    "cache_hit_rate": 0.0,
    "reference_cost_usd": 6.377000000000001e-05,
    "opus5_estimate_usd": 0.012910000000000001,
+   "cost_split_usd": {
+    "cached_input": 0.0,
+    "uncached_input": 4.5050000000000004e-05,
+    "output": 1.872e-05
+   },
+   "bypass_cache": {
+    "calls": 0,
+    "cache_hit": 0,
+    "miss_first_after_switch": 0,
+    "miss_other": 0
+   },
    "latency_per_call_s": [
     21.057,
     0.349,
@@ -3898,6 +4443,17 @@
    "cache_hit_rate": 0.0,
    "reference_cost_usd": 0.0,
    "opus5_estimate_usd": 0.0,
+   "cost_split_usd": {
+    "cached_input": 0.0,
+    "uncached_input": 0.0,
+    "output": 0.0
+   },
+   "bypass_cache": {
+    "calls": 0,
+    "cache_hit": 0,
+    "miss_first_after_switch": 0,
+    "miss_other": 0
+   },
    "latency_per_call_s": [],
    "wall_s": null,
    "switches": 0,
@@ -3939,6 +4495,17 @@
    "cache_hit_rate": 0.8272012925020196,
    "reference_cost_usd": 0.00452766,
    "opus5_estimate_usd": 0.300964,
+   "cost_split_usd": {
+    "cached_input": 0.0033791999999999993,
+    "uncached_input": 0.0007059000000000001,
+    "output": 0.00044256000000000005
+   },
+   "bypass_cache": {
+    "calls": 0,
+    "cache_hit": 0,
+    "miss_first_after_switch": 0,
+    "miss_other": 0
+   },
    "latency_per_call_s": [
     2.408,
     1.137,
@@ -4001,6 +4568,17 @@
    "cache_hit_rate": 0.9344762032632211,
    "reference_cost_usd": 0.025753875,
    "opus5_estimate_usd": 1.0263300000000002,
+   "cost_split_usd": {
+    "cached_input": 0.022967999999999995,
+    "uncached_input": 0.0016104750000000003,
+    "output": 0.0011754
+   },
+   "bypass_cache": {
+    "calls": 0,
+    "cache_hit": 0,
+    "miss_first_after_switch": 0,
+    "miss_other": 0
+   },
    "latency_per_call_s": [
     2.92,
     0.994,
@@ -4077,6 +4655,17 @@
    "cache_hit_rate": 0.8878989568658681,
    "reference_cost_usd": 0.013335575,
    "opus5_estimate_usd": 0.6983380000000002,
+   "cost_split_usd": {
+    "cached_input": 0.010982400000000005,
+    "uncached_input": 0.001386575,
+    "output": 0.0009666000000000001
+   },
+   "bypass_cache": {
+    "calls": 0,
+    "cache_hit": 0,
+    "miss_first_after_switch": 0,
+    "miss_other": 0
+   },
    "latency_per_call_s": [
     2.419,
     1.037,
@@ -4161,6 +4750,17 @@
    "cache_hit_rate": 0.9721289674368315,
    "reference_cost_usd": 0.22496538500000002,
    "opus5_estimate_usd": 7.330070999999999,
+   "cost_split_usd": {
+    "cached_input": 0.20966880000000004,
+    "uncached_input": 0.006011225000000003,
+    "output": 0.00928536
+   },
+   "bypass_cache": {
+    "calls": 0,
+    "cache_hit": 0,
+    "miss_first_after_switch": 0,
+    "miss_other": 0
+   },
    "latency_per_call_s": [
     3.106,
     1.019,
@@ -4341,6 +4941,17 @@
    "cache_hit_rate": 0.4508677924129539,
    "reference_cost_usd": 0.001237915,
    "opus5_estimate_usd": 0.1531,
+   "cost_split_usd": {
+    "cached_input": 0.000528,
+    "uncached_input": 0.0006430750000000001,
+    "output": 6.683999999999999e-05
+   },
+   "bypass_cache": {
+    "calls": 0,
+    "cache_hit": 0,
+    "miss_first_after_switch": 0,
+    "miss_other": 0
+   },
    "latency_per_call_s": [
     2.615,
     3.192,
@@ -4396,6 +5007,17 @@
    "cache_hit_rate": 0.7430708486988702,
    "reference_cost_usd": 0.002359405,
    "opus5_estimate_usd": 0.218947,
+   "cost_split_usd": {
+    "cached_input": 0.0014256,
+    "uncached_input": 0.0004929250000000002,
+    "output": 0.00044087999999999994
+   },
+   "bypass_cache": {
+    "calls": 0,
+    "cache_hit": 0,
+    "miss_first_after_switch": 0,
+    "miss_other": 0
+   },
    "latency_per_call_s": [
     2.347,
     0.935,
@@ -4460,6 +5082,17 @@
    "cache_hit_rate": 0.0,
    "reference_cost_usd": 0.0,
    "opus5_estimate_usd": 0.0,
+   "cost_split_usd": {
+    "cached_input": 0.0,
+    "uncached_input": 0.0,
+    "output": 0.0
+   },
+   "bypass_cache": {
+    "calls": 0,
+    "cache_hit": 0,
+    "miss_first_after_switch": 0,
+    "miss_other": 0
+   },
    "latency_per_call_s": [],
    "wall_s": null,
    "switches": 0,
@@ -4501,6 +5134,17 @@
    "cache_hit_rate": 0.8280274754571402,
    "reference_cost_usd": 0.00515337,
    "opus5_estimate_usd": 0.320965,
+   "cost_split_usd": {
+    "cached_input": 0.003959999999999999,
+    "uncached_input": 0.0008224499999999999,
+    "output": 0.00037091999999999995
+   },
+   "bypass_cache": {
+    "calls": 0,
+    "cache_hit": 0,
+    "miss_first_after_switch": 0,
+    "miss_other": 0
+   },
    "latency_per_call_s": [
     1.787,
     12.509,
@@ -4559,6 +5203,17 @@
    "cache_hit_rate": 0.7556479367567384,
    "reference_cost_usd": 0.00175451,
    "opus5_estimate_usd": 0.15371100000000004,
+   "cost_split_usd": {
+    "cached_input": 0.0011088,
+    "uncached_input": 0.00035855,
+    "output": 0.00028715999999999995
+   },
+   "bypass_cache": {
+    "calls": 0,
+    "cache_hit": 0,
+    "miss_first_after_switch": 0,
+    "miss_other": 0
+   },
    "latency_per_call_s": [
     2.384,
     1.032,
@@ -4621,6 +5276,17 @@
    "cache_hit_rate": 0.0,
    "reference_cost_usd": 0.0,
    "opus5_estimate_usd": 0.0,
+   "cost_split_usd": {
+    "cached_input": 0.0,
+    "uncached_input": 0.0,
+    "output": 0.0
+   },
+   "bypass_cache": {
+    "calls": 0,
+    "cache_hit": 0,
+    "miss_first_after_switch": 0,
+    "miss_other": 0
+   },
    "latency_per_call_s": [],
    "wall_s": null,
    "switches": 0,
@@ -4662,6 +5328,17 @@
    "cache_hit_rate": 0.9586012598684839,
    "reference_cost_usd": 0.133971115,
    "opus5_estimate_usd": 4.487630999999999,
+   "cost_split_usd": {
+    "cached_input": 0.12413280000000006,
+    "uncached_input": 0.005360874999999999,
+    "output": 0.0044774399999999975
+   },
+   "bypass_cache": {
+    "calls": 0,
+    "cache_hit": 0,
+    "miss_first_after_switch": 0,
+    "miss_other": 0
+   },
    "latency_per_call_s": [
     1.6,
     1.176,
@@ -4812,6 +5489,17 @@
    "cache_hit_rate": 0.43385373870172556,
    "reference_cost_usd": 0.00014486000000000002,
    "opus5_estimate_usd": 0.019660999999999998,
+   "cost_split_usd": {
+    "cached_input": 5.28e-05,
+    "uncached_input": 6.89e-05,
+    "output": 2.316e-05
+   },
+   "bypass_cache": {
+    "calls": 0,
+    "cache_hit": 0,
+    "miss_first_after_switch": 0,
+    "miss_other": 0
+   },
    "latency_per_call_s": [
     1.857,
     0.321,
@@ -4863,6 +5551,17 @@
    "cache_hit_rate": 0.9864837451121465,
    "reference_cost_usd": 1.0807375399999999,
    "opus5_estimate_usd": 25.655579999999993,
+   "cost_split_usd": {
+    "cached_input": 1.0586400000000027,
+    "uncached_input": 0.014504900000000012,
+    "output": 0.007592640000000064
+   },
+   "bypass_cache": {
+    "calls": 0,
+    "cache_hit": 0,
+    "miss_first_after_switch": 0,
+    "miss_other": 0
+   },
    "latency_per_call_s": [
     1.84,
     12.192,
@@ -5414,6 +6113,17 @@
    "cache_hit_rate": 0.5950906135966392,
    "reference_cost_usd": 0.01152679,
    "opus5_estimate_usd": 0.3543529999999999,
+   "cost_split_usd": {
+    "cached_input": 0.00194065,
+    "uncached_input": 0.0079026,
+    "output": 0.0016835399999999999
+   },
+   "bypass_cache": {
+    "calls": 4,
+    "cache_hit": 2,
+    "miss_first_after_switch": 2,
+    "miss_other": 0
+   },
    "latency_per_call_s": [
     2.431,
     1.458,
@@ -5604,6 +6314,17 @@
    "cache_hit_rate": 0.7352613374925673,
    "reference_cost_usd": 0.05057339999999999,
    "opus5_estimate_usd": 1.2859505,
+   "cost_split_usd": {
+    "cached_input": 0.011808775000000002,
+    "uncached_input": 0.030333424999999997,
+    "output": 0.0084312
+   },
+   "bypass_cache": {
+    "calls": 24,
+    "cache_hit": 17,
+    "miss_first_after_switch": 2,
+    "miss_other": 5
+   },
    "latency_per_call_s": [
     1.803,
     0.797,
@@ -5900,6 +6621,17 @@
    "cache_hit_rate": 0.7190574925413264,
    "reference_cost_usd": 0.029879659999999995,
    "opus5_estimate_usd": 0.7494050000000001,
+   "cost_split_usd": {
+    "cached_input": 0.00695325,
+    "uncached_input": 0.020083549999999995,
+    "output": 0.00284286
+   },
+   "bypass_cache": {
+    "calls": 22,
+    "cache_hit": 21,
+    "miss_first_after_switch": 1,
+    "miss_other": 0
+   },
    "latency_per_call_s": [
     3.05,
     1.492,
@@ -6157,6 +6889,17 @@
    "cache_hit_rate": 0.0,
    "reference_cost_usd": 0.0,
    "opus5_estimate_usd": 0.0,
+   "cost_split_usd": {
+    "cached_input": 0.0,
+    "uncached_input": 0.0,
+    "output": 0.0
+   },
+   "bypass_cache": {
+    "calls": 0,
+    "cache_hit": 0,
+    "miss_first_after_switch": 0,
+    "miss_other": 0
+   },
    "latency_per_call_s": [],
    "wall_s": null,
    "switches": 0,
@@ -6199,6 +6942,17 @@
    "cache_hit_rate": 0.5879078053668857,
    "reference_cost_usd": 0.00052909,
    "opus5_estimate_usd": 0.05896499999999999,
+   "cost_split_usd": {
+    "cached_input": 0.000264,
+    "uncached_input": 0.00018505,
+    "output": 8.004e-05
+   },
+   "bypass_cache": {
+    "calls": 0,
+    "cache_hit": 0,
+    "miss_first_after_switch": 0,
+    "miss_other": 0
+   },
    "latency_per_call_s": [
     2.769,
     1.238,
@@ -6323,6 +7077,17 @@
    "cache_hit_rate": 0.6657700921201487,
    "reference_cost_usd": 0.061672195,
    "opus5_estimate_usd": 1.3946355000000001,
+   "cost_split_usd": {
+    "cached_input": 0.010092774999999998,
+    "uncached_input": 0.04458960000000001,
+    "output": 0.006989820000000001
+   },
+   "bypass_cache": {
+    "calls": 29,
+    "cache_hit": 20,
+    "miss_first_after_switch": 2,
+    "miss_other": 7
+   },
    "latency_per_call_s": [
     4.532,
     0.871,
@@ -6658,6 +7423,17 @@
    "cache_hit_rate": 0.6578065121045774,
    "reference_cost_usd": 0.035001069999999995,
    "opus5_estimate_usd": 0.821775,
+   "cost_split_usd": {
+    "cached_input": 0.0060335,
+    "uncached_input": 0.02604995,
+    "output": 0.0029176199999999997
+   },
+   "bypass_cache": {
+    "calls": 19,
+    "cache_hit": 15,
+    "miss_first_after_switch": 1,
+    "miss_other": 3
+   },
    "latency_per_call_s": [
     101.066,
     2.754,
@@ -6908,6 +7684,17 @@
    "cache_hit_rate": 0.7182195207952046,
    "reference_cost_usd": 0.09991163499999997,
    "opus5_estimate_usd": 2.2623025000000005,
+   "cost_split_usd": {
+    "cached_input": 0.020318125000000003,
+    "uncached_input": 0.06864584999999998,
+    "output": 0.010947659999999998
+   },
+   "bypass_cache": {
+    "calls": 59,
+    "cache_hit": 50,
+    "miss_first_after_switch": 2,
+    "miss_other": 7
+   },
    "latency_per_call_s": [
     1.673,
     1.698,
@@ -7409,6 +8196,17 @@
    "cache_hit_rate": 0.8760527720610369,
    "reference_cost_usd": 0.0502969,
    "opus5_estimate_usd": 1.3929125,
+   "cost_split_usd": {
+    "cached_input": 0.024082625,
+    "uncached_input": 0.021292774999999996,
+    "output": 0.0049215000000000005
+   },
+   "bypass_cache": {
+    "calls": 13,
+    "cache_hit": 12,
+    "miss_first_after_switch": 1,
+    "miss_other": 0
+   },
    "latency_per_call_s": [
     3.659,
     1.108,
@@ -7642,6 +8440,17 @@
    "cache_hit_rate": 0.7365788212232306,
    "reference_cost_usd": 0.029600734999999996,
    "opus5_estimate_usd": 0.7070370000000001,
+   "cost_split_usd": {
+    "cached_input": 0.006876349999999999,
+    "uncached_input": 0.019696424999999997,
+    "output": 0.00302796
+   },
+   "bypass_cache": {
+    "calls": 22,
+    "cache_hit": 20,
+    "miss_first_after_switch": 2,
+    "miss_other": 0
+   },
    "latency_per_call_s": [
     3.238,
     1.296,
@@ -7905,6 +8714,17 @@
    "cache_hit_rate": 0.5284367845153316,
    "reference_cost_usd": 0.0059670750000000005,
    "opus5_estimate_usd": 0.2414205,
+   "cost_split_usd": {
+    "cached_input": 0.000940525,
+    "uncached_input": 0.00410135,
+    "output": 0.0009252
+   },
+   "bypass_cache": {
+    "calls": 2,
+    "cache_hit": 1,
+    "miss_first_after_switch": 1,
+    "miss_other": 0
+   },
    "latency_per_call_s": [
     3.384,
     1.001,
@@ -8034,6 +8854,17 @@
    "cache_hit_rate": 0.6998240370918638,
    "reference_cost_usd": 0.018780110000000003,
    "opus5_estimate_usd": 0.47994449999999994,
+   "cost_split_usd": {
+    "cached_input": 0.003131975,
+    "uncached_input": 0.009770775000000002,
+    "output": 0.00587736
+   },
+   "bypass_cache": {
+    "calls": 11,
+    "cache_hit": 10,
+    "miss_first_after_switch": 1,
+    "miss_other": 0
+   },
    "latency_per_call_s": [
     3.963,
     0.961,
@@ -8206,6 +9037,17 @@
    "cache_hit_rate": 0.6707762813237649,
    "reference_cost_usd": 0.030932815000000002,
    "opus5_estimate_usd": 0.6969805,
+   "cost_split_usd": {
+    "cached_input": 0.003886025,
+    "uncached_input": 0.015700250000000002,
+    "output": 0.01134654
+   },
+   "bypass_cache": {
+    "calls": 10,
+    "cache_hit": 8,
+    "miss_first_after_switch": 1,
+    "miss_other": 1
+   },
    "latency_per_call_s": [
     1.495,
     1.211,
@@ -8375,6 +9217,17 @@
    "cache_hit_rate": 0.7948241491299871,
    "reference_cost_usd": 0.30133557,
    "opus5_estimate_usd": 6.8304675,
+   "cost_split_usd": {
+    "cached_input": 0.090307125,
+    "uncached_input": 0.19972492500000003,
+    "output": 0.011303520000000001
+   },
+   "bypass_cache": {
+    "calls": 34,
+    "cache_hit": 26,
+    "miss_first_after_switch": 3,
+    "miss_other": 5
+   },
    "latency_per_call_s": [
     2.143,
     0.94,
@@ -8781,6 +9634,17 @@
    "cache_hit_rate": 0.6421507427032235,
    "reference_cost_usd": 0.032015209999999995,
    "opus5_estimate_usd": 1.017223,
+   "cost_split_usd": {
+    "cached_input": 0.0065321500000000005,
+    "uncached_input": 0.0229501,
+    "output": 0.00253296
+   },
+   "bypass_cache": {
+    "calls": 6,
+    "cache_hit": 4,
+    "miss_first_after_switch": 1,
+    "miss_other": 1
+   },
    "latency_per_call_s": [
     3.594,
     14.549,
@@ -8950,6 +9814,17 @@
    "cache_hit_rate": 0.5316289324175358,
    "reference_cost_usd": 0.013723845000000002,
    "opus5_estimate_usd": 0.3334225,
+   "cost_split_usd": {
+    "cached_input": 0.0015673750000000002,
+    "uncached_input": 0.01136975,
+    "output": 0.0007867200000000001
+   },
+   "bypass_cache": {
+    "calls": 12,
+    "cache_hit": 10,
+    "miss_first_after_switch": 1,
+    "miss_other": 1
+   },
    "latency_per_call_s": [
     0.616,
     12.378,
@@ -9134,6 +10009,17 @@
    "cache_hit_rate": 0.5879690136159494,
    "reference_cost_usd": 0.01552663,
    "opus5_estimate_usd": 0.3047135,
+   "cost_split_usd": {
+    "cached_input": 0.001237175,
+    "uncached_input": 0.008148875,
+    "output": 0.0061405800000000005
+   },
+   "bypass_cache": {
+    "calls": 10,
+    "cache_hit": 8,
+    "miss_first_after_switch": 1,
+    "miss_other": 1
+   },
    "latency_per_call_s": [
     2.386,
     3.319,
@@ -9266,6 +10152,17 @@
    "cache_hit_rate": 0.4228247406279474,
    "reference_cost_usd": 0.009476090000000001,
    "opus5_estimate_usd": 0.3050395,
+   "cost_split_usd": {
+    "cached_input": 0.0009302250000000001,
+    "uncached_input": 0.007517825,
+    "output": 0.00102804
+   },
+   "bypass_cache": {
+    "calls": 5,
+    "cache_hit": 3,
+    "miss_first_after_switch": 2,
+    "miss_other": 0
+   },
    "latency_per_call_s": [
     2.536,
     1.464,
@@ -9466,6 +10363,17 @@
    "cache_hit_rate": 0.5405568043923691,
    "reference_cost_usd": 0.022847515,
    "opus5_estimate_usd": 0.6209614999999999,
+   "cost_split_usd": {
+    "cached_input": 0.002717325,
+    "uncached_input": 0.01714225,
+    "output": 0.00298794
+   },
+   "bypass_cache": {
+    "calls": 6,
+    "cache_hit": 2,
+    "miss_first_after_switch": 1,
+    "miss_other": 3
+   },
    "latency_per_call_s": [
     2.379,
     5.631,
@@ -9650,6 +10558,17 @@
    "cache_hit_rate": 0.27520921545984633,
    "reference_cost_usd": 0.031993995,
    "opus5_estimate_usd": 0.634069,
+   "cost_split_usd": {
+    "cached_input": 0.0009652,
+    "uncached_input": 0.024930575000000003,
+    "output": 0.006098219999999999
+   },
+   "bypass_cache": {
+    "calls": 17,
+    "cache_hit": 7,
+    "miss_first_after_switch": 1,
+    "miss_other": 9
+   },
    "latency_per_call_s": [
     0.441,
     12.114,
@@ -9834,6 +10753,17 @@
    "cache_hit_rate": 0.6087641936659255,
    "reference_cost_usd": 0.019218894999999996,
    "opus5_estimate_usd": 0.392123,
+   "cost_split_usd": {
+    "cached_input": 0.00204665,
+    "uncached_input": 0.012100025,
+    "output": 0.00507222
+   },
+   "bypass_cache": {
+    "calls": 14,
+    "cache_hit": 12,
+    "miss_first_after_switch": 1,
+    "miss_other": 1
+   },
    "latency_per_call_s": [
     0.982,
     10.525,
@@ -10018,6 +10948,17 @@
    "cache_hit_rate": 0.6763372335979941,
    "reference_cost_usd": 0.034021065,
    "opus5_estimate_usd": 0.7662984999999999,
+   "cost_split_usd": {
+    "cached_input": 0.004855425000000001,
+    "uncached_input": 0.018569699999999998,
+    "output": 0.010595940000000002
+   },
+   "bypass_cache": {
+    "calls": 12,
+    "cache_hit": 10,
+    "miss_first_after_switch": 1,
+    "miss_other": 1
+   },
    "latency_per_call_s": [
     1.203,
     1.542,
@@ -10202,6 +11143,17 @@
    "cache_hit_rate": 0.5103914238430167,
    "reference_cost_usd": 0.039981785000000006,
    "opus5_estimate_usd": 0.8266524999999999,
+   "cost_split_usd": {
+    "cached_input": 0.0034541249999999997,
+    "uncached_input": 0.0311912,
+    "output": 0.00533646
+   },
+   "bypass_cache": {
+    "calls": 16,
+    "cache_hit": 11,
+    "miss_first_after_switch": 1,
+    "miss_other": 4
+   },
    "latency_per_call_s": [
     2.347,
     2.222,
@@ -10384,6 +11336,17 @@
    "cache_hit_rate": 0.7302703498403674,
    "reference_cost_usd": 0.031687475,
    "opus5_estimate_usd": 0.872773,
+   "cost_split_usd": {
+    "cached_input": 0.0075654,
+    "uncached_input": 0.019271975,
+    "output": 0.0048501
+   },
+   "bypass_cache": {
+    "calls": 8,
+    "cache_hit": 6,
+    "miss_first_after_switch": 2,
+    "miss_other": 0
+   },
    "latency_per_call_s": [
     2.99,
     6.17,
@@ -10584,6 +11547,17 @@
    "cache_hit_rate": 0.5495036046086492,
    "reference_cost_usd": 0.012230274999999999,
    "opus5_estimate_usd": 0.3193025,
+   "cost_split_usd": {
+    "cached_input": 0.001465375,
+    "uncached_input": 0.0089958,
+    "output": 0.0017691
+   },
+   "bypass_cache": {
+    "calls": 12,
+    "cache_hit": 11,
+    "miss_first_after_switch": 1,
+    "miss_other": 0
+   },
    "latency_per_call_s": [
     1.704,
     0.308,
@@ -10768,6 +11742,17 @@
    "cache_hit_rate": 0.9046773689272933,
    "reference_cost_usd": 0.054490895000000004,
    "opus5_estimate_usd": 1.8469675000000003,
+   "cost_split_usd": {
+    "cached_input": 0.035952625,
+    "uncached_input": 0.01586395,
+    "output": 0.00267432
+   },
+   "bypass_cache": {
+    "calls": 4,
+    "cache_hit": 3,
+    "miss_first_after_switch": 1,
+    "miss_other": 0
+   },
    "latency_per_call_s": [
     4.012,
     0.921,
@@ -11312,6 +12297,17 @@
    "cache_hit_rate": 0.8916799619810584,
    "reference_cost_usd": 0.012558800000000002,
    "opus5_estimate_usd": 0.6269239999999999,
+   "cost_split_usd": {
+    "cached_input": 0.010507200000000001,
+    "uncached_input": 0.0012763999999999998,
+    "output": 0.0007751999999999999
+   },
+   "bypass_cache": {
+    "calls": 0,
+    "cache_hit": 0,
+    "miss_first_after_switch": 0,
+    "miss_other": 0
+   },
    "latency_per_call_s": [
     2.372,
     1.315,
@@ -11550,6 +12546,17 @@
    "cache_hit_rate": 0.861948142957253,
    "reference_cost_usd": 0.018700535,
    "opus5_estimate_usd": 0.7969749999999999,
+   "cost_split_usd": {
+    "cached_input": 0.010824,
+    "uncached_input": 0.006115475,
+    "output": 0.00176106
+   },
+   "bypass_cache": {
+    "calls": 2,
+    "cache_hit": 0,
+    "miss_first_after_switch": 1,
+    "miss_other": 1
+   },
    "latency_per_call_s": [
     2.632,
     0.795,
@@ -11905,6 +12912,17 @@
    "cache_hit_rate": 0.7987426472876661,
    "reference_cost_usd": 0.015201084999999998,
    "opus5_estimate_usd": 0.596952,
+   "cost_split_usd": {
+    "cached_input": 0.006416099999999998,
+    "uncached_input": 0.006405325,
+    "output": 0.00237966
+   },
+   "bypass_cache": {
+    "calls": 3,
+    "cache_hit": 2,
+    "miss_first_after_switch": 1,
+    "miss_other": 0
+   },
    "latency_per_call_s": [
     1.513,
     3.527,
@@ -12244,6 +13262,17 @@
    "cache_hit_rate": 0.9033509309349731,
    "reference_cost_usd": 0.1363624,
    "opus5_estimate_usd": 3.7370869999999985,
+   "cost_split_usd": {
+    "cached_input": 0.07684235000000003,
+    "uncached_input": 0.05345104999999999,
+    "output": 0.006069000000000002
+   },
+   "bypass_cache": {
+    "calls": 15,
+    "cache_hit": 12,
+    "miss_first_after_switch": 2,
+    "miss_other": 1
+   },
    "latency_per_call_s": [
     1.872,
     1.563,
@@ -12890,6 +13919,17 @@
    "cache_hit_rate": 0.7276141488653007,
    "reference_cost_usd": 0.029935135,
    "opus5_estimate_usd": 0.8401300000000002,
+   "cost_split_usd": {
+    "cached_input": 0.007836750000000002,
+    "uncached_input": 0.019539624999999998,
+    "output": 0.0025587599999999998
+   },
+   "bypass_cache": {
+    "calls": 8,
+    "cache_hit": 6,
+    "miss_first_after_switch": 1,
+    "miss_other": 1
+   },
    "latency_per_call_s": [
     2.86,
     5.878,
@@ -13073,6 +14113,17 @@
    "cache_hit_rate": 0.8777533693522531,
    "reference_cost_usd": 0.011164079999999998,
    "opus5_estimate_usd": 0.644963,
+   "cost_split_usd": {
+    "cached_input": 0.008870399999999999,
+    "uncached_input": 0.0012353999999999998,
+    "output": 0.0010582800000000002
+   },
+   "bypass_cache": {
+    "calls": 0,
+    "cache_hit": 0,
+    "miss_first_after_switch": 0,
+    "miss_other": 0
+   },
    "latency_per_call_s": [
     1.399,
     1.363,
@@ -13302,6 +14353,17 @@
    "cache_hit_rate": 0.9027837971016214,
    "reference_cost_usd": 0.027392730000000007,
    "opus5_estimate_usd": 1.3905420000000002,
+   "cost_split_usd": {
+    "cached_input": 0.022809599999999992,
+    "uncached_input": 0.002456250000000001,
+    "output": 0.0021268800000000003
+   },
+   "bypass_cache": {
+    "calls": 0,
+    "cache_hit": 0,
+    "miss_first_after_switch": 0,
+    "miss_other": 0
+   },
    "latency_per_call_s": [
     2.142,
     1.782,
@@ -13593,6 +14655,17 @@
    "cache_hit_rate": 0.8861243996334138,
    "reference_cost_usd": 0.12974241,
    "opus5_estimate_usd": 3.545638500000001,
+   "cost_split_usd": {
+    "cached_input": 0.06507192500000002,
+    "uncached_input": 0.058433425,
+    "output": 0.00623706
+   },
+   "bypass_cache": {
+    "calls": 6,
+    "cache_hit": 2,
+    "miss_first_after_switch": 2,
+    "miss_other": 2
+   },
    "latency_per_call_s": [
     2.209,
     52.213,
@@ -14005,6 +15078,17 @@
    "cache_hit_rate": 0.7963633724462928,
    "reference_cost_usd": 0.050852825000000004,
    "opus5_estimate_usd": 0.9874065000000001,
+   "cost_split_usd": {
+    "cached_input": 0.011795575,
+    "uncached_input": 0.03016225,
+    "output": 0.008895
+   },
+   "bypass_cache": {
+    "calls": 0,
+    "cache_hit": 0,
+    "miss_first_after_switch": 0,
+    "miss_other": 0
+   },
    "latency_per_call_s": [],
    "wall_s": null,
    "switches": 0,
@@ -14044,6 +15128,17 @@
    "cache_hit_rate": 0.0,
    "reference_cost_usd": 0.0,
    "opus5_estimate_usd": 0.0,
+   "cost_split_usd": {
+    "cached_input": 0.0,
+    "uncached_input": 0.0,
+    "output": 0.0
+   },
+   "bypass_cache": {
+    "calls": 0,
+    "cache_hit": 0,
+    "miss_first_after_switch": 0,
+    "miss_other": 0
+   },
    "latency_per_call_s": [],
    "wall_s": null,
    "switches": 0,
@@ -14085,6 +15180,17 @@
    "cache_hit_rate": 0.5360455311973018,
    "reference_cost_usd": 0.0277377,
    "opus5_estimate_usd": 0.5359539999999999,
+   "cost_split_usd": {
+    "cached_input": 0.0022887000000000003,
+    "uncached_input": 0.019809,
+    "output": 0.00564
+   },
+   "bypass_cache": {
+    "calls": 0,
+    "cache_hit": 0,
+    "miss_first_after_switch": 0,
+    "miss_other": 0
+   },
    "latency_per_call_s": [],
    "wall_s": null,
    "switches": 0,
@@ -14124,6 +15230,17 @@
    "cache_hit_rate": 0.0,
    "reference_cost_usd": 0.0,
    "opus5_estimate_usd": 0.0,
+   "cost_split_usd": {
+    "cached_input": 0.0,
+    "uncached_input": 0.0,
+    "output": 0.0
+   },
+   "bypass_cache": {
+    "calls": 0,
+    "cache_hit": 0,
+    "miss_first_after_switch": 0,
+    "miss_other": 0
+   },
    "latency_per_call_s": [],
    "wall_s": null,
    "switches": 0,
@@ -14165,6 +15282,17 @@
    "cache_hit_rate": 0.6521697536769471,
    "reference_cost_usd": 0.040520575,
    "opus5_estimate_usd": 0.7868815,
+   "cost_split_usd": {
+    "cached_input": 0.005283325000000001,
+    "uncached_input": 0.02817825,
+    "output": 0.007059
+   },
+   "bypass_cache": {
+    "calls": 0,
+    "cache_hit": 0,
+    "miss_first_after_switch": 0,
+    "miss_other": 0
+   },
    "latency_per_call_s": [],
    "wall_s": null,
    "switches": 0,
@@ -14204,6 +15332,17 @@
    "cache_hit_rate": 0.0,
    "reference_cost_usd": 0.0,
    "opus5_estimate_usd": 0.0,
+   "cost_split_usd": {
+    "cached_input": 0.0,
+    "uncached_input": 0.0,
+    "output": 0.0
+   },
+   "bypass_cache": {
+    "calls": 0,
+    "cache_hit": 0,
+    "miss_first_after_switch": 0,
+    "miss_other": 0
+   },
    "latency_per_call_s": [],
    "wall_s": null,
    "switches": 0,
@@ -14243,6 +15382,17 @@
    "cache_hit_rate": 0.0,
    "reference_cost_usd": 0.0,
    "opus5_estimate_usd": 0.0,
+   "cost_split_usd": {
+    "cached_input": 0.0,
+    "uncached_input": 0.0,
+    "output": 0.0
+   },
+   "bypass_cache": {
+    "calls": 0,
+    "cache_hit": 0,
+    "miss_first_after_switch": 0,
+    "miss_other": 0
+   },
    "latency_per_call_s": [],
    "wall_s": null,
    "switches": 0,
@@ -14282,6 +15432,17 @@
    "cache_hit_rate": 0.0,
    "reference_cost_usd": 0.0,
    "opus5_estimate_usd": 0.0,
+   "cost_split_usd": {
+    "cached_input": 0.0,
+    "uncached_input": 0.0,
+    "output": 0.0
+   },
+   "bypass_cache": {
+    "calls": 0,
+    "cache_hit": 0,
+    "miss_first_after_switch": 0,
+    "miss_other": 0
+   },
    "latency_per_call_s": [],
    "wall_s": null,
    "switches": 0,
@@ -14321,6 +15482,17 @@
    "cache_hit_rate": 0.0,
    "reference_cost_usd": 0.0,
    "opus5_estimate_usd": 0.0,
+   "cost_split_usd": {
+    "cached_input": 0.0,
+    "uncached_input": 0.0,
+    "output": 0.0
+   },
+   "bypass_cache": {
+    "calls": 0,
+    "cache_hit": 0,
+    "miss_first_after_switch": 0,
+    "miss_other": 0
+   },
    "latency_per_call_s": [],
    "wall_s": null,
    "switches": 0,
@@ -14362,6 +15534,17 @@
    "cache_hit_rate": 0.5272795057520239,
    "reference_cost_usd": 0.03025805,
    "opus5_estimate_usd": 0.586516,
+   "cost_split_usd": {
+    "cached_input": 0.0024750500000000003,
+    "uncached_input": 0.0221895,
+    "output": 0.0055935
+   },
+   "bypass_cache": {
+    "calls": 0,
+    "cache_hit": 0,
+    "miss_first_after_switch": 0,
+    "miss_other": 0
+   },
    "latency_per_call_s": [],
    "wall_s": null,
    "switches": 0,
@@ -14401,6 +15584,17 @@
    "cache_hit_rate": 0.0,
    "reference_cost_usd": 0.0,
    "opus5_estimate_usd": 0.0,
+   "cost_split_usd": {
+    "cached_input": 0.0,
+    "uncached_input": 0.0,
+    "output": 0.0
+   },
+   "bypass_cache": {
+    "calls": 0,
+    "cache_hit": 0,
+    "miss_first_after_switch": 0,
+    "miss_other": 0
+   },
    "latency_per_call_s": [],
    "wall_s": null,
    "switches": 0,
@@ -14440,6 +15634,17 @@
    "cache_hit_rate": 0.0,
    "reference_cost_usd": 0.0,
    "opus5_estimate_usd": 0.0,
+   "cost_split_usd": {
+    "cached_input": 0.0,
+    "uncached_input": 0.0,
+    "output": 0.0
+   },
+   "bypass_cache": {
+    "calls": 0,
+    "cache_hit": 0,
+    "miss_first_after_switch": 0,
+    "miss_other": 0
+   },
    "latency_per_call_s": [],
    "wall_s": null,
    "switches": 0,
@@ -14481,6 +15686,17 @@
    "cache_hit_rate": 0.7940457007318459,
    "reference_cost_usd": 0.08337430000000001,
    "opus5_estimate_usd": 1.626576,
+   "cost_split_usd": {
+    "cached_input": 0.0197848,
+    "uncached_input": 0.0513165,
+    "output": 0.012273
+   },
+   "bypass_cache": {
+    "calls": 0,
+    "cache_hit": 0,
+    "miss_first_after_switch": 0,
+    "miss_other": 0
+   },
    "latency_per_call_s": [],
    "wall_s": null,
    "switches": 0,
@@ -14927,6 +16143,38 @@
  },
  "max_prompt_tokens": 154947,
  "runs_with_compaction": 0,
+ "bypass_cache_by_config": {
+  "D/tuning": {
+   "calls": 151,
+   "cache_hit": 121,
+   "miss_first_after_switch": 11,
+   "miss_other": 19
+  },
+  "D/heldout": {
+   "calls": 104,
+   "cache_hit": 85,
+   "miss_first_after_switch": 9,
+   "miss_other": 10
+  },
+  "D-inject/tuning": {
+   "calls": 43,
+   "cache_hit": 31,
+   "miss_first_after_switch": 7,
+   "miss_other": 5
+  },
+  "D-inject/other": {
+   "calls": 69,
+   "cache_hit": 49,
+   "miss_first_after_switch": 5,
+   "miss_other": 15
+  },
+  "E/tuning": {
+   "calls": 38,
+   "cache_hit": 25,
+   "miss_first_after_switch": 8,
+   "miss_other": 5
+  }
+ },
  "heldout_before_tag": [
   [
    "A",

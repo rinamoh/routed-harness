@@ -78,6 +78,7 @@ def trial_record(config_dir, job_dir, trial_dir):
     calls, prev_t, lat, mix = [], None, [], {}
     tok = {"input": 0, "cacheRead": 0, "cacheWrite": 0, "output": 0}
     ref_cost = opus = 0.0
+    split = {"cached_input": 0.0, "uncached_input": 0.0, "output": 0.0}  # reference $ by token kind
     final_stop = None
     final_err = ""
     error_codes = {}
@@ -102,6 +103,9 @@ def trial_record(config_dir, job_dir, trial_dir):
                 p = PRICE_BY_PROVIDER.get(prov)
                 if p:
                     ref_cost += usd(inp, p["input"]) + usd(cr, p["cache_read"]) + usd(cw, p["cache_write"]) + usd(out, p["output"])
+                    split["cached_input"] += usd(cr, p["cache_read"])
+                    split["uncached_input"] += usd(inp, p["input"]) + usd(cw, p["cache_write"])
+                    split["output"] += usd(out, p["output"])
                 opus += usd(inp + cw, REF["input"]) + usd(cr, REF["cache_read"]) + usd(out, REF["output"])
                 for k, v in zip(("input", "cacheRead", "cacheWrite", "output"), (inp, cr, cw, out)):
                     tok[k] += v
@@ -130,6 +134,8 @@ def trial_record(config_dir, job_dir, trial_dir):
             tok = {"input": fresh, "cacheRead": n_cache, "cacheWrite": 0, "output": n_out}
             ref_cost = usd(fresh, p["input"]) + usd(n_cache, p["cache_read"]) + usd(n_out, p["output"])
             opus = usd(fresh, REF["input"]) + usd(n_cache, REF["cache_read"]) + usd(n_out, REF["output"])
+            split = {"cached_input": usd(n_cache, p["cache_read"]), "uncached_input": usd(fresh, p["input"]),
+                     "output": usd(n_out, p["output"])}
             mix = {"google (Harbor token counts)": None}
 
     # pacing waits (seconds) to subtract from model latency, one per request record
@@ -153,6 +159,24 @@ def trial_record(config_dir, job_dir, trial_dir):
                                  "estimated_next_usd": est.get("switch_next_usd"), "actual_input_usd": e.get("actual_input_cost_usd"),
                                  "reported_cache_read": (e.get("usage") or {}).get("cacheRead"), "served_tier": e.get("served_tier")})
             pending = None
+    # Thought-signature bypass (a request rewrite): did the Google call that followed still read its cache?
+    # A miss on the first Google call after a switch from low is expected (cold cache), not caused by the rewrite.
+    bypass = {"calls": 0, "cache_hit": 0, "miss_first_after_switch": 0, "miss_other": 0}
+    prev_served, pend_bypass = None, False
+    for e in trace:
+        if e.get("kind") == "thought_signature_bypass":
+            pend_bypass = True
+        elif e.get("kind") == "served":
+            if pend_bypass:
+                bypass["calls"] += 1
+                if ((e.get("usage") or {}).get("cacheRead") or 0) > 0:
+                    bypass["cache_hit"] += 1
+                elif prev_served == "low":
+                    bypass["miss_first_after_switch"] += 1
+                else:
+                    bypass["miss_other"] += 1
+            pend_bypass = False
+            prev_served = e.get("served_tier")
     ceiling = any(e.get("kind") == "ceiling_reached" for e in trace)
     # A run our own call ceiling stopped is a ceiling stop, not infrastructure. An error can only be
     # blamed for a FAILED task: a run whose tests passed is a valid pass however its last call ended.
@@ -165,7 +189,7 @@ def trial_record(config_dir, job_dir, trial_dir):
         "reward": reward, "exception": exc, "ended_on_error": ended_on_error, "infra": infra,
         "calls": len(calls), "model_mix": mix, "tokens": tok,
         "cache_hit_rate": tok["cacheRead"] / max(tok["input"] + tok["cacheRead"] + tok["cacheWrite"], 1),
-        "reference_cost_usd": ref_cost, "opus5_estimate_usd": opus,
+        "reference_cost_usd": ref_cost, "opus5_estimate_usd": opus, "cost_split_usd": split, "bypass_cache": bypass,
         "latency_per_call_s": lat_model, "wall_s": (last_t - first_t).total_seconds() if first_t and last_t else None,
         "switches": switches, "decisions": len(decisions),
         "ceiling_reached": ceiling, "final_stop": final_stop, "final_error": final_err[:200],
@@ -230,10 +254,13 @@ def main():
     summary = {}
     for (cfg, st, task), t in counted.items():
         s = summary.setdefault((cfg, st), {"tasks": [], "passes": 0, "ref_cost": 0.0, "opus": 0.0, "lat": [], "wall": [],
-                                           "switches": 0, "calls": 0, "cache_read": 0, "prompt": 0, "ceiling": 0})
+                                           "switches": 0, "calls": 0, "cache_read": 0, "prompt": 0, "ceiling": 0,
+                                           "split": {"cached_input": 0.0, "uncached_input": 0.0, "output": 0.0}})
         s["tasks"].append(task)
         s["passes"] += 1 if t["reward"] == 1.0 else 0
         s["ref_cost"] += t["reference_cost_usd"]
+        for k, v in t["cost_split_usd"].items():
+            s["split"][k] += v
         s["opus"] += t["opus5_estimate_usd"]
         s["lat"] += t["latency_per_call_s"]
         if t["wall_s"]:
@@ -256,6 +283,8 @@ def main():
             "latency_call_median_s": pct(s["lat"], 0.5), "latency_call_p90_s": pct(s["lat"], 0.9),
             "wall_task_median_s": pct(s["wall"], 0.5), "switches": s["switches"], "calls": s["calls"],
             "cache_hit_rate": s["cache_read"] / s["prompt"] if s["prompt"] else None, "ceiling_reached": s["ceiling"],
+            "cost_split_usd": s["split"],
+            "cost_split_per_passed_task_usd": {k: v / s["passes"] for k, v in s["split"].items()} if s["passes"] else None,
         })
 
     paired = []
@@ -292,6 +321,13 @@ def main():
             "after_switch": sw,
         }
 
+    bypass_by_cfg = {}
+    for t in counted.values():
+        if t["bypass_cache"]["calls"]:
+            b = bypass_by_cfg.setdefault(f'{t["config"]}/{t["set"]}', {k: 0 for k in t["bypass_cache"]})
+            for k, v in t["bypass_cache"].items():
+                b[k] += v
+
     late = [t for t in trials if t["set"] == "heldout" and tag_time and t["started"] and ts(t["started"]) and ts(t["started"]) < tag_time]
     inj = [t for t in trials if t["config"] == "D-inject"]
     os.makedirs(a.out, exist_ok=True)
@@ -301,6 +337,7 @@ def main():
                "provider_errors_by_code": {c: sum(t["error_codes"].get(c, 0) for t in trials) for c in sorted({k for t in trials for k in t["error_codes"]})},
                "max_prompt_tokens": max((t["max_prompt_tokens"] for t in trials), default=0),
                "runs_with_compaction": sum(1 for t in trials if t["compactions"]),
+               "bypass_cache_by_config": bypass_by_cfg,
                "heldout_before_tag": [(t["config"], t["task"], t["started"]) for t in late],
                "injection": {"trials": len(inj), "floor_triggered": sum(t["floor_triggered"] for t in inj),
                              "floor_violations": sum(t["floor_violations"] for t in inj),
@@ -312,6 +349,13 @@ def main():
         o.write("| Config | Set | n | Passed | Pass rate | Infra excluded | Ref. cost $ | $/passed task | Opus 5 est. $ | Cache hit | Call median s | Call p90 s | Switches | Ceiling hits |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n")
         for r in rows:
             o.write(f"| {r['config']} | {r['set']} | {r['n']} | {r['passes']} | {f(r['pass_rate'],2)} | {r['infra_excluded']} | {f(r['reference_cost_usd'],4)} | {f(r['cost_per_passed_task_usd'],4)} | {f(r['opus5_estimate_usd'],2)} | {f(r['cache_hit_rate'],2)} | {f(r['latency_call_median_s'],1)} | {f(r['latency_call_p90_s'],1)} | {r['switches']} | {r['ceiling_reached']} |\n")
+        o.write("\n| Config | Set | Passed | Cached input $ | Uncached input $ | Output $ | Total $ | Cached input $/passed | Uncached input $/passed | Output $/passed | $/passed task |\n|---|---|---|---|---|---|---|---|---|---|---|\n")
+        for r in rows:
+            sp, pp = r["cost_split_usd"], r["cost_split_per_passed_task_usd"] or {}
+            o.write(f"| {r['config']} | {r['set']} | {r['passes']}/{r['n']} | {f(sp['cached_input'],4)} | {f(sp['uncached_input'],4)} | {f(sp['output'],4)} | {f(sum(sp.values()),4)} | {f(pp.get('cached_input'),4)} | {f(pp.get('uncached_input'),4)} | {f(pp.get('output'),4)} | {f(r['cost_per_passed_task_usd'],4)} |\n")
+        o.write("\n| Config/set | Google calls after a signature rewrite | Read cache | Missed: first call after switch (cold, expected) | Missed: other |\n|---|---|---|---|---|\n")
+        for k, b in sorted(bypass_by_cfg.items()):
+            o.write(f"| {k} | {b['calls']} | {b['cache_hit']} | {b['miss_first_after_switch']} | {b['miss_other']} |\n")
         o.write("\n| Set | Config vs A | Tasks in common | Mean diff | 95% CI (bootstrap) | Discordant | Smallest detectable drop (conservative) |\n|---|---|---|---|---|---|---|\n")
         for p in paired:
             ci = "n/a" if not p["ci95_bootstrap"] else f"[{p['ci95_bootstrap'][0]:+.2f}, {p['ci95_bootstrap'][1]:+.2f}]"
@@ -323,7 +367,8 @@ def main():
         for t in trials:
             used = counted.get((t["config"], t["set"], t["task"])) is t
             o.write(f"| {t['config']} | {t['set']} | {t['task']} | {t['job']}/{t['trial']}{' (counted)' if used else ''} | {t['reward']} | {t['exception'] or ('ended on error' if t['ended_on_error'] else '')} | {t['calls']} | {t['model_mix']} | {f(t['reference_cost_usd'],4)} | {t['switches']} |\n")
-    print(open(os.path.join(a.out, "tables.md")).read().split("\n\n")[0])
+    _parts = open(os.path.join(a.out, "tables.md")).read().split("\n\n")
+    print("\n\n".join(_parts[:3]))
     allc = {}
     for t in trials:
         for k, v in t["error_codes"].items():
