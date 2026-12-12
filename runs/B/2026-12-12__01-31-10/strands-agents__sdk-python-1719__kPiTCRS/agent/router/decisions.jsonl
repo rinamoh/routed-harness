@@ -1,0 +1,164 @@
+{"ts":"2026-12-12T00:56:23.705Z","config":"B","kind":"plugin_loaded","version":"0.1.1","pace_tpm":0,"pace_rpm":30,"max_calls":150}
+{"ts":"2026-12-12T00:56:23.806Z","config":"B","kind":"request","call":1,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","est_prompt_tokens":8103,"pace_wait_ms":0}
+{"ts":"2026-12-12T00:56:25.850Z","config":"B","kind":"response","call":1,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","usage":{"input":7802,"cacheRead":0,"cacheWrite":0,"output":199},"stop_reason":"toolUse"}
+{"ts":"2026-12-12T00:56:25.867Z","config":"B","kind":"request","call":2,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","est_prompt_tokens":9802,"pace_wait_ms":0}
+{"ts":"2026-12-12T00:56:33.137Z","config":"B","kind":"response","call":2,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","usage":{"input":21080,"cacheRead":0,"cacheWrite":0,"output":565},"stop_reason":"toolUse"}
+{"ts":"2026-12-12T00:56:33.141Z","config":"B","kind":"request","call":3,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","est_prompt_tokens":23080,"pace_wait_ms":0}
+{"ts":"2026-12-12T00:56:34.544Z","config":"B","kind":"response","call":3,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","usage":{"input":628,"cacheRead":21120,"cacheWrite":0,"output":123},"stop_reason":"toolUse"}
+{"ts":"2026-12-12T00:56:34.547Z","config":"B","kind":"request","call":4,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","est_prompt_tokens":23748,"pace_wait_ms":0}
+{"ts":"2026-12-12T00:56:36.382Z","config":"B","kind":"response","call":4,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","usage":{"input":869,"cacheRead":21120,"cacheWrite":0,"output":71},"stop_reason":"toolUse"}
+{"ts":"2026-12-12T00:56:36.397Z","config":"B","kind":"request","call":5,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","est_prompt_tokens":23989,"pace_wait_ms":0}
+{"ts":"2026-12-12T00:56:37.700Z","config":"B","kind":"response","call":5,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","usage":{"input":981,"cacheRead":21120,"cacheWrite":0,"output":83},"stop_reason":"toolUse"}
+{"ts":"2026-12-12T00:56:37.706Z","config":"B","kind":"request","call":6,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","est_prompt_tokens":24101,"pace_wait_ms":0}
+{"ts":"2026-12-12T00:56:40.484Z","config":"B","kind":"response","call":6,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","usage":{"input":1404,"cacheRead":21120,"cacheWrite":0,"output":71},"stop_reason":"toolUse"}
+{"ts":"2026-12-12T00:56:40.494Z","config":"B","kind":"request","call":7,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","est_prompt_tokens":24524,"pace_wait_ms":0}
+{"ts":"2026-12-12T00:56:48.333Z","config":"B","kind":"response","call":7,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","usage":{"input":1743,"cacheRead":21120,"cacheWrite":0,"output":1136},"stop_reason":"toolUse"}
+{"ts":"2026-12-12T00:56:48.344Z","config":"B","kind":"request","call":8,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","est_prompt_tokens":24863,"pace_wait_ms":0}
+{"ts":"2026-12-12T00:56:56.939Z","config":"B","kind":"response","call":8,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","usage":{"input":803,"cacheRead":23232,"cacheWrite":0,"output":924},"stop_reason":"toolUse"}
+{"ts":"2026-12-12T00:56:56.951Z","config":"B","kind":"request","call":9,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","est_prompt_tokens":26035,"pace_wait_ms":0}
+{"ts":"2026-12-12T00:56:57.519Z","config":"B","kind":"response","call":9,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","usage":{"input":0,"cacheRead":0,"cacheWrite":0,"output":0},"stop_reason":"error","error":"429 {\"status\":429,\"title\":\"Too Many Requests\"}"}
+{"ts":"2026-12-12T00:56:57.520Z","config":"B","kind":"run_end","calls":9,"pace_wait_ms_total":0}
+{"ts":"2026-12-12T00:57:07.542Z","config":"B","kind":"request","call":10,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","est_prompt_tokens":26035,"pace_wait_ms":0}
+{"ts":"2026-12-12T00:57:08.112Z","config":"B","kind":"response","call":10,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","usage":{"input":0,"cacheRead":0,"cacheWrite":0,"output":0},"stop_reason":"error","error":"429 {\"status\":429,\"title\":\"Too Many Requests\"}"}
+{"ts":"2026-12-12T00:57:08.113Z","config":"B","kind":"run_end","calls":10,"pace_wait_ms_total":0}
+{"ts":"2026-12-12T00:57:28.134Z","config":"B","kind":"request","call":11,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","est_prompt_tokens":26035,"pace_wait_ms":0}
+{"ts":"2026-12-12T00:57:28.692Z","config":"B","kind":"response","call":11,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","usage":{"input":0,"cacheRead":0,"cacheWrite":0,"output":0},"stop_reason":"error","error":"429 {\"status\":429,\"title\":\"Too Many Requests\"}"}
+{"ts":"2026-12-12T00:57:28.693Z","config":"B","kind":"run_end","calls":11,"pace_wait_ms_total":0}
+{"ts":"2026-12-12T00:58:08.731Z","config":"B","kind":"request","call":12,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","est_prompt_tokens":26035,"pace_wait_ms":0}
+{"ts":"2026-12-12T00:58:13.798Z","config":"B","kind":"response","call":12,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","usage":{"input":1763,"cacheRead":23232,"cacheWrite":0,"output":298},"stop_reason":"toolUse"}
+{"ts":"2026-12-12T00:58:13.807Z","config":"B","kind":"request","call":13,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","est_prompt_tokens":26995,"pace_wait_ms":0}
+{"ts":"2026-12-12T00:58:19.104Z","config":"B","kind":"response","call":13,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","usage":{"input":2097,"cacheRead":23232,"cacheWrite":0,"output":859},"stop_reason":"toolUse"}
+{"ts":"2026-12-12T00:58:19.116Z","config":"B","kind":"request","call":14,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","est_prompt_tokens":27329,"pace_wait_ms":0}
+{"ts":"2026-12-12T00:58:21.434Z","config":"B","kind":"response","call":14,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","usage":{"input":881,"cacheRead":25344,"cacheWrite":0,"output":79},"stop_reason":"toolUse"}
+{"ts":"2026-12-12T00:58:21.441Z","config":"B","kind":"request","call":15,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","est_prompt_tokens":28225,"pace_wait_ms":0}
+{"ts":"2026-12-12T00:58:31.272Z","config":"B","kind":"response","call":15,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","usage":{"input":2279,"cacheRead":25344,"cacheWrite":0,"output":1370},"stop_reason":"toolUse"}
+{"ts":"2026-12-12T00:58:31.281Z","config":"B","kind":"request","call":16,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","est_prompt_tokens":29623,"pace_wait_ms":0}
+{"ts":"2026-12-12T00:58:32.759Z","config":"B","kind":"response","call":16,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","usage":{"input":1574,"cacheRead":27456,"cacheWrite":0,"output":77},"stop_reason":"toolUse"}
+{"ts":"2026-12-12T00:58:32.788Z","config":"B","kind":"request","call":17,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","est_prompt_tokens":31030,"pace_wait_ms":0}
+{"ts":"2026-12-12T00:58:34.143Z","config":"B","kind":"response","call":17,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","usage":{"input":1680,"cacheRead":27456,"cacheWrite":0,"output":52},"stop_reason":"toolUse"}
+{"ts":"2026-12-12T00:58:34.325Z","config":"B","kind":"request","call":18,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","est_prompt_tokens":31136,"pace_wait_ms":0}
+{"ts":"2026-12-12T00:58:34.870Z","config":"B","kind":"response","call":18,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","usage":{"input":0,"cacheRead":0,"cacheWrite":0,"output":0},"stop_reason":"error","error":"429 {\"status\":429,\"title\":\"Too Many Requests\"}"}
+{"ts":"2026-12-12T00:58:34.871Z","config":"B","kind":"run_end","calls":18,"pace_wait_ms_total":0}
+{"ts":"2026-12-12T00:58:44.881Z","config":"B","kind":"request","call":19,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","est_prompt_tokens":31136,"pace_wait_ms":0}
+{"ts":"2026-12-12T00:58:46.159Z","config":"B","kind":"response","call":19,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","usage":{"input":1780,"cacheRead":27456,"cacheWrite":0,"output":48},"stop_reason":"toolUse"}
+{"ts":"2026-12-12T00:58:46.222Z","config":"B","kind":"request","call":20,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","est_prompt_tokens":31236,"pace_wait_ms":0}
+{"ts":"2026-12-12T00:58:46.795Z","config":"B","kind":"response","call":20,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","usage":{"input":0,"cacheRead":0,"cacheWrite":0,"output":0},"stop_reason":"error","error":"429 {\"status\":429,\"title\":\"Too Many Requests\"}"}
+{"ts":"2026-12-12T00:58:46.795Z","config":"B","kind":"run_end","calls":20,"pace_wait_ms_total":0}
+{"ts":"2026-12-12T00:58:56.806Z","config":"B","kind":"request","call":21,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","est_prompt_tokens":31236,"pace_wait_ms":0}
+{"ts":"2026-12-12T00:58:57.367Z","config":"B","kind":"response","call":21,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","usage":{"input":0,"cacheRead":0,"cacheWrite":0,"output":0},"stop_reason":"error","error":"429 {\"status\":429,\"title\":\"Too Many Requests\"}"}
+{"ts":"2026-12-12T00:58:57.367Z","config":"B","kind":"run_end","calls":21,"pace_wait_ms_total":0}
+{"ts":"2026-12-12T00:59:17.382Z","config":"B","kind":"request","call":22,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","est_prompt_tokens":31236,"pace_wait_ms":0}
+{"ts":"2026-12-12T00:59:19.176Z","config":"B","kind":"response","call":22,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","usage":{"input":1876,"cacheRead":27456,"cacheWrite":0,"output":54},"stop_reason":"toolUse"}
+{"ts":"2026-12-12T00:59:22.744Z","config":"B","kind":"request","call":23,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","est_prompt_tokens":31332,"pace_wait_ms":0}
+{"ts":"2026-12-12T00:59:24.152Z","config":"B","kind":"response","call":23,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","usage":{"input":2021,"cacheRead":27456,"cacheWrite":0,"output":55},"stop_reason":"toolUse"}
+{"ts":"2026-12-12T00:59:24.302Z","config":"B","kind":"request","call":24,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","est_prompt_tokens":31477,"pace_wait_ms":0}
+{"ts":"2026-12-12T00:59:24.878Z","config":"B","kind":"response","call":24,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","usage":{"input":0,"cacheRead":0,"cacheWrite":0,"output":0},"stop_reason":"error","error":"429 {\"status\":429,\"title\":\"Too Many Requests\"}"}
+{"ts":"2026-12-12T00:59:24.879Z","config":"B","kind":"run_end","calls":24,"pace_wait_ms_total":0}
+{"ts":"2026-12-12T00:59:34.888Z","config":"B","kind":"request","call":25,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","est_prompt_tokens":31477,"pace_wait_ms":0}
+{"ts":"2026-12-12T00:59:36.316Z","config":"B","kind":"response","call":25,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","usage":{"input":2148,"cacheRead":27456,"cacheWrite":0,"output":55},"stop_reason":"toolUse"}
+{"ts":"2026-12-12T01:00:21.020Z","config":"B","kind":"request","call":26,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","est_prompt_tokens":31604,"pace_wait_ms":0}
+{"ts":"2026-12-12T01:00:22.982Z","config":"B","kind":"response","call":26,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","usage":{"input":220,"cacheRead":29568,"cacheWrite":0,"output":63},"stop_reason":"toolUse"}
+{"ts":"2026-12-12T01:00:23.318Z","config":"B","kind":"request","call":27,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","est_prompt_tokens":31788,"pace_wait_ms":0}
+{"ts":"2026-12-12T01:00:25.896Z","config":"B","kind":"response","call":27,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","usage":{"input":374,"cacheRead":29568,"cacheWrite":0,"output":56},"stop_reason":"toolUse"}
+{"ts":"2026-12-12T01:00:26.250Z","config":"B","kind":"request","call":28,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","est_prompt_tokens":31942,"pace_wait_ms":0}
+{"ts":"2026-12-12T01:00:27.838Z","config":"B","kind":"response","call":28,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","usage":{"input":499,"cacheRead":29568,"cacheWrite":0,"output":49},"stop_reason":"toolUse"}
+{"ts":"2026-12-12T01:00:41.525Z","config":"B","kind":"request","call":29,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","est_prompt_tokens":32067,"pace_wait_ms":0}
+{"ts":"2026-12-12T01:00:44.783Z","config":"B","kind":"response","call":29,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","usage":{"input":639,"cacheRead":29568,"cacheWrite":0,"output":56},"stop_reason":"toolUse"}
+{"ts":"2026-12-12T01:00:45.526Z","config":"B","kind":"request","call":30,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","est_prompt_tokens":32207,"pace_wait_ms":0}
+{"ts":"2026-12-12T01:00:48.487Z","config":"B","kind":"response","call":30,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","usage":{"input":3333,"cacheRead":29568,"cacheWrite":0,"output":154},"stop_reason":"toolUse"}
+{"ts":"2026-12-12T01:00:48.494Z","config":"B","kind":"request","call":31,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","est_prompt_tokens":34901,"pace_wait_ms":0}
+{"ts":"2026-12-12T01:00:49.795Z","config":"B","kind":"response","call":31,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","usage":{"input":0,"cacheRead":0,"cacheWrite":0,"output":0},"stop_reason":"error","error":"429 {\"status\":429,\"title\":\"Too Many Requests\"}"}
+{"ts":"2026-12-12T01:00:49.796Z","config":"B","kind":"run_end","calls":31,"pace_wait_ms_total":0}
+{"ts":"2026-12-12T01:00:59.798Z","config":"B","kind":"request","call":32,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","est_prompt_tokens":34901,"pace_wait_ms":0}
+{"ts":"2026-12-12T01:01:02.995Z","config":"B","kind":"response","call":32,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","usage":{"input":1412,"cacheRead":31680,"cacheWrite":0,"output":56},"stop_reason":"toolUse"}
+{"ts":"2026-12-12T01:01:03.698Z","config":"B","kind":"request","call":33,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","est_prompt_tokens":35092,"pace_wait_ms":0}
+{"ts":"2026-12-12T01:01:14.776Z","config":"B","kind":"response","call":33,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","usage":{"input":5505,"cacheRead":31680,"cacheWrite":0,"output":711},"stop_reason":"toolUse"}
+{"ts":"2026-12-12T01:01:15.110Z","config":"B","kind":"request","call":34,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","est_prompt_tokens":39185,"pace_wait_ms":0}
+{"ts":"2026-12-12T01:01:19.872Z","config":"B","kind":"response","call":34,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","usage":{"input":2047,"cacheRead":35904,"cacheWrite":0,"output":532},"stop_reason":"toolUse"}
+{"ts":"2026-12-12T01:01:19.881Z","config":"B","kind":"request","call":35,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","est_prompt_tokens":39951,"pace_wait_ms":0}
+{"ts":"2026-12-12T01:01:21.018Z","config":"B","kind":"response","call":35,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","usage":{"input":0,"cacheRead":0,"cacheWrite":0,"output":0},"stop_reason":"error","error":"429 {\"status\":429,\"title\":\"Too Many Requests\"}"}
+{"ts":"2026-12-12T01:01:21.019Z","config":"B","kind":"run_end","calls":35,"pace_wait_ms_total":0}
+{"ts":"2026-12-12T01:01:31.030Z","config":"B","kind":"request","call":36,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","est_prompt_tokens":39951,"pace_wait_ms":0}
+{"ts":"2026-12-12T01:01:32.379Z","config":"B","kind":"response","call":36,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","usage":{"input":0,"cacheRead":0,"cacheWrite":0,"output":0},"stop_reason":"error","error":"429 {\"status\":429,\"title\":\"Too Many Requests\"}"}
+{"ts":"2026-12-12T01:01:32.380Z","config":"B","kind":"run_end","calls":36,"pace_wait_ms_total":0}
+{"ts":"2026-12-12T01:01:52.387Z","config":"B","kind":"request","call":37,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","est_prompt_tokens":39951,"pace_wait_ms":0}
+{"ts":"2026-12-12T01:01:53.945Z","config":"B","kind":"response","call":37,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","usage":{"input":503,"cacheRead":38016,"cacheWrite":0,"output":71},"stop_reason":"toolUse"}
+{"ts":"2026-12-12T01:01:54.590Z","config":"B","kind":"request","call":38,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","est_prompt_tokens":40519,"pace_wait_ms":0}
+{"ts":"2026-12-12T01:01:56.095Z","config":"B","kind":"response","call":38,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","usage":{"input":1342,"cacheRead":38016,"cacheWrite":0,"output":95},"stop_reason":"toolUse"}
+{"ts":"2026-12-12T01:01:56.730Z","config":"B","kind":"request","call":39,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","est_prompt_tokens":41358,"pace_wait_ms":0}
+{"ts":"2026-12-12T01:01:57.316Z","config":"B","kind":"response","call":39,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","usage":{"input":0,"cacheRead":0,"cacheWrite":0,"output":0},"stop_reason":"error","error":"429 {\"status\":429,\"title\":\"Too Many Requests\"}"}
+{"ts":"2026-12-12T01:01:57.317Z","config":"B","kind":"run_end","calls":39,"pace_wait_ms_total":0}
+{"ts":"2026-12-12T01:02:07.324Z","config":"B","kind":"request","call":40,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","est_prompt_tokens":41358,"pace_wait_ms":0}
+{"ts":"2026-12-12T01:02:11.934Z","config":"B","kind":"response","call":40,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","usage":{"input":2820,"cacheRead":38016,"cacheWrite":0,"output":498},"stop_reason":"toolUse"}
+{"ts":"2026-12-12T01:02:12.263Z","config":"B","kind":"request","call":41,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","est_prompt_tokens":42836,"pace_wait_ms":0}
+{"ts":"2026-12-12T01:02:12.818Z","config":"B","kind":"response","call":41,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","usage":{"input":0,"cacheRead":0,"cacheWrite":0,"output":0},"stop_reason":"error","error":"429 {\"status\":429,\"title\":\"Too Many Requests\"}"}
+{"ts":"2026-12-12T01:02:12.820Z","config":"B","kind":"run_end","calls":41,"pace_wait_ms_total":0}
+{"ts":"2026-12-12T01:02:22.833Z","config":"B","kind":"request","call":42,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","est_prompt_tokens":42836,"pace_wait_ms":0}
+{"ts":"2026-12-12T01:02:25.515Z","config":"B","kind":"response","call":42,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","usage":{"input":1372,"cacheRead":40128,"cacheWrite":0,"output":294},"stop_reason":"toolUse"}
+{"ts":"2026-12-12T01:02:25.862Z","config":"B","kind":"request","call":43,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","est_prompt_tokens":43500,"pace_wait_ms":0}
+{"ts":"2026-12-12T01:02:26.469Z","config":"B","kind":"response","call":43,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","usage":{"input":0,"cacheRead":0,"cacheWrite":0,"output":0},"stop_reason":"error","error":"429 {\"status\":429,\"title\":\"Too Many Requests\"}"}
+{"ts":"2026-12-12T01:02:26.472Z","config":"B","kind":"run_end","calls":43,"pace_wait_ms_total":0}
+{"ts":"2026-12-12T01:02:36.481Z","config":"B","kind":"request","call":44,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","est_prompt_tokens":43500,"pace_wait_ms":0}
+{"ts":"2026-12-12T01:02:38.699Z","config":"B","kind":"response","call":44,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","usage":{"input":1735,"cacheRead":40128,"cacheWrite":0,"output":183},"stop_reason":"toolUse"}
+{"ts":"2026-12-12T01:02:39.036Z","config":"B","kind":"request","call":45,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","est_prompt_tokens":43863,"pace_wait_ms":0}
+{"ts":"2026-12-12T01:02:41.134Z","config":"B","kind":"response","call":45,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","usage":{"input":1989,"cacheRead":40128,"cacheWrite":0,"output":194},"stop_reason":"toolUse"}
+{"ts":"2026-12-12T01:02:41.148Z","config":"B","kind":"request","call":46,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","est_prompt_tokens":44117,"pace_wait_ms":0}
+{"ts":"2026-12-12T01:02:41.712Z","config":"B","kind":"response","call":46,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","usage":{"input":0,"cacheRead":0,"cacheWrite":0,"output":0},"stop_reason":"error","error":"429 {\"status\":429,\"title\":\"Too Many Requests\"}"}
+{"ts":"2026-12-12T01:02:41.713Z","config":"B","kind":"run_end","calls":46,"pace_wait_ms_total":0}
+{"ts":"2026-12-12T01:02:51.720Z","config":"B","kind":"request","call":47,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","est_prompt_tokens":44117,"pace_wait_ms":0}
+{"ts":"2026-12-12T01:02:53.559Z","config":"B","kind":"response","call":47,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","usage":{"input":791,"cacheRead":42240,"cacheWrite":0,"output":99},"stop_reason":"toolUse"}
+{"ts":"2026-12-12T01:02:54.303Z","config":"B","kind":"request","call":48,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","est_prompt_tokens":45031,"pace_wait_ms":0}
+{"ts":"2026-12-12T01:02:54.874Z","config":"B","kind":"response","call":48,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","usage":{"input":0,"cacheRead":0,"cacheWrite":0,"output":0},"stop_reason":"error","error":"429 {\"status\":429,\"title\":\"Too Many Requests\"}"}
+{"ts":"2026-12-12T01:02:54.874Z","config":"B","kind":"run_end","calls":48,"pace_wait_ms_total":0}
+{"ts":"2026-12-12T01:03:04.883Z","config":"B","kind":"request","call":49,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","est_prompt_tokens":45031,"pace_wait_ms":0}
+{"ts":"2026-12-12T01:03:05.475Z","config":"B","kind":"response","call":49,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","usage":{"input":0,"cacheRead":0,"cacheWrite":0,"output":0},"stop_reason":"error","error":"429 {\"status\":429,\"title\":\"Too Many Requests\"}"}
+{"ts":"2026-12-12T01:03:05.476Z","config":"B","kind":"run_end","calls":49,"pace_wait_ms_total":0}
+{"ts":"2026-12-12T01:03:25.502Z","config":"B","kind":"request","call":50,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","est_prompt_tokens":45031,"pace_wait_ms":0}
+{"ts":"2026-12-12T01:03:28.788Z","config":"B","kind":"response","call":50,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","usage":{"input":2030,"cacheRead":42240,"cacheWrite":0,"output":232},"stop_reason":"toolUse"}
+{"ts":"2026-12-12T01:03:28.801Z","config":"B","kind":"request","call":51,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","est_prompt_tokens":46270,"pace_wait_ms":0}
+{"ts":"2026-12-12T01:03:30.114Z","config":"B","kind":"response","call":51,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","usage":{"input":0,"cacheRead":0,"cacheWrite":0,"output":0},"stop_reason":"error","error":"429 {\"status\":429,\"title\":\"Too Many Requests\"}"}
+{"ts":"2026-12-12T01:03:30.115Z","config":"B","kind":"run_end","calls":51,"pace_wait_ms_total":0}
+{"ts":"2026-12-12T01:03:40.126Z","config":"B","kind":"request","call":52,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","est_prompt_tokens":46270,"pace_wait_ms":0}
+{"ts":"2026-12-12T01:03:42.980Z","config":"B","kind":"response","call":52,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","usage":{"input":0,"cacheRead":0,"cacheWrite":0,"output":0},"stop_reason":"error","error":"429 {\"status\":429,\"title\":\"Too Many Requests\"}"}
+{"ts":"2026-12-12T01:03:42.980Z","config":"B","kind":"run_end","calls":52,"pace_wait_ms_total":0}
+{"ts":"2026-12-12T01:04:02.992Z","config":"B","kind":"request","call":53,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","est_prompt_tokens":46270,"pace_wait_ms":0}
+{"ts":"2026-12-12T01:04:04.549Z","config":"B","kind":"response","call":53,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","usage":{"input":0,"cacheRead":0,"cacheWrite":0,"output":0},"stop_reason":"error","error":"429 {\"status\":429,\"title\":\"Too Many Requests\"}"}
+{"ts":"2026-12-12T01:04:04.551Z","config":"B","kind":"run_end","calls":53,"pace_wait_ms_total":0}
+{"ts":"2026-12-12T01:04:44.593Z","config":"B","kind":"request","call":54,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","est_prompt_tokens":46270,"pace_wait_ms":0}
+{"ts":"2026-12-12T01:04:47.106Z","config":"B","kind":"response","call":54,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","usage":{"input":377,"cacheRead":44352,"cacheWrite":0,"output":117},"stop_reason":"toolUse"}
+{"ts":"2026-12-12T01:04:47.119Z","config":"B","kind":"request","call":55,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","est_prompt_tokens":46729,"pace_wait_ms":0}
+{"ts":"2026-12-12T01:04:50.951Z","config":"B","kind":"response","call":55,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","usage":{"input":735,"cacheRead":44352,"cacheWrite":0,"output":334},"stop_reason":"toolUse"}
+{"ts":"2026-12-12T01:04:51.292Z","config":"B","kind":"request","call":56,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","est_prompt_tokens":47087,"pace_wait_ms":0}
+{"ts":"2026-12-12T01:04:54.472Z","config":"B","kind":"response","call":56,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","usage":{"input":1154,"cacheRead":44352,"cacheWrite":0,"output":326},"stop_reason":"toolUse"}
+{"ts":"2026-12-12T01:04:54.815Z","config":"B","kind":"request","call":57,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","est_prompt_tokens":47506,"pace_wait_ms":0}
+{"ts":"2026-12-12T01:04:59.218Z","config":"B","kind":"response","call":57,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","usage":{"input":1673,"cacheRead":44352,"cacheWrite":0,"output":532},"stop_reason":"toolUse"}
+{"ts":"2026-12-12T01:04:59.568Z","config":"B","kind":"request","call":58,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","est_prompt_tokens":48025,"pace_wait_ms":0}
+{"ts":"2026-12-12T01:05:00.180Z","config":"B","kind":"response","call":58,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","usage":{"input":0,"cacheRead":0,"cacheWrite":0,"output":0},"stop_reason":"error","error":"429 {\"status\":429,\"title\":\"Too Many Requests\"}"}
+{"ts":"2026-12-12T01:05:00.181Z","config":"B","kind":"run_end","calls":58,"pace_wait_ms_total":0}
+{"ts":"2026-12-12T01:05:10.191Z","config":"B","kind":"request","call":59,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","est_prompt_tokens":48025,"pace_wait_ms":0}
+{"ts":"2026-12-12T01:05:10.760Z","config":"B","kind":"response","call":59,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","usage":{"input":0,"cacheRead":0,"cacheWrite":0,"output":0},"stop_reason":"error","error":"429 {\"status\":429,\"title\":\"Too Many Requests\"}"}
+{"ts":"2026-12-12T01:05:10.762Z","config":"B","kind":"run_end","calls":59,"pace_wait_ms_total":0}
+{"ts":"2026-12-12T01:05:30.779Z","config":"B","kind":"request","call":60,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","est_prompt_tokens":48025,"pace_wait_ms":0}
+{"ts":"2026-12-12T01:05:31.390Z","config":"B","kind":"response","call":60,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","usage":{"input":0,"cacheRead":0,"cacheWrite":0,"output":0},"stop_reason":"error","error":"429 {\"status\":429,\"title\":\"Too Many Requests\"}"}
+{"ts":"2026-12-12T01:05:31.392Z","config":"B","kind":"run_end","calls":60,"pace_wait_ms_total":0}
+{"ts":"2026-12-12T01:06:11.430Z","config":"B","kind":"request","call":61,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","est_prompt_tokens":48025,"pace_wait_ms":0}
+{"ts":"2026-12-12T01:06:13.946Z","config":"B","kind":"response","call":61,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","usage":{"input":159,"cacheRead":46464,"cacheWrite":0,"output":300},"stop_reason":"toolUse"}
+{"ts":"2026-12-12T01:06:14.621Z","config":"B","kind":"request","call":62,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","est_prompt_tokens":48623,"pace_wait_ms":0}
+{"ts":"2026-12-12T01:06:22.119Z","config":"B","kind":"response","call":62,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","usage":{"input":1143,"cacheRead":46464,"cacheWrite":0,"output":886},"stop_reason":"toolUse"}
+{"ts":"2026-12-12T01:06:22.128Z","config":"B","kind":"request","call":63,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","est_prompt_tokens":49607,"pace_wait_ms":0}
+{"ts":"2026-12-12T01:06:23.415Z","config":"B","kind":"response","call":63,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","usage":{"input":0,"cacheRead":0,"cacheWrite":0,"output":0},"stop_reason":"error","error":"429 {\"status\":429,\"title\":\"Too Many Requests\"}"}
+{"ts":"2026-12-12T01:06:23.416Z","config":"B","kind":"run_end","calls":63,"pace_wait_ms_total":0}
+{"ts":"2026-12-12T01:06:33.422Z","config":"B","kind":"request","call":64,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","est_prompt_tokens":49607,"pace_wait_ms":0}
+{"ts":"2026-12-12T01:06:36.881Z","config":"B","kind":"response","call":64,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","usage":{"input":2784,"cacheRead":46464,"cacheWrite":0,"output":431},"stop_reason":"toolUse"}
+{"ts":"2026-12-12T01:06:39.961Z","config":"B","kind":"request","call":65,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","est_prompt_tokens":51248,"pace_wait_ms":0}
+{"ts":"2026-12-12T01:06:41.404Z","config":"B","kind":"response","call":65,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","usage":{"input":2067,"cacheRead":48576,"cacheWrite":0,"output":89},"stop_reason":"toolUse"}
+{"ts":"2026-12-12T01:06:45.205Z","config":"B","kind":"request","call":66,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","est_prompt_tokens":52643,"pace_wait_ms":0}
+{"ts":"2026-12-12T01:06:48.737Z","config":"B","kind":"response","call":66,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","usage":{"input":137,"cacheRead":50688,"cacheWrite":0,"output":406},"stop_reason":"toolUse"}
+{"ts":"2026-12-12T01:06:48.742Z","config":"B","kind":"request","call":67,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","est_prompt_tokens":52825,"pace_wait_ms":0}
+{"ts":"2026-12-12T01:06:50.057Z","config":"B","kind":"response","call":67,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","usage":{"input":0,"cacheRead":0,"cacheWrite":0,"output":0},"stop_reason":"error","error":"429 {\"status\":429,\"title\":\"Too Many Requests\"}"}
+{"ts":"2026-12-12T01:06:50.059Z","config":"B","kind":"run_end","calls":67,"pace_wait_ms_total":0}
+{"ts":"2026-12-12T01:07:00.067Z","config":"B","kind":"request","call":68,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","est_prompt_tokens":52825,"pace_wait_ms":0}
+{"ts":"2026-12-12T01:07:03.238Z","config":"B","kind":"response","call":68,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","usage":{"input":564,"cacheRead":50688,"cacheWrite":0,"output":323},"stop_reason":"toolUse"}
+{"ts":"2026-12-12T01:07:03.241Z","config":"B","kind":"request","call":69,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","est_prompt_tokens":53252,"pace_wait_ms":0}
+{"ts":"2026-12-12T01:07:07.412Z","config":"B","kind":"response","call":69,"provider":"nvidia","model":"nvidia/nemotron-3.5-lightning-30b-a3b","usage":{"input":906,"cacheRead":50688,"cacheWrite":0,"output":103},"stop_reason":"stop"}
+{"ts":"2026-12-12T01:07:07.413Z","config":"B","kind":"run_end","calls":69,"pace_wait_ms_total":0}

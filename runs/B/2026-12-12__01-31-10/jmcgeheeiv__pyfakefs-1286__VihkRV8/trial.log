@@ -1,0 +1,21 @@
+Skipping image OS validation for hb__cb480fb26b719bf2ab83fb6fc8838636: docker inspect returned 1
+Running command: set -euo pipefail; curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.2/install.sh | env -u NODE_VERSION bash && export NVM_DIR="$HOME/.nvm" && \. "$NVM_DIR/nvm.sh" || true && command -v nvm &>/dev/null || { echo 'Error: NVM failed to load' >&2; exit 1; } && nvm install 22 && nvm alias default 22 && npm -v && npm install -g --ignore-scripts @earendil-works/pi-coding-agent@1.8.0 && pi --version
+Command outputs captured
+Running command: mkdir -p /tmp/routed-harness/router
+Command outputs captured
+Running command: mkdir -p "$HOME/.pi/agent" && printf "%s" '{"retry": {"enabled": true, "maxRetries": 6, "baseDelayMs": 10000, "provider": {"maxRetryDelayMs": 120000}}}' > "$HOME/.pi/agent/settings.json"
+Command outputs captured
+Running command: pi_instruction_37ed540b14ea4b8e92a7bf6f66a6b0a7="$PI_INSTRUCTION_37ED540B14EA4B8E92A7BF6F66A6B0A7"; unset PI_INSTRUCTION_37ED540B14EA4B8E92A7BF6F66A6B0A7; . ~/.nvm/nvm.sh; mkdir -p /logs/agent/pi/sessions && { status=$(exec 3>&1; { printf "%s" "$pi_instruction_37ed540b14ea4b8e92a7bf6f66a6b0a7" | pi --print --mode json --session-dir /logs/agent/pi/sessions --model nvidia/nvidia/nemotron-3.5-lightning-30b-a3b --extension /tmp/routed-harness/router/index.ts 3>&- 2>&1; echo "$?" >&3; } | node -e 'const fs = require("node:fs");
+const lines = require("node:readline").createInterface({
+    input: process.stdin, crlfDelay: Infinity,
+});
+lines.on("line", line => {
+    let type;
+    try { type = JSON.parse(line)?.type; } catch { /* plain-text diagnostic */ }
+    if (type !== "message_update" && type !== "tool_execution_update") {
+        fs.writeFileSync(1, line + "\n");
+    }
+});' 3>&- > /logs/agent/pi.txt) || status=$?; if [ "$status" != 0 ]; then tail -c 8192 /logs/agent/pi.txt >&2; exit "${status:-1}"; fi; }
+Command outputs captured
+Wrote Pi trajectory to runs/B/2026-12-12__01-31-10/jmcgeheeiv__pyfakefs-1286__VihkRV8/agent/trajectory.json
+Collecting main service artifacts

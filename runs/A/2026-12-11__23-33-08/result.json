@@ -2,20 +2,45 @@
     "schema_version": 1,
     "id": "a02e1a09-c461-4c12-860a-c099f644eaf2",
     "started_at": "2026-12-11T23:33:17.735718",
-    "updated_at": "2026-12-11T20:33:17.814597Z",
-    "finished_at": null,
+    "updated_at": "2026-12-12T01:11:23.418869",
+    "finished_at": "2026-12-12T01:11:23.418869",
     "n_total_trials": 4,
     "stats": {
-        "n_completed_trials": 0,
-        "n_errored_trials": 0,
-        "n_running_trials": 1,
-        "n_pending_trials": 3,
+        "n_completed_trials": 4,
+        "n_errored_trials": 3,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
         "n_cancelled_trials": 0,
         "n_retries": 0,
-        "evals": {},
-        "n_input_tokens": null,
-        "n_cache_tokens": null,
-        "n_output_tokens": null,
-        "cost_usd": null
+        "evals": {
+            "pi__google/gemini-3.1-flash-lite__swe-rebench/swe-rebench-leaderboard": {
+                "n_trials": 1,
+                "n_errors": 3,
+                "metrics": [
+                    {
+                        "mean": 0.0
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "reward": {
+                        "0.0": [
+                            "con__nwb2bids-347_interface__kHqmpRt"
+                        ]
+                    }
+                },
+                "exception_stats": {
+                    "EnvironmentStartTimeoutError": [
+                        "modelcontextprotocol__python-sdk__j4Vo5w3",
+                        "narwhals-dev__narwhals-3478__WBEpEkp",
+                        "jmcgeheeiv__pyfakefs-1286__E5v4mC7"
+                    ]
+                }
+            }
+        },
+        "n_input_tokens": 264952,
+        "n_cache_tokens": 134984,
+        "n_output_tokens": 5397,
+        "cost_usd": 0.0439621
     }
 }

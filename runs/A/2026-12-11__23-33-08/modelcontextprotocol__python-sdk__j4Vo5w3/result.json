@@ -1,0 +1,128 @@
+{
+    "schema_version": 1,
+    "id": "419a50fa-6469-4a65-842b-f7e988593dfc",
+    "task_name": "swe-rebench/modelcontextprotocol__python-sdk-1864",
+    "trial_name": "modelcontextprotocol__python-sdk__j4Vo5w3",
+    "trial_uri": "file:///home/lenovo/routed-harness/runs/A/2026-12-11__23-33-08/modelcontextprotocol__python-sdk__j4Vo5w3",
+    "task_id": {
+        "org": "swe-rebench",
+        "name": "modelcontextprotocol__python-sdk-1864",
+        "ref": "sha256:29c7044241f0fc6efb84818f564f863cec4bdcd51c491025c448dd9e6e2213e6"
+    },
+    "source": "swe-rebench/swe-rebench-leaderboard",
+    "task_checksum": "e680b13b6cf9d9999daa96b7f53499493c0ddf4ac65506afe2a8be5c57f4e754",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": null,
+            "git_url": null,
+            "git_commit_id": null,
+            "name": "swe-rebench/modelcontextprotocol__python-sdk-1864",
+            "ref": "sha256:29c7044241f0fc6efb84818f564f863cec4bdcd51c491025c448dd9e6e2213e6",
+            "overwrite": false,
+            "download_dir": null,
+            "source": "swe-rebench/swe-rebench-leaderboard"
+        },
+        "trial_name": "modelcontextprotocol__python-sdk__j4Vo5w3",
+        "trials_dir": "runs/A/2026-12-11__23-33-08",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "harness.routed_pi:RoutedPi",
+            "import_path": null,
+            "model_name": "google/gemini-3.1-flash-lite",
+            "base_url": null,
+            "model_api_key_name": "GEMINI_API_KEY",
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "version": "1.8.0"
+            },
+            "env": {
+                "METHOD": "script",
+                "ROUTER_CONFIG": "A",
+                "MAX_CALLS": "150",
+                "PACE_TPM": "230000",
+                "PACE_RPM": "13"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "record": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "a02e1a09-c461-4c12-860a-c099f644eaf2",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "pi",
+        "version": "1.8.0",
+        "model_info": {
+            "name": "google/gemini-3.1-flash-lite",
+            "provider": null
+        }
+    },
+    "agent_result": null,
+    "verifier_result": null,
+    "verifier_environment_mode": "shared",
+    "exception_info": {
+        "exception_type": "EnvironmentStartTimeoutError",
+        "exception_message": "Environment start timed out after 1800.0 seconds",
+        "exception_traceback": "Traceback (most recent call last):\n  File \"/usr/lib/python3.14/asyncio/tasks.py\", line 488, in wait_for\n    return await fut\n           ^^^^^^^^^\n  File \"/home/lenovo/.local/share/uv/tools/harbor/lib/python3.14/site-packages/harbor/environments/docker/docker.py\", line 1108, in start\n    await self._run_docker_compose_command([\"build\"])\n  File \"/home/lenovo/.local/share/uv/tools/harbor/lib/python3.14/site-packages/harbor/environments/docker/docker.py\", line 801, in _run_docker_compose_command\n    result = await self._collect_buffered_output(\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    ...<3 lines>...\n    )\n    ^\n  File \"/home/lenovo/.local/share/uv/tools/harbor/lib/python3.14/site-packages/harbor/environments/docker/docker.py\", line 831, in _collect_buffered_output\n    stdout_bytes, stderr_bytes = await process.communicate(input=stdin_data)\n                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/asyncio/subprocess.py\", line 201, in communicate\n    stdin, stdout, stderr = await tasks.gather(stdin, stdout, stderr)\n                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/asyncio/subprocess.py\", line 181, in _read_stream\n    output = await stream.read()\n             ^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/asyncio/streams.py\", line 723, in read\n    block = await self.read(self._limit)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/asyncio/streams.py\", line 730, in read\n    await self._wait_for_data('read')\n  File \"/usr/lib/python3.14/asyncio/streams.py\", line 539, in _wait_for_data\n    await self._waiter\nasyncio.exceptions.CancelledError\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/lenovo/.local/share/uv/tools/harbor/lib/python3.14/site-packages/harbor/trial/trial.py\", line 1901, in _start_agent_environment\n    await asyncio.wait_for(\n    ...<4 lines>...\n    )\n  File \"/usr/lib/python3.14/asyncio/tasks.py\", line 487, in wait_for\n    async with timeouts.timeout(timeout):\n               ~~~~~~~~~~~~~~~~^^^^^^^^^\n  File \"/usr/lib/python3.14/asyncio/timeouts.py\", line 114, in __aexit__\n    raise TimeoutError from exc_val\nTimeoutError\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/lenovo/.local/share/uv/tools/harbor/lib/python3.14/site-packages/harbor/trial/trial.py\", line 614, in run\n    await self._prepare()\n  File \"/home/lenovo/.local/share/uv/tools/harbor/lib/python3.14/site-packages/harbor/trial/trial.py\", line 657, in _prepare\n    await self._setup_agent_environment()\n  File \"/home/lenovo/.local/share/uv/tools/harbor/lib/python3.14/site-packages/harbor/trial/trial.py\", line 1895, in _setup_agent_environment\n    await self._start_agent_environment()\n  File \"/home/lenovo/.local/share/uv/tools/harbor/lib/python3.14/site-packages/harbor/trial/trial.py\", line 1908, in _start_agent_environment\n    raise EnvironmentStartTimeoutError(\n        f\"Environment start timed out after {self._environment_build_timeout_sec} seconds\"\n    ) from exc\nharbor.trial.errors.EnvironmentStartTimeoutError: Environment start timed out after 1800.0 seconds\n",
+        "occurred_at": "2026-12-11T21:03:17.786471Z",
+        "policy": {
+            "should_retry": true,
+            "should_grade": false,
+            "has_valid_reward": false
+        }
+    },
+    "started_at": "2026-12-11T20:33:17.788326Z",
+    "finished_at": "2026-12-11T21:03:18.261010Z",
+    "environment_setup": {
+        "started_at": "2026-12-11T20:33:17.815490Z",
+        "finished_at": "2026-12-11T21:03:17.751415Z"
+    },
+    "agent_setup": null,
+    "agent_execution": null,
+    "verifier": null,
+    "step_results": null,
+    "reward_valid": false
+}
